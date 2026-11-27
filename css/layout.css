@@ -566,7 +566,7 @@ body:has(.editor-page) .header {
 h1,
 h2,
 h3 {
-  font-family: Arial, sans-serif;
+  font-family: var(--sans);
   font-weight: 400;
 }
 

@@ -1,6 +1,8 @@
 /* Navegação protegida, diálogos e autenticação. */
 function back(href = '#area', text = 'Voltar à área pessoal') {
-  return '<a class="back-link" href="' + e(href) + '">← ' + e(text) + '</a>';
+  return '<a class="back-link back-link-with-icon" href="' + e(href) + '" aria-label="' + e(text) + '">' +
+    '<svg class="back-link-icon" viewBox="0 0 100 69" aria-hidden="true">' +
+    '<path fill="currentColor" d="M99 28H34L51 12 42 1 1 30V39L42 68 51 56 34 41H99Z"/></svg></a>';
 }
 
 async function navigate(hash, allow = false) {
@@ -69,9 +71,9 @@ async function session(account) {
 }
 
 function auth(register = false) {
-  main.innerHTML = '<div class="page auth-page">' + back('#inicio', 'Voltar ao início') +
-    '<section class="auth-card"><h1>' +
-    (register ? 'Criar conta' : 'Iniciar sessão') +
+  const title = register ? 'Criar conta' : 'Iniciar sessão';
+  main.innerHTML = '<div class="page auth-page identity-page identity-cover book-form-page account-cover">' + back('#inicio', 'Voltar ao início') +
+    '<section class="auth-card"><h1 aria-label="' + title + '">' + brandLettering(title) +
     '</h1><form id="auth-form">' +
     (register ?
       '<div class="field"><label for="account-name">Nome</label><input id="account-name" name="name" required maxlength="60" autocomplete="name"></div>' :
@@ -82,7 +84,7 @@ function auth(register = false) {
     '</div>' +
     '</div>' +
     '<p class="form-error" id="auth-error" role="alert"></p>' +
-    '<button class="button full-width">' + (register ? 'Criar conta' : 'Entrar') + '</button></form>' +
+    '<button class="button full-width">' + (register ? title : 'Entrar') + '</button></form>' +
     '<p class="auth-switch">' + (register ? 'Já tem conta? <a href="#login">Iniciar sessão</a>' :
       'Ainda não tem conta? <a href="#registar">Criar conta</a>') +
     '</p><p><a href="#recuperar">Recuperar palavra-passe</a></p></section></div>';
@@ -116,7 +118,7 @@ function auth(register = false) {
 }
 
 function recover() {
-  main.innerHTML = '<div class="page auth-page">' + back('#login', 'Voltar ao início de sessão') +
+  main.innerHTML = '<div class="page auth-page identity-page identity-cover account-cover">' + back('#login', 'Voltar ao início de sessão') + cornerBrand() +
     '<section class="auth-card"><h1>' + (recoveryMode ? 'Nova palavra-passe' : 'Recuperar acesso') + '</h1>' +
     '<form id="recovery-form"><div class="field"><label for="recovery-value">' +
     (recoveryMode ? 'Nova palavra-passe' : 'Email') + '</label><input id="recovery-value" required ' +

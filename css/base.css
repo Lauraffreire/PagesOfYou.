@@ -12,7 +12,7 @@
   --green: var(--poy-field);
   --lime: var(--paper);
   --serif: var(--sans);
-  --sans: 'Manrope', 'Trebuchet MS', Arial, sans-serif;
+  --sans: 'Manrope', sans-serif;
   --red: var(--poy-red);
   --pink: var(--paper);
   --olive: #a13b38;
@@ -106,7 +106,7 @@ h2 {
 }
 
 .brand-icon {
-  font-family: Georgia;
+  font-family: var(--sans);
   font-size: 38px;
   letter-spacing: -14px;
   display: inline-block;
@@ -320,23 +320,12 @@ h2 {
   overflow: hidden;
 }
 
-.book-stage:after {
-  content: '';
-  position: absolute;
-  bottom: 25px;
-  width: 110px;
-  height: 12px;
-  background: #0003;
-  filter: blur(10px);
-}
-
 .cover {
   background: var(--cover, #655c47);
   color: #fff8e8;
   width: 145px;
   height: 206px;
   position: relative;
-  box-shadow: 7px 7px 0 #d5cbb6, 10px 10px 12px #0002, inset 6px 0 5px #0002;
   padding: 20px 15px;
   text-align: center;
   display: flex;

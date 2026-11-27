@@ -1,44 +1,18 @@
 /* Entrada, biblioteca, leitura, área pessoal e propostas. */
 function home() {
   if (main.querySelector('.brand-landing')) return;
-  const bands = {
-    'top-lines': [[9, 1], [14, 1]],
-    'bottom-line': [[82, 1.6]],
-    'bottom-lines': [[86, 1.4], [90, 1.4]],
-    'double-lines': [[7, 4], [14, 1.5], [87, 1.3], [92, 1.8]],
-    'broad-band': [[78.3, 2.4]],
-    'low-band': [[89.3, 2.2]],
-    'high-band': [[9, 5]]
-  };
   const books = [
-    [22, 32, 41, 121, 'ink', 'top-lines'],
-    [75, 47, 29, 106, 'red', 'round bottom-line'],
-    [129, 71, 23, 82, 'paper', 'double-lines', 4],
-    [154, 19, 48, 135, 'ink', 'bottom-lines'],
-    [214, 22, 36, 132, 'wine', 'round top-lines'],
-    [269, 45, 45, 109, 'red', 'double-lines', 6],
-    [317, 19, 41, 135, 'paper', 'round broad-band'],
-    [370, 24, 36, 130, 'wine', 'round top-lines'],
-    [411, 47, 29, 107, 'ink', 'round bottom-line', -7],
-    [22, 186, 37, 132, 'red', 'low-band'],
-    [74, 219, 22, 99, 'wine', 'bottom-line'],
-    [118, 173, 41, 145, 'paper', 'high-band'],
-    [164, 196, 41, 122, 'ink', 'round broad-band', -6]
+    ['red', 'right'], ['wine', 'right'], ['ink', 'left'],
+    ['wine', 'left'], ['ink', 'right'], ['red', 'left']
   ];
   main.innerHTML = `<section class="brand-landing" aria-labelledby="landing-title">
     <div class="brand-books" aria-hidden="true">
-      ${books.map(([x, y, width, height, color, detail, angle = 0]) => {
-        const rounded = detail.startsWith('round ');
-        const stripes = bands[detail.replace('round ', '')];
-        return `<span class="brand-spine${rounded ? ' round' : ''}" style="--x:${x};--y:${y};--w:${width};--h:${height};--angle:${angle}deg;--cover:var(--poy-${color})">
-          ${stripes.map(([top, thickness]) => `<i class="brand-band" style="top:${top}%;height:${thickness}%"></i>`).join('')}
-        </span>`;
-      }).join('')}
+      ${books.map(([color, side]) => `<span class="brand-book-edge edge-${side}" style="--cover:var(--poy-${color})"></span>`).join('')}
     </div>
     <div class="brand-intro">
-      <h1 id="landing-title">Pages of <span>you</span>.</h1>
-      <p>Preserva e partilha memórias de uma pessoa desaparecida.</p>
-      <a class="brand-entry" href="#area">Entrar na área pessoal</a>
+      <h1 id="landing-title" aria-label="Pages of You">${brandWordmark()}</h1>
+      <p>Preserva e partilha memórias<br> de uma pessoa desaparecida.</p>
+      <a class="brand-entry" href="#area">Aceder à área pessoal <i class="paper-arrow" aria-hidden="true"></i></a>
     </div>
   </section>`;
 }
@@ -78,14 +52,14 @@ function reader(id) {
 
 function area() {
   const options = [
-    ['codigo', 'Contribuir'],
-    ['meus-livros', 'Meus Livros'],
-    ['recebidas', 'Memórias recebidas'],
-    ['criar', 'Criar livro']
+    ['criar', 'Criar livro', 'M100 2h27v96h-27Z M172 2h27v96h-27Z M900 2h27v96h-27Z'],
+    ['meus-livros', 'Meus livros', 'M850 2h28v96h-28Z'],
+    ['codigo', 'Contribuir', 'M820 2h28v96h-28Z M900 2h28v96h-28Z'],
+    ['recebidas', 'Memórias recebidas', 'M60 2h28v96h-28Z M130 2h28v96h-28Z']
   ];
   main.innerHTML = `<section class="stack-area" aria-labelledby="personal-area-title">
     <header class="stack-heading">
-      <h1 id="personal-area-title"><a href="#inicio" aria-label="Pages of you. — Início">Pages of <span>you</span>.</a></h1>
+      <h1 id="personal-area-title">${cornerBrand()}</h1>
       <details class="stack-profile">
         <summary aria-label="Opções de perfil">
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true">
@@ -100,7 +74,13 @@ function area() {
       </details>
     </header>
     <nav class="personal-book-stack" aria-label="Opções da área pessoal">
-      ${options.map(([href, title]) => `<a class="stack-book" href="#${href}">${title}</a>`).join('')}
+      ${options.map(([href, title, bands]) => `<a class="stack-book" href="#${href}" aria-label="${title}">
+        <svg class="stack-spine" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="var(--cover)" d="M0 8 24 2H975L1000 8 982 94 962 98H30L14 94Z"/>
+          <path fill="var(--bands)" d="${bands}"/>
+        </svg>
+        ${brandLettering(title)}
+      </a>`).join('')}
     </nav>
   </section>`;
 }
@@ -128,13 +108,13 @@ function myBooks() {
         '" aria-controls="' + id + '" aria-expanded="false" aria-label="Ver detalhes de ' + e(book.name) +
         '"></button></div></div>').join('') +
       '</section>' : '<p>' + emptyText + '</p>') + '</div>';
-  main.innerHTML = '<div class="page my-books-page">' + back() +
-    '<header class="my-books-heading"><h1 id="my-books-title">Os meus livros</h1>' +
-    '<a class="button secondary" href="#criar">Criar livro</a></header>' +
+  main.innerHTML = '<div class="page my-books-page identity-page">' + back() +
+    '<nav class="identity-page-navigation" aria-label="Navegação da página">' + cornerBrand() + '</nav><div class="my-books-content">' +
+    '<header class="my-books-heading"><h1 id="my-books-title" aria-label="Os meus livros">' + brandLettering('Os meus livros') + '</h1></header>' +
     shelf(books, 'owned-book-detail', 'my-books-title', 'Ainda não tens livros.') +
     '<section class="saved-drafts"><h2 id="saved-drafts-title">Rascunhos guardados</h2>' +
     shelf(drafts, 'draft-book-detail', 'saved-drafts-title', 'Ainda não tens rascunhos guardados.') +
-    '</section></div>';
+    '</section></div></div>';
 
   bindBookShelf('owned-book-detail', books, cover);
   bindBookShelf('draft-book-detail', drafts, cover);
@@ -295,11 +275,13 @@ function resumeBookDraft(id) {
 function proposals() {
   main.dataset.section = 'received';
   const items = received();
-  main.innerHTML = '<div class="page">' + back() +
-    '<h1 class="screen-brand">Pages of You</h1><div class="proposal-list">' + (items.length ? items.map(
-        item => '<article class="proposal-card"><div><h2>Memória de ' + e(item.author) +
+  main.innerHTML = '<div class="page identity-page received-page">' + back() +
+    '<nav class="identity-page-navigation" aria-label="Navegação da página">' + cornerBrand() + '</nav>' +
+    '<h1 class="screen-brand" aria-label="Memórias recebidas">' + brandLettering('Memórias recebidas') + '</h1><div class="received-books">' + (items.length ? items.map(
+        item => '<article><a class="received-book" href="#pedido/' + e(item.id) +
+        '"><div><h2>Memória de ' + e(item.author) +
         '</h2><p>Para o livro de ' + e(bookById(item.bookId)?.name) +
-        '</p></div><a class="button" href="#pedido/' + e(item.id) + '">Ver memória</a></article>').join('') :
+        '</p></div><span class="received-book-action">Ver memória <i class="paper-arrow" aria-hidden="true"></i></span></a></article>').join('') :
       '<p>Não há memórias pendentes.</p>') + '</div></div>';
 }
 
@@ -329,11 +311,11 @@ function proposalDetail(id, outgoing = false) {
 
 function codeForm() {
   main.dataset.section = 'contribute';
-  main.innerHTML = '<div class="page auth-page">' + back() +
-    '<section class="auth-card"><span class="eyebrow">Adicionar contribuições</span><h1>Qual é o livro?</h1>' +
+  main.innerHTML = '<div class="page auth-page identity-page identity-cover book-form-page contribute-cover">' + back() +
+    '<section class="auth-card"><h1 aria-label="Contribuir">' + brandLettering('Contribuir') + '</h1>' +
     '<p>Introduza o código partilhado pelo responsável.</p><form id="code-form"><div class="field"><label for="code">Código do livro *</label>' +
     '<input id="code" name="code" required maxlength="60" placeholder="Ex.: POY-AMELIA" aria-describedby="code-error"></div>' +
-    '<p id="code-error" class="form-error" role="alert"></p><button class="button">Abrir e adicionar memória →</button></form>' +
+    '<p id="code-error" class="form-error" role="alert"></p><button class="button">Abrir e adicionar memória <i class="paper-arrow" aria-hidden="true"></i></button></form>' +
     '</section></div>';
   document.querySelector('#code-form').onsubmit = event => {
     event.preventDefault();

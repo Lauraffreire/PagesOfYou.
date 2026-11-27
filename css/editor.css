@@ -175,7 +175,7 @@
 /* Apresentação dos livros e componentes do editor. */
 
 body {
-  font: 14px/1.55 Arial, sans-serif;
+  font: 14px/1.55 var(--sans);
 }
 
 button,
@@ -227,7 +227,7 @@ select {
 
 .back-link:before {
   content: '\2039';
-  font: 32px/1 Arial, sans-serif;
+  font: 32px/1 var(--sans);
   color: var(--ink);
 }
 
@@ -238,7 +238,7 @@ select {
 .screen-brand,
 .page h1.screen-brand {
   top: 37px;
-  font: 400 27px/1.2 Georgia, serif;
+  font: 400 27px/1.2 var(--sans);
 }
 
 .button,
@@ -301,7 +301,7 @@ select {
   border-radius: 3px;
   justify-content: flex-start;
   align-items: flex-end;
-  font: 400 clamp(23px, 3vw, 36px)/1.1 Georgia, serif;
+  font: 400 clamp(23px, 3vw, 36px)/1.1 var(--sans);
   letter-spacing: -.035em;
   color: var(--ink);
 }
@@ -311,7 +311,7 @@ select {
   position: absolute;
   top: 20px;
   right: 24px;
-  font: 22px Arial, sans-serif;
+  font: 22px var(--sans);
 }
 
 .area-actions .button:nth-child(1) {
@@ -357,7 +357,7 @@ select {
 
 .auth-card h1,
 .page .auth-card h1 {
-  font: 400 33px/1.1 Georgia, serif;
+  font: 400 33px/1.1 var(--sans);
   letter-spacing: -.04em;
   text-align: left;
   margin: 0 0 32px;
@@ -428,7 +428,7 @@ select {
   color: #fff4d9;
   border-left: 6px solid #123f52;
   box-shadow: 5px 4px 0 #d2c7b1;
-  font: 400 25px/1.1 Georgia, serif;
+  font: 400 25px/1.1 var(--sans);
   overflow-wrap: anywhere;
 }
 
@@ -462,7 +462,7 @@ select {
 }
 
 .proposal-card h2 {
-  font: 400 23px/1.2 Georgia, serif;
+  font: 400 23px/1.2 var(--sans);
   margin-bottom: 8px;
 }
 
@@ -488,7 +488,7 @@ select {
 
 .reading h2,
 .reading .dedication h2 {
-  font-family: Georgia, serif;
+  font-family: var(--sans);
   letter-spacing: -.03em;
 }
 
@@ -528,7 +528,7 @@ select {
 }
 
 .editor-properties h2 {
-  font: 400 24px/1.1 Georgia, serif;
+  font: 400 24px/1.1 var(--sans);
   letter-spacing: -.035em;
   margin-bottom: 26px;
 }
@@ -659,7 +659,7 @@ dialog::backdrop {
 }
 
 dialog h2 {
-  font: 400 29px/1.2 Georgia, serif;
+  font: 400 29px/1.2 var(--sans);
   letter-spacing: -.035em;
   margin-bottom: 30px;
 }
@@ -839,7 +839,7 @@ dialog .panel-actions {
 .design-part-title {
   max-width: 600px;
   margin: 0 auto 18px;
-  font: 400 23px/1.2 Georgia, serif;
+  font: 400 23px/1.2 var(--sans);
 }
 
 .book-cover-preview,
@@ -850,7 +850,7 @@ dialog .panel-actions {
 
 .book-cover-preview h2,
 .book-pages-preview h2 {
-  font: 400 24px/1.2 Georgia, serif;
+  font: 400 24px/1.2 var(--sans);
 }
 
 .custom-book-thumbnail {

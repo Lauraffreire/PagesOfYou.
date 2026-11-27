@@ -36,18 +36,15 @@ function baseDesignMarkup(design, editable = false) {
         .width / 6 + '%;height:' + item.height / 8.4 + '%;transform:rotate(' + item.rotation +
         'deg);background:' + (item.type === 'text' ? 'transparent' : designColor(item.color)) + ';color:' +
         designColor(item.color) + ';border-radius:' + (item.type === 'ellipse' ? '50%' : '0') +
-        ';font-size:' + item.fontSize / 6 + 'cqw;font-family:' + ({
-          sans: 'Arial',
-          serif: 'Georgia',
-          mono: 'monospace'
-        } [item.font] || 'Arial') + ';text-align:' + (['left', 'center', 'right'].includes(item.align) ?
+        ';font-size:' + item.fontSize / 6 + 'cqw;font-family:var(--sans);text-align:' + (['left', 'center', 'right'].includes(item.align) ?
           item.align : 'left') + ';font-weight:' + (item.bold ? '700' : '400') + '">' + (item.type ===
           'text' ? e(item.text) : '') + '</div>';
     }).join('') + '</div>';
 }
 
 function editBookSpine() {
-  const [firstPreset] = PoyObjects.siteSpinePresets;
+  const presets = PoyObjects.siteSpinePresets.filter(preset => preset.id !== 'site-outline');
+  const [firstPreset] = presets;
   const value = {
     title: editorCache.values?.name || editorCache.bookInfo?.name || 'O meu livro',
     fontSize: 28,
@@ -62,7 +59,7 @@ function editBookSpine() {
   let format = PoyObjects.spineFormat(value.format);
   let pattern = pagePattern(value.pattern);
   const fontSize = size => size !== '' && Number.isFinite(Number(size)) && Number(size) >= 0 ? Number(size) : 28;
-  const details = [...PoyObjects.siteSpinePresets, { id: 'plain', label: 'Lisa', background: '#570900' }];
+  const details = [...presets, { id: 'plain', label: 'Lisa', background: '#570900' }];
   const colorField = (name, label) => {
     const current = designColor(value[name]).toLowerCase();
     const saved = bookPalette.some(([color]) => color === current) ? '' :
@@ -74,7 +71,8 @@ function editBookSpine() {
         (color === current ? ' checked' : '') + '>').join('') + '</div></div>';
   };
   openModal('<div class="spine-dialog-heading"><h2 id="modal-title">Editar lombada</h2>' +
-    '<button type="button" class="spine-close" data-action="close-modal" aria-label="Fechar edição da lombada">×</button></div>' +
+    '<button type="button" class="spine-close" data-action="close-modal" aria-label="Fechar edição da lombada">' +
+    '<svg class="close-cross" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 1 12 9 20 1 23 4 15 12 23 20 20 23 12 15 4 23 1 20 9 12 1 4Z"/></svg></button></div>' +
     '<form id="spine-form">' +
     '<div class="spine-editor"><div class="spine-settings">' +
     '<fieldset><legend>Cores</legend><div class="spine-colors">' +
@@ -193,7 +191,7 @@ function bookContentPages(book) {
     const design = structuredClone(memory.design || {
       background: '#fffdf6',
       elements: [{ id: 'memory-text-' + index, type: 'text', x: 55, y: 65, width: 490,
-        height: 650, rotation: 0, color: '#333333', fontSize: 25, font: 'serif', align: 'left',
+        height: 650, rotation: 0, color: '#333333', fontSize: 25, font: 'sans', align: 'left',
         text: [memory.title, memory.text, memory.author].filter(Boolean).join('\n\n') }]
     });
     design.sourceMemoryId = key;
@@ -532,13 +530,8 @@ function renderDesignInspector() {
       'rotation', 'Rotação', 180) + '<label>Cor<input type="color" data-property="color" value="' +
     designColor(item.color) + '"></label></div>' + (['text', 'postit', 'sticker'].includes(item.type) ?
       '<label>Texto<textarea data-property="text" maxlength="3000">' + e(item.text) + '</textarea></label>' +
-      numeric('fontSize', 'Tamanho do texto', 160) + '<label>Tipo de letra<select data-property="font">' + [
-        ['sans', 'Arial'],
-        ['serif', 'Georgia'],
-        ['mono', 'Monospace']
-      ].map(([value, label]) => '<option value="' + value + '" ' + (item.font === value ? 'selected' : '') +
-        '>' + label + '</option>').join('') +
-      '</select></label><label>Alinhamento<select data-property="align">' + [
+      numeric('fontSize', 'Tamanho do texto', 160) +
+      '<label>Alinhamento<select data-property="align">' + [
         ['left', 'Esquerda'],
         ['center', 'Centro'],
         ['right', 'Direita']

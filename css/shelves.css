@@ -116,7 +116,7 @@
   right: 0;
   top: 29%;
   text-align: center;
-  font: clamp(13px, 2vw, 23px) Georgia;
+  font: clamp(13px, 2vw, 23px) var(--sans);
   color: currentColor;
 }
 
@@ -126,7 +126,7 @@
   right: 0;
   top: 50%;
   text-align: center;
-  font: clamp(13px, 2vw, 23px) Georgia;
+  font: clamp(13px, 2vw, 23px) var(--sans);
   color: currentColor;
 }
 
@@ -136,7 +136,7 @@
   right: 0;
   top: 70%;
   text-align: center;
-  font: clamp(13px, 2vw, 23px) Georgia;
+  font: clamp(13px, 2vw, 23px) var(--sans);
   color: currentColor;
 }
 
@@ -237,7 +237,7 @@
   align-self: center;
   position: static;
   margin: 0 0 4px;
-  font: 400 clamp(48px, 7.2vw, 108px)/1.08 Georgia, serif;
+  font: 400 clamp(48px, 7.2vw, 108px)/1.08 var(--sans);
   letter-spacing: -.055em;
   white-space: nowrap;
 }
@@ -526,7 +526,7 @@ body:has(.quiet-library)>.header {
 }
 
 .shelf-area h1.screen-brand {
-  font: 400 clamp(25px, 4vw, 42px)/1.2 Georgia, serif;
+  font: 400 clamp(25px, 4vw, 42px)/1.2 var(--sans);
   letter-spacing: 0;
   text-transform: none;
   text-align: left;
@@ -538,7 +538,7 @@ body:has(.quiet-library)>.header {
   z-index: 1;
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  font: 400 clamp(20px, 2.8vw, 32px)/1.25 Georgia, serif;
+  font: 400 clamp(20px, 2.8vw, 32px)/1.25 var(--sans);
   color: #263b33;
   text-align: center;
   background: var(--volume-color);

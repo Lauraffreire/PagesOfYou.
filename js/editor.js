@@ -2,8 +2,8 @@
 function createBook() {
   main.dataset.section = 'create';
   if (editorCache?.key === 'book/new' && editorCache.bookInfo) return editor('book');
-  main.innerHTML = '<div class="page auth-page">' + back('#area') +
-    '<section class="auth-card book-start"><h1>Criar livro</h1><form id="book-start-form">' +
+  main.innerHTML = '<div class="page auth-page identity-page identity-cover book-form-page">' + back('#area') +
+    '<section class="auth-card book-start"><h1 aria-label="Criar livro">' + brandLettering('Criar livro') + '</h1><form id="book-start-form">' +
     '<div class="field"><label for="creator-name">O teu nome</label><input id="creator-name" name="creatorName" required maxlength="90" autocomplete="name" value="' +
     e(user.name) + '"></div>' +
     '<div class="field"><label for="person-name">Nome da pessoa</label><input id="person-name" name="name" required maxlength="70"></div>' +
@@ -217,16 +217,16 @@ function preview() {
   page = Math.min(Math.max(page, 0), Math.max((book.memories?.length || 0) - 1, 0));
   main.innerHTML =
     '<div class="page reader-page"><button class="back-link" data-action="return-editor">← Voltar à edição</button>' +
-    (isBook && book.coverDesign ? '<section class="book-cover-preview"><h2>Capa do livro</h2>' + designMarkup(
-      book.coverDesign) + '</section>' : '') +
+    (isBook && book.coverDesign ? '<section class="book-cover-preview"><h2>Capa do livro</h2><div class="cover-preview-art">' +
+      designMarkup(book.coverDesign) + '</div></section>' : '') +
     (isBook && book.design ? '<section class="book-pages-preview"><h2>P\u00e1ginas do livro</h2>' +
       designMarkup(book.design) + '</section>' : reading(book, isBook ? book.memories[page] : draft.values,
         true)) +
     (isBook && book.memories.length > 1 ?
       '<div class="page-controls"><button class="button secondary" data-action="preview-prev" ' + (page ===
-        0 ? 'disabled' : '') + '>← Anterior</button><span>' + (page + 1) + ' / ' + book.memories.length +
+        0 ? 'disabled' : '') + '><i class="paper-arrow paper-arrow-left" aria-hidden="true"></i> Anterior</button><span>' + (page + 1) + ' / ' + book.memories.length +
       '</span><button class="button secondary" data-action="preview-next" ' + (page >= book.memories.length -
-        1 ? 'disabled' : '') + '>Seguinte →</button></div>' : '') +
+        1 ? 'disabled' : '') + '>Seguinte <i class="paper-arrow" aria-hidden="true"></i></button></div>' : '') +
     '<div class="review-actions"><button class="button secondary" data-action="return-editor">Voltar à edição</button><button class="button" data-action="publish">' +
     (isBook ? (draft.id ? 'Publicar alterações' : 'Publicar livro') : 'Enviar pedido') +
     '</button></div></div>';

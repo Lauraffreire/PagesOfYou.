@@ -171,7 +171,9 @@ function renderBookPreview(book, isDraft = true) {
     coverDesign: book.coverDesign || defaultBookCover(book)
   };
   main.innerHTML =
-    '<div class="page reader-page"><button class="back-link" data-action="return-editor">← Voltar à edição</button><h1>O teu livro</h1><div id="flipbook" tabindex="0" role="region" aria-label="Pré-visualização do livro"></div><nav class="page-controls" aria-label="Folhear livro"><button type="button" class="reader-arrow" id="flip-prev" aria-label="Páginas anteriores"></button><button type="button" class="reader-arrow" id="flip-next" aria-label="Abrir livro"></button></nav><div class="review-actions"><button class="button secondary" data-action="return-editor">Voltar à edição</button><button class="button" data-action="publish">' +
+    '<div class="page reader-page"><button class="back-link" data-action="return-editor">← Voltar à edição</button>' +
+    (isDraft ? '<h1>O teu livro</h1>' : '') +
+    '<div id="flipbook" tabindex="0" role="region" aria-label="Pré-visualização do livro"></div><nav class="page-controls" aria-label="Folhear livro"><button type="button" class="reader-arrow" id="flip-prev" aria-label="Páginas anteriores"></button><button type="button" class="reader-arrow" id="flip-next" aria-label="Abrir livro"></button></nav><div class="review-actions"><button class="button secondary" data-action="return-editor">Voltar à edição</button><button class="button" data-action="publish">' +
     (draft?.id ? 'Publicar alterações' : 'Publicar livro') + '</button></div></div>';
   if (isDraft) main.querySelector('.review-actions').insertAdjacentHTML('afterbegin',
     '<button type="button" class="button secondary" data-action="save-book-draft">Guardar rascunho</button>'
@@ -264,7 +266,7 @@ function renderBookPreview(book, isDraft = true) {
     if (motion && position < 0) {
       root.querySelector('.flip-cover').animate([
         {transform: 'perspective(1600px) rotateY(-74deg)'},
-        {transform: 'perspective(1600px) rotateY(-9deg)'}
+        {transform: 'perspective(1600px) rotateY(0deg)'}
       ], {duration: 460, easing: 'ease-out'});
     }
     if (front) {
