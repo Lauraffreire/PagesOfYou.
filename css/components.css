@@ -1,0 +1,280 @@
+.book-list-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.book-list-actions .danger {
+  color: #a23629;
+}
+
+/* Centrar a capa e as ações nos cartões dos livros publicados. */
+.creation-site .simple-book {
+  align-items: center;
+}
+
+.creation-site .simple-book .book-list-actions {
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 18px;
+}
+
+/* A miniatura utiliza a mesma composição que a capa no editor. */
+.cover.custom-cover {
+  padding: 0;
+  height: auto;
+  aspect-ratio: 5 / 7;
+  display: block;
+}
+
+.cover.custom-cover::before {
+  content: none;
+}
+
+.cover.custom-cover .design-sheet {
+  max-width: none;
+  margin: 0;
+  box-shadow: none;
+}
+
+.draft-book-card {
+  gap: 24px;
+  align-items: center;
+}
+
+.draft-book-card > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .draft-book-card {
+  flex-wrap: wrap;
+}
+}
+
+.design-marquee {
+  position: absolute;
+  z-index: 60;
+  border: 1px solid #087bc1;
+  background: #087bc126;
+  pointer-events: none;
+}
+
+/* Personalização da lombada com pré-visualização ao lado dos campos. */
+.spine-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(60px, 18vw, 112px);
+  align-items: start;
+  gap: clamp(10px, 3vw, 24px);
+  margin: 20px 0;
+}
+
+.spine-settings {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.spine-settings fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.spine-settings legend {
+  padding: 0 5px;
+  font-weight: 800;
+}
+
+#spine-form .spine-settings .field {
+  min-width: 0;
+  margin: 0;
+}
+
+.spine-colors,
+.spine-text-properties {
+  display: grid;
+  gap: 8px;
+}
+
+.spine-colors {
+  grid-template-columns: 1fr;
+}
+
+.spine-color-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spine-color-group > span {
+  flex: 0 0 4rem;
+}
+
+.spine-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+#spine-form .spine-swatch {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #241816;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+}
+
+#spine-form .spine-swatch:checked {
+  box-shadow: inset 0 0 0 2px white, 0 0 0 1px #241816;
+}
+
+#spine-form .spine-swatch:focus-visible {
+  outline: 2px solid var(--poy-field);
+  outline-offset: 2px;
+}
+
+.spine-text-properties {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  margin-top: 10px;
+}
+
+.spine-preview-panel {
+  position: sticky;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 10px 4px;
+  border-radius: 8px;
+  background: var(--paper);
+  text-align: center;
+}
+
+.spine-preview-panel figcaption {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.spine-preview {
+  width: min(85%, 72px);
+  aspect-ratio: 1 / 4;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 10px;
+  overflow: hidden;
+  box-shadow: inset 4px 0 #ffffff25;
+}
+
+.spine-preview span {
+  writing-mode: vertical-rl;
+  max-height: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.spine-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Fotografia selecionada: cantos para tamanho, lados para recorte. */
+:is(#photo-handles, #object-handles) {
+  position: absolute;
+  z-index: 50;
+  border: 2px solid #087bc1;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+:is(#photo-handles, #object-handles) .photo-handle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 2px solid #fff;
+  border-radius: 2px;
+  background: #087bc1;
+  box-shadow: 0 0 0 1px #087bc1;
+  pointer-events: auto;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+}
+
+:is(#photo-handles, #object-handles) .handle-nw {
+  left: 0;
+  top: 0;
+  cursor: nwse-resize;
+}
+:is(#photo-handles, #object-handles) .handle-n {
+  left: 50%;
+  top: 0;
+  cursor: ns-resize;
+}
+:is(#photo-handles, #object-handles) .handle-ne {
+  left: 100%;
+  top: 0;
+  cursor: nesw-resize;
+}
+:is(#photo-handles, #object-handles) .handle-e {
+  left: 100%;
+  top: 50%;
+  cursor: ew-resize;
+}
+:is(#photo-handles, #object-handles) .handle-se {
+  left: 100%;
+  top: 100%;
+  cursor: nwse-resize;
+}
+:is(#photo-handles, #object-handles) .handle-s {
+  left: 50%;
+  top: 100%;
+  cursor: ns-resize;
+}
+:is(#photo-handles, #object-handles) .handle-sw {
+  left: 0;
+  top: 100%;
+  cursor: nesw-resize;
+}
+:is(#photo-handles, #object-handles) .handle-w {
+  left: 0;
+  top: 50%;
+  cursor: ew-resize;
+}
+
+:is(#photo-handles, #object-handles) output {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-top: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: #087bc1;
+  color: #fff;
+  font: 600 12px/1.4 Arial, sans-serif;
+  white-space: nowrap;
+}

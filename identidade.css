@@ -1,0 +1,1721 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Padrões de lombada partilhados pela pré-visualização e pela instalação. */
+:is(.spine, .spine-preview).spine-pattern-none {
+  background-image: none;
+}
+
+:is(.spine, .spine-preview).spine-pattern-lines {
+  background-image: repeating-linear-gradient(0deg, transparent 0 23px, var(--spine-pattern-color, #ffffff) 23px 24px);
+}
+
+:is(.spine, .spine-preview).spine-pattern-grid {
+  background-image: linear-gradient(var(--spine-pattern-color, #ffffff) 1px, transparent 1px), linear-gradient(90deg, var(--spine-pattern-color, #ffffff) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+:is(.spine, .spine-preview).spine-pattern-dots {
+  background-image: radial-gradient(circle, var(--spine-pattern-color, #ffffff) 1px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+
+:is(.spine, .spine-preview).spine-pattern-stripes {
+  background-image: repeating-linear-gradient(135deg, transparent 0 12px, var(--spine-pattern-color, #ffffff) 12px 16px, transparent 16px 24px);
+}
+
+/* 01. Identidade comum ao site e à instalação. */
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--sans);
+}
+
+:focus-visible {
+  outline: 3px solid var(--poy-wine);
+  outline-offset: 5px;
+}
+
+/* 02. Títulos e navegação da aplicação de criação. */
+.creation-site h1:not(.quiet-title),
+.creation-site h2,
+.creation-site h3,
+.creation-site .screen-brand,
+.creation-site .auth-card h1,
+.creation-site .page .auth-card h1 {
+  font-family: var(--sans);
+  font-weight: 700;
+  letter-spacing: -.035em;
+}
+
+.creation-site .personal,
+.creation-site:has(.quiet-library) .personal {
+  background: var(--paper);
+  border: 1px solid var(--green);
+  color: var(--green);
+  border-radius: 12px;
+}
+
+.creation-site .button {
+  background: var(--green);
+  font-weight: 700;
+}
+
+.creation-site .button:hover {
+  background: #570900;
+}
+
+.creation-site .button.secondary {
+  border-color: var(--line);
+}
+
+/* 03. Estante: cores planas e linhas estruturais. */
+
+.creation-site .quiet-shelf {
+  border-inline-width: 2px;
+  border-bottom-width: 5px;
+  padding-bottom: 0;
+  box-shadow: none;
+}
+
+.creation-site .quiet-shelf:first-child {
+  border-top-width: 2px;
+}
+
+.creation-site .quiet-book-group + .quiet-book-group,
+.creation-site .quiet-center > .quiet-side:last-child {
+  border-left-width: 2px;
+}
+
+.creation-site .quiet-book-group + .quiet-book-group::before,
+.creation-site .quiet-center > .quiet-side:last-child::before {
+  bottom: 0;
+  left: -2px;
+  width: 2px;
+}
+
+.creation-site .quiet-title {
+  flex: 0 0 auto;
+  font: 800 clamp(36px, 5.7vw, 88px)/1.08 var(--sans);
+  letter-spacing: -.065em;
+  color: var(--ink);
+}
+
+.creation-site .quiet-title a {
+  padding: 14px clamp(12px, 1.5vw, 22px);
+}
+
+.creation-site .quiet-center > .quiet-side:last-child {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.creation-site .quiet-title em {
+  color: var(--red);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.creation-site .quiet-title span:last-child {
+  color: var(--ink);
+}
+
+.creation-site .quiet-library .wall-book {
+  border-radius: 5px 5px 0 0;
+  box-shadow: inset 2px 0 #ffffff30;
+}
+
+.creation-site .shelf-area,
+.creation-site .personal-shelf-menu,
+.creation-site .shelf-zoom-exit,
+.creation-site .shelf-zoom-logout {
+  background: var(--paper);
+}
+
+/* 04. Caixas de texto, formulários e painéis. */
+.creation-site .field input,
+.creation-site .field textarea,
+.creation-site .field select,
+.creation-site .editor-properties .field input,
+.creation-site .editor-properties .field textarea,
+.creation-site #design-inspector input:not([type=checkbox]),
+.creation-site #design-inspector select,
+.creation-site #design-inspector textarea {
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid #c9a4a1;
+  border-radius: 9px;
+  box-shadow: none;
+}
+
+.creation-site .field input:focus,
+.creation-site .field textarea:focus,
+.creation-site .field select:focus {
+  border-color: var(--green);
+}
+
+.creation-site .field label,
+.creation-site .field > span {
+  font-weight: 600;
+}
+
+.creation-site input::placeholder,
+.creation-site textarea::placeholder {
+  color: #765b58;
+  opacity: 1;
+}
+
+.creation-site .auth-card,
+.creation-site .page .auth-card,
+.creation-site .proposal-card,
+.creation-site dialog,
+.creation-site .editor-properties {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 36px #24181608;
+}
+
+.creation-site .search {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+/* 05. Instalação: identidade, leitura e alvos dos gestos. */
+.installation-site header {
+  border-bottom: 1px solid var(--line);
+}
+
+.installation-site .brand {
+  font: 800 clamp(25px, 2.6vw, 36px)/1.1 var(--sans);
+  letter-spacing: -.055em;
+}
+
+.installation-site .brand span {
+  font: 600 10px/1.5 var(--sans);
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+
+.installation-site .intro {
+  margin: 26px auto 38px;
+  max-width: 920px;
+  width: 100%;
+  padding: 24px clamp(16px, 3vw, 40px);
+}
+
+.installation-site .eyebrow {
+  color: var(--green);
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.installation-site h1 {
+  font: 800 clamp(32px, 4.1vw, 64px)/1.08 var(--sans);
+  letter-spacing: -.055em;
+  margin: 18px 0;
+}
+
+.installation-site .intro p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.installation-site #shelf {
+  border-bottom: 7px solid var(--green);
+  box-shadow: none;
+  padding-bottom: 0;
+}
+
+.installation-site .spine {
+  border-radius: 7px 7px 0 0;
+  box-shadow: inset 3px 0 #ffffff30;
+}
+
+.installation-site .spine span {
+  font: 700 clamp(19px, 2.2vw, 30px)/1.2 var(--sans);
+  letter-spacing: -.025em;
+}
+
+.installation-site .spine::after {
+  content: '';
+  width: 18px;
+  height: 5px;
+  margin: auto;
+  border-radius: 3px;
+  background: currentColor;
+}
+
+.installation-site button {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.installation-site #book-name {
+  font: 700 26px/1.2 var(--sans);
+  letter-spacing: -.035em;
+}
+
+.installation-site footer {
+  border-color: var(--line);
+}
+
+.installation-site .footer-note {
+  font: 500 13px/1.5 var(--sans);
+  color: var(--muted);
+}
+
+.installation-site dialog {
+  background: var(--paper);
+  border-color: var(--line);
+  border-radius: 16px;
+}
+
+/* 06. Adaptação a ecrãs pequenos. */
+.creation-site:has(.quiet-library) {
+  background: #d9cfbb;
+}
+
+.creation-site main:has(> .quiet-library) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: #d9cfbb;
+}
+
+.creation-site .quiet-library {
+  width: 100%;
+  max-width: none;
+  height: 100svh;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  background: #d9cfbb;
+}
+
+.creation-site .quiet-title a {
+  border-color: #b8b39d;
+}
+
+#status:empty {
+  display: none;
+}
+
+.creation-site .personal,
+.creation-site:has(.quiet-library) .personal {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+
+.creation-site .personal svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+/* Setas de navegação com o mesmo desenho e centro visual. */
+.creation-site .back-link,
+.creation-site .shelf-zoom-exit,
+.installation-site #return-shelf,
+.creation-site .editor-book-navigation button,
+.creation-site .reader-arrow,
+.installation-site #previous,
+.installation-site #next {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.creation-site .back-link::before,
+.creation-site .shelf-zoom-exit::before,
+.installation-site #return-shelf::before,
+.creation-site .editor-book-navigation button::before,
+.creation-site .reader-arrow::before,
+.installation-site #previous::before,
+.installation-site #next::before {
+  content: '';
+  display: block;
+  position: static;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  margin: 0;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 12H5m6-6-6 6 6 6' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.creation-site .book-navigation-forward button::before,
+.creation-site #flip-next::before,
+.installation-site #next::before {
+  transform: rotate(180deg);
+}
+
+.creation-site .editor-book-navigation {
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  .creation-site .quiet-title {
+  font-size: clamp(25px, 7vw, 42px);
+}
+
+  .creation-site .quiet-title a {
+  padding: 18px 10px;
+  border-radius: 10px;
+}
+
+  .creation-site .quiet-center {
+  gap: 10px;
+}
+
+  .installation-site .intro {
+  margin: 20px auto 28px;
+  padding: 20px 16px;
+}
+}
+
+/* 07. Identidade editorial em vermelho, vinho, branco e carvão. */
+.creation-site .header {
+  max-width: none;
+  background: var(--green);
+  color: var(--paper);
+  border-bottom: 3px solid var(--yellow);
+}
+
+.creation-site .header .personal {
+  background: var(--paper);
+  color: var(--green);
+  border-color: var(--yellow);
+}
+
+.creation-site .button {
+  color: var(--paper);
+  border: 2px solid var(--green);
+  border-radius: 8px 3px 3px 8px;
+  box-shadow: 3px 3px 0 var(--yellow);
+}
+
+.creation-site .button.secondary {
+  background: var(--paper);
+  color: var(--green);
+  border: 2px solid var(--red);
+  box-shadow: none;
+}
+
+.creation-site .button.secondary:hover {
+  background: #f4dedb;
+}
+
+.creation-site .page > h1,
+.creation-site .screen-brand,
+.creation-site .auth-card h1,
+.creation-site .page .auth-card h1 {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+}
+
+.creation-site .auth-card,
+.creation-site .page .auth-card,
+.creation-site .proposal-card,
+.creation-site .simple-book,
+.creation-site dialog {
+  background: var(--paper);
+  border: 2px solid var(--yellow);
+  border-radius: 14px 5px 5px 14px;
+  box-shadow: 5px 5px 0 #24181612;
+}
+
+.creation-site .field input,
+.creation-site .field textarea,
+.creation-site .field select,
+.creation-site #design-inspector input:not([type=checkbox]),
+.creation-site #design-inspector textarea,
+.creation-site #design-inspector select {
+  background: #fff7f5;
+  border-color: #a57773;
+  border-radius: 6px;
+}
+
+.creation-site .badge {
+  background: #f4dedb;
+  color: var(--green);
+}
+
+.creation-site .editor-sidebar,
+.creation-site .editor-properties,
+.creation-site .editor-tools {
+  background: #faecea;
+  border-color: #d2aaa6;
+}
+
+.creation-site .editor-properties {
+  border-radius: 12px;
+}
+
+.creation-site .design-sections button,
+.creation-site .editor-tool-group > summary {
+  color: var(--green);
+  font-weight: 800;
+}
+
+.creation-site .design-sections button[aria-pressed=true],
+.creation-site [data-editor-page][aria-pressed=true] {
+  background: var(--yellow);
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* A estante ocupa o ecrã inteiro com a mesma paleta do menu pessoal. */
+.creation-site:has(.quiet-library),
+.creation-site main:has(> .quiet-library),
+.creation-site .quiet-library {
+  background: var(--green);
+}
+
+.creation-site .quiet-library {
+  --shelf-wood: #ef3b2d;
+}
+
+.creation-site .quiet-title a {
+  background: var(--paper);
+  border: 5px solid var(--yellow);
+  border-left-width: 10px;
+  border-radius: 14px 4px 4px 14px;
+  box-shadow: 4px 4px 0 var(--poy-wine);
+}
+
+.creation-site:has(.quiet-library) .personal {
+  background: var(--paper) !important;
+  border: 2px solid var(--yellow);
+}
+
+.creation-site .search,
+.creation-site .book-stage,
+.creation-site .filters button[aria-pressed=true] {
+  background: #faecea;
+  color: var(--green);
+  border-color: var(--line);
+}
+
+/* A instalação acompanha a identidade sem alterar as composições publicadas. */
+.installation-site {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.installation-site header,
+.installation-site footer {
+  border-color: #ef3b2d66;
+}
+
+.installation-site .brand span,
+.installation-site .footer-note {
+  color: #f4dedb;
+}
+
+.installation-site .intro {
+  background: var(--paper);
+  color: var(--green);
+  border: 5px solid var(--yellow);
+  border-radius: 16px 4px 4px 16px;
+}
+
+.installation-site #shelf {
+  border-bottom-color: var(--yellow);
+}
+
+.installation-site .reader-top,
+.installation-site .pagination {
+  background: var(--paper);
+  color: var(--green);
+  padding: 10px 16px;
+  border-radius: 10px;
+}
+
+.installation-site .spine.selected,
+.installation-site .spine:hover {
+  outline-color: var(--paper);
+}
+
+.installation-site #book-name {
+  color: var(--paper);
+}
+
+@media (max-width: 600px) {
+  .creation-site .quiet-title a {
+  border-width: 3px;
+  border-left-width: 6px;
+}
+}
+
+/* Cada secção acompanha a cor da respetiva lombada no menu pessoal. */
+.creation-site main[data-section="create"],
+.creation-site main[data-section="contribute"] {
+  --section-color: #fffdfd;
+  --section-edge: #ef3b2d;
+}
+
+.creation-site main[data-section="contribute"] {
+  --section-edge: var(--poy-red);
+}
+
+.creation-site main[data-section="my-books"] {
+  --section-color: var(--poy-red);
+  --section-edge: var(--poy-wine);
+}
+
+.creation-site main[data-section="received"] {
+  --section-color: #ef3b2d;
+  --section-edge: var(--poy-wine);
+}
+
+.creation-site main[data-section="my-books"],
+.creation-site main[data-section="received"] {
+  background: var(--section-color);
+  min-height: 100svh;
+}
+
+.creation-site main[data-section] .simple-book,
+.creation-site main[data-section] .proposal-card {
+  background: var(--section-color, var(--paper));
+  border-color: var(--section-edge, var(--yellow));
+  color: var(--green);
+}
+
+.creation-site main[data-section="my-books"] .badge,
+.creation-site main[data-section="received"] .badge {
+  background: #fffdfd;
+  color: #241816;
+}
+
+.creation-site main[data-section="my-books"] .muted,
+.creation-site main[data-section="received"] .muted {
+  color: var(--ink);
+}
+
+.creation-site main[data-section="my-books"] {
+  min-height: 100dvh;
+}
+
+.creation-site main > .page.my-books-page {
+  max-width: 1180px;
+  width: calc(100% - 2 * clamp(12px, 4vw, 48px));
+  margin: 0 auto;
+  padding: clamp(64px, 9dvh, 88px) clamp(12px, 2.5vw, 32px) clamp(12px, 2.5dvh, 24px);
+  background: var(--green);
+  color: var(--paper);
+}
+
+.my-books-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.featured-book {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: clamp(8px, 1.6vw, 20px);
+  padding: 0 12px;
+}
+
+.my-books-heading h1 {
+  margin: 0;
+  font: 400 clamp(28px, min(6vw, 9dvh), 76px)/.98 Georgia, serif;
+  letter-spacing: -.04em;
+}
+
+.shelf-book-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 142px), 1fr));
+  row-gap: 20px;
+}
+
+.my-books-display {
+  margin-top: clamp(8px, 2.5dvh, 24px);
+  container-type: inline-size;
+}
+
+.shelf-book-detail {
+  display: grid;
+  align-items: end;
+  grid-column: span 2;
+  min-width: 0;
+  padding-top: 12px;
+  border-bottom: 10px solid #f4dedb;
+}
+
+@container (width < 284px) {
+  .shelf-book-detail {
+    grid-column: span 1;
+  }
+}
+
+.shelved-book {
+  display: grid;
+  justify-items: center;
+  align-items: end;
+  padding: clamp(6px, 1.4dvh, 14px) 12px 0;
+  border-bottom: 10px solid #f4dedb;
+  background: var(--green);
+}
+
+.owned-bookshelves > :is(.shelved-book, .shelf-book-detail)[hidden] {
+  display: none;
+}
+
+.featured-book-cover.custom-book-thumbnail,
+.shelved-book-cover.custom-book-thumbnail {
+  width: 100%;
+  margin: 0;
+  border-radius: 4px;
+  transform-origin: top left;
+  box-shadow: 4px 3px #d2aaa6, 10px 14px 23px -8px #38271880;
+}
+
+.featured-book-cover {
+  position: relative;
+  z-index: 1;
+  max-width: 190px;
+  justify-self: end;
+}
+
+.shelved-book-cover.custom-book-thumbnail {
+  position: relative;
+  display: block;
+  max-width: min(128px, 16dvh);
+}
+
+.shelved-book-cover button {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+:is(.shelved-book-cover, .featured-book-cover) .design-sheet {
+  margin: 0;
+  border-radius: inherit;
+  box-shadow: none;
+}
+
+.shelved-book-info {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.featured-book .shelved-book-info {
+  padding-block: 8px;
+}
+
+.shelved-book-info h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 400 clamp(1.1rem, 2.4vw, 2rem)/1.2 Georgia, serif;
+}
+
+.my-books-page .shelved-book-info .button {
+  max-width: 100%;
+  padding-inline: clamp(6px, 1.2vw, 16px);
+  text-align: center;
+}
+
+.my-books-page .shelved-book-info .danger {
+  color: #ffe3df;
+}
+
+.my-books-page .saved-drafts {
+  margin-top: clamp(12px, 3.5dvh, 30px);
+}
+
+.my-books-page .saved-drafts > h2 {
+  margin: 0;
+  font: 400 clamp(20px, min(3vw, 5dvh), 34px)/1.2 Georgia, serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .featured-book .shelved-book-info {
+    animation: my-books-appear 420ms ease-out both;
+  }
+
+  .shelved-book-cover {
+    transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+  }
+
+  .shelved-book-cover:is(:hover, :focus-within) {
+    transform: translateY(-5px) rotate(-1deg);
+    box-shadow: 4px 3px #d2aaa6, 12px 19px 26px -8px #38271880;
+  }
+}
+
+@keyframes my-books-appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* A instalação ocupa um único ecrã, com a assinatura do site. */
+html:has(body.installation-site) {
+  height: 100%;
+  overflow: hidden;
+}
+
+body.installation-site {
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.installation-site header {
+  flex: 0 0 auto;
+  justify-content: center;
+  padding: clamp(12px, 3vh, 28px) 20px;
+}
+
+.installation-site h1.installation-title {
+  margin: 0;
+  padding: 8px 18px 12px;
+  background: var(--paper);
+  color: var(--green);
+  border-right: 5px solid var(--yellow);
+  font: 800 clamp(32px, min(7vw, 11vh), 100px)/1.08 var(--sans);
+  letter-spacing: -.065em;
+  white-space: nowrap;
+}
+
+.installation-site .installation-title em {
+  color: var(--red);
+  font-style: normal;
+  font-weight: 500;
+}
+
+.installation-site #installation {
+  flex: 1 1 0;
+  min-height: 0;
+  padding: 16px 5vw 20px;
+}
+
+.installation-site #shelf {
+  flex: 1 1 0;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  padding-top: 24px;
+}
+
+.installation-site #shelf .spine {
+  flex: 1 0 clamp(80px, 10vw, 160px);
+  min-width: 80px;
+}
+
+.installation-site #shelf::-webkit-scrollbar {
+  display: none;
+}
+
+.installation-site footer {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 12px 4vw;
+}
+
+@media (max-height: 500px), (max-width: 600px) {
+  .installation-site .footer-note {
+  display: none;
+}
+
+  .installation-site footer {
+  padding: 8px 4vw;
+  font-size: 10px;
+}
+}
+
+/* Leitura: código discreto no canto e livro ajustado ao espaço disponível. */
+.installation-site.reading header {
+  padding-block: 12px;
+}
+
+.installation-site.reading .installation-title {
+  font-size: clamp(28px, min(5vw, 8vh), 64px);
+}
+
+.installation-site #reader {
+  inset: 0 5vw 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  justify-items: center;
+  align-items: center;
+  align-content: stretch;
+  gap: 12px;
+  min-height: 0;
+}
+
+.installation-site #reader .reader-top {
+  position: fixed;
+  top: max(20px, env(safe-area-inset-top));
+  right: max(20px, env(safe-area-inset-right));
+  z-index: 10;
+  display: block;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.installation-site #book-code {
+  display: block;
+  padding: 7px 10px;
+  font-size: 10px;
+  background: var(--paper);
+  color: var(--green);
+  border-radius: 6px;
+}
+
+.installation-site #reader #book-name {
+  margin: 0;
+  font-size: clamp(18px, 3vh, 26px);
+}
+
+.installation-site #reader #spread {
+  height: 100%;
+  width: auto;
+  aspect-ratio: 10 / 7;
+  max-width: 100%;
+  min-height: 0;
+}
+
+.installation-site #reader .pagination {
+  margin: 0;
+  padding: 6px 14px;
+}
+
+@media (max-width: 600px) {
+  .installation-site.reading header {
+  padding-top: 72px;
+}
+}
+
+/* Todas as setas de voltar partilham posição, tamanho e aparência. */
+.creation-site main .back-link,
+.creation-site main .shelf-zoom-exit,
+.installation-site #return-shelf {
+  position: fixed;
+  inset: max(20px, env(safe-area-inset-top)) auto auto max(20px, env(safe-area-inset-left));
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fffdfd;
+  color: #241816;
+  font-size: 0;
+  line-height: 1;
+}
+
+/* A paleta da estante acompanha o editor. */
+.creation-site:has(.visual-editor),
+.creation-site main:has(> .visual-editor),
+.creation-site .visual-editor {
+  background: var(--green);
+}
+.creation-site .visual-editor {
+  --editor-panel: var(--paper);
+  --editor-control: #fff7f5;
+  --editor-line: #d2aaa6;
+  --editor-accent: #a13b38;
+  color: var(--ink);
+}
+.creation-site .visual-editor .editor-sidebar,
+.creation-site .visual-editor .editor-properties {
+  margin-block: clamp(10px, 2.2dvh, 24px);
+  margin-inline: clamp(8px, 1vw, 16px);
+  background: var(--editor-panel);
+  border-color: var(--editor-line);
+  border-radius: 10px;
+  box-shadow: inset 0 3px var(--yellow);
+}
+
+.creation-site .visual-editor .editor-sidebar {
+  margin-block-start: calc(max(20px, env(safe-area-inset-top)) + 56px);
+  padding-block-start: 16px;
+}
+
+.creation-site .visual-editor .editor-canvas {
+  background: var(--poy-field);
+}
+
+.creation-site .visual-editor :is(.editor-sidebar, .editor-canvas, .editor-properties) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--poy-wine) transparent;
+}
+
+.creation-site .visual-editor :is(.editor-sidebar, .editor-canvas, .editor-properties):hover {
+  scrollbar-color: var(--red) transparent;
+}
+.creation-site .visual-editor .editor-canvas-head,
+.creation-site .visual-editor .design-part-title,
+.creation-site .visual-editor #live-preview > .design-hint {
+  color: var(--paper);
+}
+.creation-site .visual-editor .design-hint,
+.creation-site .visual-editor label,
+.creation-site .visual-editor summary {
+  color: var(--green);
+}
+.creation-site .visual-editor button,
+.creation-site .visual-editor .button.secondary {
+  background: var(--editor-control);
+  color: var(--green);
+  border-color: var(--editor-line);
+  box-shadow: none;
+}
+.creation-site .visual-editor button:not(:disabled):hover,
+.creation-site .visual-editor .button.secondary:hover {
+  background: #f4dedb;
+  border-color: var(--editor-accent);
+}
+.creation-site .visual-editor .button:not(.secondary),
+.creation-site .visual-editor .button:not(.secondary):hover {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--paper);
+  box-shadow: none;
+}
+
+.creation-site .visual-editor button[aria-pressed=true] {
+  background: var(--yellow);
+  border-color: var(--poy-wine);
+  color: var(--ink);
+}
+
+.creation-site .visual-editor .cover-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.creation-site .visual-editor :is(#cover-tools, .design-background)[hidden] {
+  display: none;
+}
+
+.creation-site .visual-editor #cover-tools {
+  padding: 12px 0;
+  border-block: 1px solid var(--editor-line);
+}
+
+.creation-site .visual-editor #cover-tools h2 {
+  margin: 0 0 8px;
+  font-size: .875rem;
+}
+
+.creation-site .visual-editor .cover-details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 84px), 1fr));
+  gap: 6px;
+}
+
+.creation-site .visual-editor .cover-details button {
+  padding: 6px;
+  font-size: .75rem;
+}
+
+.creation-site .visual-editor #cover-tools .cover-swatches {
+  margin-bottom: 12px;
+}
+
+.creation-site .visual-editor .cover-swatches .cover-swatch {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.creation-site .visual-editor .cover-swatches .cover-swatch[aria-pressed=true] {
+  box-shadow: inset 0 0 0 2px white, 0 0 0 1px var(--ink);
+}
+.creation-site .visual-editor input:not([type=checkbox]):not([type=range]),
+.creation-site .visual-editor textarea,
+.creation-site .visual-editor select {
+  background: var(--editor-control);
+  border-color: var(--editor-line);
+  color: var(--ink);
+}
+
+.creation-site .visual-editor .atelier-upload {
+  padding: 12px;
+  border: 1px dashed var(--editor-accent);
+  border-radius: 8px;
+  background: var(--editor-control);
+  font-weight: 600;
+}
+
+.creation-site .visual-editor .atelier-upload input[type=file] {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font: 500 12px/1.4 var(--sans);
+}
+
+.creation-site .visual-editor .atelier-upload ::file-selector-button {
+  margin-inline-end: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--green);
+  border-radius: 5px;
+  background: var(--yellow);
+  color: var(--green);
+  font: 700 12px/1.4 var(--sans);
+  cursor: pointer;
+}
+
+.creation-site .visual-editor .atelier-upload ::file-selector-button:hover {
+  background: #f4dedb;
+}
+.creation-site .visual-editor input[type=range],
+.creation-site .visual-editor input[type=checkbox] {
+  accent-color: var(--editor-accent);
+}
+.creation-site .visual-editor .editor-tool-group,
+.creation-site .visual-editor #design-inspector,
+.creation-site .visual-editor .design-background,
+.creation-site .visual-editor .editor-page-navigation,
+.creation-site .visual-editor .editor-layer-navigation {
+  border-color: var(--editor-line);
+}
+.creation-site .visual-editor .badge {
+  background: #f4dedb;
+  color: var(--green);
+}
+.creation-site .visual-editor button:focus-visible,
+.creation-site .visual-editor input:focus-visible,
+.creation-site .visual-editor textarea:focus-visible,
+.creation-site .visual-editor select:focus-visible {
+  outline: 2px solid var(--editor-accent);
+  outline-offset: 3px;
+}
+.creation-site .visual-editor :is(#photo-handles, #object-handles) {
+  border-color: var(--editor-accent);
+}
+.creation-site .visual-editor :is(#photo-handles, #object-handles) :is(.photo-handle, .rotation-handle),
+.creation-site .visual-editor :is(#photo-handles, #object-handles) output {
+  background: var(--editor-accent);
+  color: #fff;
+  border-color: #fff;
+  box-shadow: 0 0 0 1px var(--editor-accent);
+}
+.creation-site .visual-editor .rotation-handle::after {
+  background: var(--editor-accent);
+}
+.creation-site .visual-editor #design-sheet .design-element.selected,
+.creation-site .visual-editor #design-sheet .design-element[contenteditable]:focus {
+  outline-color: var(--editor-accent);
+}
+/* Fundo e navegação comuns a todas as páginas. */
+body.creation-site,
+.creation-site main,
+.creation-site main[data-section],
+.creation-site main > .page,
+.creation-site main > .stack-area,
+.creation-site main > .quiet-library,
+.creation-site main .auth-page {
+  background: var(--green);
+}
+.creation-site main[data-section] {
+  --section-color: var(--paper);
+  --section-edge: #c9a4a1;
+}
+.creation-site main > .page {
+  color: var(--paper);
+}
+.creation-site .page > :is(h1, h2, h3, p, .eyebrow, .section-head, .muted),
+.creation-site .page > .section-head :is(h1, h2, p),
+.creation-site .reader-page > .design-hint,
+.creation-site .reader-page > .code-label,
+.creation-site .reader-page .page-controls > span {
+  color: var(--paper);
+}
+.creation-site main[data-section] :is(.auth-card, .simple-book, .proposal-card),
+.creation-site .page .auth-card {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: #c9a4a1;
+}
+.creation-site .page .auth-card :is(h1, h2, h3, p, label),
+.creation-site :is(.simple-book, .proposal-card) :is(h1, h2, h3, p) {
+  color: var(--ink);
+}
+.creation-site main .back-link,
+.creation-site main .shelf-zoom-exit,
+.creation-site .visual-editor .editor-sidebar .back-link {
+  background: var(--green);
+  color: var(--paper);
+  border: 1px solid #d2aaa6;
+  box-shadow: none;
+}
+.creation-site main .back-link:hover,
+.creation-site main .shelf-zoom-exit:hover,
+.creation-site .visual-editor .editor-sidebar .back-link:hover {
+  background: #570900;
+  border-color: var(--paper);
+}
+.creation-site main .back-link::before,
+.creation-site main .shelf-zoom-exit::before {
+  color: inherit;
+}
+.creation-site .visual-editor .editor-canvas-head .design-hint,
+.creation-site .visual-editor #live-preview > .design-hint {
+  color: var(--paper);
+}
+
+/* Capas dos formulários, com margem de encadernação e folhas à vista. */
+.creation-site main > .page.auth-page {
+  --cover-accent: var(--blue);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  width: 100%;
+  max-width: none;
+  min-height: 100svh;
+  padding: 76px clamp(20px, 5vw, 64px) 40px;
+}
+
+.creation-site .auth-page:has(#book-start-form) {
+  --cover-accent: var(--yellow);
+}
+
+.creation-site .auth-page:has(#code-form) {
+  --cover-accent: var(--red);
+}
+
+.creation-site main > .auth-page .auth-card {
+  position: relative;
+  width: min(100%, 490px);
+  max-width: none;
+  margin: 0 auto;
+  padding: clamp(22px, 5vw, 38px);
+  border: 2px solid var(--cover-accent);
+  border-left-width: 9px;
+  border-radius: 19px 3px 3px 19px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 2px 3px 0 var(--line), 5px 6px 0 var(--paper),
+    8px 9px 0 var(--cover-accent), 12px 15px 0 #570900;
+}
+
+.creation-site main > .auth-page .auth-card h1 {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font: 800 clamp(24px, 5vw, 34px)/1.15 var(--sans);
+  text-transform: none;
+}
+
+.creation-site .auth-page .auth-card .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.creation-site .auth-page .auth-card .field input {
+  min-height: 44px;
+  background: #fff7f5;
+  border-color: #a57773;
+}
+
+.creation-site .auth-page .auth-card .button {
+  min-height: 44px;
+  box-shadow: 3px 3px 0 var(--cover-accent);
+}
+
+.creation-site .auth-page .auth-card .form-error {
+  color: #8b3326;
+}
+
+:is(.spine, .spine-preview) {
+  position: relative;
+  isolation: isolate;
+}
+.spine-art {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: -1;
+}
+.creation-site #modal:has(#spine-form) {
+  width: min(900px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 20px);
+  padding: clamp(12px, 2vw, 22px);
+}
+
+.spine-dialog-heading {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: var(--paper);
+}
+
+.spine-dialog-heading #modal-title {
+  margin: 0;
+}
+
+.spine-dialog-heading .spine-close {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font: 400 28px/1 var(--sans);
+}
+
+.spine-dialog-heading .spine-close:hover {
+  background: #f4dedb;
+}
+
+#spine-form .spine-editor {
+  margin: 6px 0 10px;
+}
+
+#spine-form .spine-settings {
+  gap: 8px;
+}
+
+#spine-form .spine-settings fieldset {
+  padding: 6px 8px;
+}
+
+#spine-form .spine-settings .field {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+#spine-form .spine-settings .spine-corners {
+  margin-top: 8px;
+}
+
+#spine-form .spine-settings .field :is(input, select) {
+  min-height: 36px;
+  padding: 6px 8px;
+}
+
+#spine-form .spine-preview {
+  width: min(85%, 58px);
+  aspect-ratio: 1 / 3.6;
+}
+
+@media (min-width: 640px) {
+  #spine-form .spine-settings {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+
+  #spine-form .spine-text-properties {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  #spine-form .spine-detail-settings {
+    grid-column: 1 / -1;
+  }
+
+  #spine-form .spine-format-options {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+}
+
+.spine-format-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 64px), 1fr));
+  gap: 6px;
+}
+.spine-format-options button {
+  padding: 5px 3px;
+  border: 1px solid var(--line);
+  background: #fff7f5;
+  color: #241816;
+  border-radius: 5px;
+}
+.spine-format-options button[aria-pressed=true] {
+  outline: 2px solid #a13b38;
+  outline-offset: 1px;
+}
+.spine-format-sample {
+  display: block;
+  width: 16px;
+  height: 36px;
+  margin: 0 auto 6px;
+  background-color: #d2aaa6;
+  background-size: 100% 100%;
+  border-radius: 3px;
+}
+.spine-format-options small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.creation-site .reader-arrow {
+  box-shadow: none;
+}
+.creation-site .reader-arrow:not(:disabled):hover {
+  background: #faecea;
+  border-color: #a13b38;
+}
+.creation-site .reader-arrow:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+body.creation-site:has(.published-book-reader) {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 0;
+}
+
+.creation-site:has(.published-book-reader) > .header {
+  flex: none;
+}
+
+.creation-site main:has(> .published-book-reader) {
+  flex: 1;
+  min-height: 0;
+  overflow: clip;
+}
+
+.creation-site main > .page.published-book-reader {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  height: 100%;
+  min-height: 0;
+  padding: 4px clamp(12px, 3vw, 40px) 8px;
+  margin-block: 0;
+}
+
+.published-book-reader > h1 {
+  margin: clamp(12px, 3dvh, 30px) 0 4px;
+  font-size: clamp(18px, 4dvh, 32px);
+}
+
+.published-book-reader .reading-viewport {
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.published-book-reader .flipbook:is(.closed, .open) {
+  width: min(100cqw, 900px, calc(max(0px, 100cqh - 24px) * var(--book-ratio)));
+  max-width: none;
+  margin: 0;
+  --book-ratio: .714286;
+}
+
+.published-book-reader .flipbook.open {
+  --book-ratio: 1.428572;
+}
+
+.published-book-reader .atelier-spread {
+  margin: 0;
+}
+
+.published-book-reader .atelier-page small {
+  margin: 4px 0 0;
+}
+
+.published-book-reader :is(.page-controls, .review-actions, .code-label) {
+  margin: 4px 0 0;
+}
+
+.published-book-reader .review-actions:empty {
+  display: none;
+}
+
+
+/* Composição da entrada e do menu pessoal. */
+.creation-site:has(:is(.brand-landing, .stack-area)) > .header {
+  display: none;
+}
+
+.creation-site main:has(> :is(.brand-landing, .stack-area)) {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.creation-site main > :is(.brand-landing, .stack-area) {
+  position: relative;
+  container-type: size;
+  width: 100%;
+  height: 100dvh;
+  background: var(--poy-field);
+  color: var(--paper);
+}
+
+.brand-books {
+  --spine-unit: min(100cqw / 480, 100cqh / 340);
+  position: absolute;
+  inset: 0;
+}
+
+.brand-spine {
+  --row-base: 154;
+  position: absolute;
+  left: calc((var(--x) + var(--w) / 2) * 100% / 480 - var(--w) * var(--spine-unit) / 2);
+  top: calc(var(--row-base) * 100% / 340 + (var(--y) - var(--row-base)) * var(--spine-unit));
+  width: calc(var(--w) * var(--spine-unit));
+  height: calc(var(--h) * var(--spine-unit));
+  background: var(--cover);
+  overflow: hidden;
+  transform: rotate(var(--angle));
+}
+
+.brand-spine:nth-child(n + 10) { --row-base: 318; }
+.brand-spine.round { border-radius: calc(14 * var(--spine-unit)); }
+.brand-band {
+  position: absolute;
+  inset-inline: 0;
+  background: var(--poy-field);
+}
+
+.brand-intro {
+  position: absolute;
+  inset: 57% 4% 5% 46%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.creation-site .brand-intro h1,
+.creation-site .stack-heading h1 {
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.12;
+}
+
+.creation-site .brand-intro h1 {
+  font-size: min(7.8cqw, 11cqh);
+  white-space: nowrap;
+}
+
+.brand-intro h1 span,
+.stack-heading h1 span {
+  color: var(--poy-ink);
+}
+
+.brand-intro p {
+  margin: .65em 0 1.25em;
+  font-size: clamp(.75rem, min(1.58cqw, 2.25cqh), 1.625rem);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.brand-entry {
+  display: grid;
+  place-items: center;
+  width: min(68%, 34rem);
+  min-height: max(44px, min(7.7cqw, 10.8cqh));
+  margin-inline: auto;
+  padding: 8px 12px 8px clamp(1.75rem, 5cqw, 4rem);
+  border-radius: min(2.5cqw, 3.5cqh);
+  background: linear-gradient(90deg, var(--poy-wine) 10%, var(--poy-field) 10% 12%, var(--poy-wine) 12% 14%, var(--poy-field) 14% 16%, var(--poy-wine) 16%);
+  color: var(--paper);
+  font-size: max(.875rem, min(2.4cqw, 3.4cqh));
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.stack-heading {
+  position: absolute;
+  inset: 4.5% 4% auto 3.7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+.creation-site .stack-heading h1 {
+  font-size: clamp(1.4rem, min(4.45cqw, 6.3cqh), 4rem);
+}
+
+.stack-profile {
+  position: relative;
+}
+
+.stack-profile summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--poy-wine);
+  cursor: pointer;
+  list-style: none;
+}
+
+.stack-profile summary::-webkit-details-marker { display: none; }
+
+.stack-profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  display: grid;
+  gap: .5rem;
+  min-width: 11rem;
+  padding: .875rem;
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.stack-profile-menu button {
+  justify-self: start;
+  color: var(--poy-wine);
+}
+
+.personal-book-stack {
+  position: absolute;
+  top: 54.8%;
+  left: 50.8%;
+  width: min(66%, 93cqh);
+  aspect-ratio: 484 / 339;
+  transform: translate(-50%, -50%);
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: 78fr 70fr 99fr 92fr;
+}
+
+.stack-book {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding-inline: 4% 6%;
+  color: var(--paper);
+  font-size: max(1rem, 6.06cqw);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+.stack-book[href="#codigo"] {
+  margin-inline: 10.8% 29.5%;
+  padding-inline-start: 7.7%;
+  border-radius: 3.5cqw;
+  background: linear-gradient(90deg, var(--poy-wine) 85%, var(--poy-field) 85% 89.5%, var(--poy-wine) 89.5% 90.6%, var(--poy-field) 90.6% 92%, var(--poy-wine) 92%);
+}
+
+.stack-book[href="#meus-livros"] {
+  justify-content: flex-end;
+  margin-inline: 18.6% 7%;
+  background: linear-gradient(90deg, var(--paper) 7.7%, var(--poy-field) 7.7% 9%, var(--paper) 9% 10.1%, var(--poy-field) 10.1% 12.2%, var(--paper) 12.2%);
+  color: var(--ink);
+}
+
+.stack-book[href="#recebidas"] {
+  margin-inline-start: 10.8%;
+  border-radius: 3.5cqw;
+  background: linear-gradient(90deg, var(--ink) 76%, var(--poy-field) 76% 82.6%, var(--ink) 82.6%);
+}
+
+.stack-book[href="#criar"] {
+  justify-content: flex-end;
+  margin-inline-end: 8.5%;
+  padding-inline-end: 8.5%;
+  background: linear-gradient(90deg, var(--poy-red) 6.6%, transparent 6.6% 11.3%, var(--poy-red) 11.3%);
+  color: var(--paper);
+}
+
+:is(.brand-entry, .stack-book, .stack-heading a, .stack-profile summary):hover {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+:is(.brand-entry, .stack-book, .stack-heading a, .stack-profile summary):focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+}
+
+@media (max-aspect-ratio: 4/5), (max-width: 440px) {
+  .brand-books {
+    --spine-unit: min(100cqw / 480, 61cqh / 340);
+    inset: 2% 0 37%;
+  }
+
+  .brand-intro {
+    inset: 65% 5% 4%;
+  }
+
+  .creation-site .brand-intro h1 { font-size: min(10cqw, 8cqh); }
+  .brand-entry { width: fit-content; max-width: 100%; margin-inline: auto; padding-inline: 2.75rem 1.25rem; }
+}
+
+@media (max-width: 600px) {
+  .personal-book-stack { width: min(89%, 93cqh); }
+  .stack-book { padding-inline-end: 8%; }
+  .stack-book[href="#recebidas"] { padding-inline-end: 24%; }
+  .stack-book[href="#criar"] { color: var(--ink); }
+}
