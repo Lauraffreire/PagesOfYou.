@@ -144,13 +144,14 @@ CHECKS = """
       'Apresentar os cinco detalhes disponíveis e a opção lisa');
     const spineForm = document.querySelector('#spine-form');
     const palette = ['#ef3b2d', '#570900', '#241816', '#fffdfd'];
+    const spinePalette = ['#f4e6cc', '#f43220', '#680e0e', '#2b201d', '#fffdfd'];
     assert([...main.querySelectorAll('[data-cover-color]')].map(button => button.dataset.coverColor).join() === palette.join(),
       'A capa apresenta só as quatro amostras de cor');
     assert(['background', 'patternColor', 'color'].every(name =>
-      [...spineForm.elements[name]].map(option => option.value).join() === palette.join()),
-      'Fundo, detalhes e letras usam a paleta do site');
-    spineForm.elements.background.value = '#570900';
-    spineForm.elements.patternColor.value = '#ef3b2d';
+      [...spineForm.elements[name]].map(option => option.value).join() === spinePalette.join()),
+      'Fundo, detalhes e letras usam a paleta das lombadas');
+    spineForm.elements.background.value = '#680e0e';
+    spineForm.elements.patternColor.value = '#f4e6cc';
     spineForm.elements.color.value = '#fffdfd';
     spineForm.elements.fontSize.value = '5.5';
     assert(spineForm.elements.fontSize.checkValidity(), 'Tamanho da lombada aceita valores abaixo de 14');
@@ -158,13 +159,13 @@ CHECKS = """
     const spinePreview = document.querySelector('.spine-preview');
     spineForm.elements.corners.value = 'straight';
     spineForm.elements.corners.dispatchEvent(new Event('input', {bubbles: true}));
-    assert(getComputedStyle(spinePreview).borderTopLeftRadius === '0px', 'Escolher bordas retas para um detalhe arredondado');
+    assert(getComputedStyle(spinePreview).clipPath.startsWith('polygon('), 'Escolher bordas recortadas');
     spineForm.elements.corners.value = 'rounded';
     spineForm.elements.corners.dispatchEvent(new Event('input', {bubbles: true}));
-    assert(getComputedStyle(spinePreview).backgroundColor === 'rgb(87, 9, 0)' &&
+    assert(getComputedStyle(spinePreview).backgroundColor === 'rgb(104, 14, 14)' &&
       getComputedStyle(spinePreview).borderTopLeftRadius !== '0px' &&
       spineForm.elements.color.value === '#fffdfd' &&
-      spineForm.elements.patternColor.value === '#ef3b2d', 'Combinar os detalhes da entrada com a paleta do site');
+      spineForm.elements.patternColor.value === '#f4e6cc', 'Combinar as faixas com a paleta das lombadas');
     spineForm.requestSubmit();
     document.querySelector('[data-decoration="paper-rose"]').click();
     const paper = activeDesign().elements.at(-1);
@@ -232,8 +233,8 @@ CHECKS = """
     await wait();
     const book = state.books[0];
     assert(book?.name === 'Pessoa de teste', 'Publicar livro no serviço simulado');
-    assert(book.spine?.format === 'site-top-lines' && book.spine.background === '#570900' &&
-      book.spine.patternColor === '#ef3b2d' && book.spine.color === '#fffdfd' &&
+    assert(book.spine?.format === 'site-top-lines' && book.spine.background === '#680e0e' &&
+      book.spine.patternColor === '#f4e6cc' && book.spine.color === '#fffdfd' &&
       book.spine.fontSize === 5.5 && book.spine.corners === 'rounded',
       'Publicar detalhes, cores e tamanho das letras da lombada');
     const shelfBook = {...book, id: 'shelf-test', name: 'Outro livro'};

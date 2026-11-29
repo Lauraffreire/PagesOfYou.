@@ -45,27 +45,31 @@ function baseDesignMarkup(design, editable = false) {
 function editBookSpine() {
   const presets = PoyObjects.siteSpinePresets.filter(preset => preset.id !== 'site-outline');
   const [firstPreset] = presets;
+  const spinePalette = [
+    ['#f4e6cc', 'Creme'], ['#f43220', 'Vermelho vivo'], ['#680e0e', 'Vinho'],
+    ['#2b201d', 'Carvão'], ['#fffdfd', 'Branco']
+  ];
   const value = {
     title: editorCache.values?.name || editorCache.bookInfo?.name || 'O meu livro',
     fontSize: 28,
     direction: 'down',
     background: firstPreset.background,
-    color: '#fffdfd',
+    color: PoyObjects.spineTextColor(firstPreset),
     format: firstPreset.id,
     pattern: 'none',
-    patternColor: bookPalette[0][0],
+    patternColor: firstPreset.patternColor,
     ...editorCache.spine
   };
   let format = PoyObjects.spineFormat(value.format);
   let pattern = pagePattern(value.pattern);
   const fontSize = size => size !== '' && Number.isFinite(Number(size)) && Number(size) >= 0 ? Number(size) : 28;
-  const details = [...presets, { id: 'plain', label: 'Lisa', background: '#570900' }];
+  const details = [...presets, { id: 'plain', label: 'Lisa', background: '#680e0e' }];
   const colorField = (name, label) => {
     const current = designColor(value[name]).toLowerCase();
-    const saved = bookPalette.some(([color]) => color === current) ? '' :
+    const saved = spinePalette.some(([color]) => color === current) ? '' :
       '<input type="radio" name="' + name + '" value="' + current + '" checked hidden>';
     return '<div class="spine-color-group" role="group" aria-label="' + label + '"><span>' + label + '</span>' +
-      '<div class="spine-swatches">' + saved + bookPalette.map(([color, title]) =>
+      '<div class="spine-swatches">' + saved + spinePalette.map(([color, title]) =>
         '<input type="radio" class="spine-swatch" name="' + name + '" value="' + color +
         '" aria-label="' + title + '" title="' + title + '" style="--swatch:' + color + '"' +
         (color === current ? ' checked' : '') + '>').join('') + '</div></div>';
@@ -78,7 +82,7 @@ function editBookSpine() {
     '<fieldset><legend>Cores</legend><div class="spine-colors">' +
     colorField('background', 'Fundo') + colorField('patternColor', 'Detalhes') + colorField('color', 'Letras') +
     '</div><label class="field spine-corners">Bordas<select name="corners">' +
-    '<option value="straight">Retas</option><option value="rounded">Arredondadas</option>' +
+    '<option value="straight">Recortadas</option><option value="rounded">Arredondadas</option>' +
     '</select></label></fieldset><fieldset><legend>Texto</legend>' +
     '<label class="field">Texto da lombada (opcional)<input name="title" maxlength="100" value="' + e(value.title) + '"></label>' +
     '<div class="spine-text-properties">' +
@@ -88,9 +92,8 @@ function editBookSpine() {
     '<fieldset class="spine-detail-settings"><legend>Detalhes</legend><div class="spine-format-options">' +
     details.map(detail =>
       '<button type="button" data-spine-format="' + detail.id + '"><i class="spine-format-sample" aria-hidden="true" style="' +
-      'background-color:' + detail.background + ';' + PoyObjects.spineArt(detail.id,
-        detail.background === '#ef3b2d' || detail.background === '#fffdfd' ? '#570900' : '#ef3b2d') +
-      'border-radius:' + (detail.radius || '0') +
+      'background-color:' + detail.background + ';' + PoyObjects.spineArt(detail.id, detail.patternColor) +
+      'clip-path:' + PoyObjects.spineContour(detail.id) +
       '"></i><small>' + detail.label + '</small></button>'
     ).join('') + '</div></fieldset></div>' +
     '<figure class="spine-preview-panel"><figcaption>Pré-visualização</figcaption>' +
@@ -117,7 +120,8 @@ function editBookSpine() {
     const node = form.querySelector('.spine-preview');
     node.className = 'spine-preview spine-pattern-' + spine.pattern;
     node.style.backgroundColor = spine.background;
-    node.style.borderRadius = spine.corners === 'rounded' ? '32% / 9%' : '0';
+    node.style.clipPath = PoyObjects.spineContour(spine.format);
+    node.classList.toggle('spine-rounded', spine.corners === 'rounded');
     node.querySelector('.spine-art').style.cssText = PoyObjects.spineArt(spine.format, spine.patternColor);
     form.querySelectorAll('[data-spine-format]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.spineFormat === spine.format));
