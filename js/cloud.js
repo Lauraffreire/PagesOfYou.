@@ -138,7 +138,7 @@ async function bootstrapCloud() {
   if (cloudLoading) return;
   cloudLoading = true;
   try {
-    const client = PoyCloud.connection();
+    const client = await PoyCloud.connection();
     if (!authSubscription) {
       authSubscription = client.auth.onAuthStateChange((event, nextSession) => {
         if (event === 'PASSWORD_RECOVERY') recoveryMode = true;
@@ -147,7 +147,7 @@ async function bootstrapCloud() {
           if (!started || authOperation) return;
           if (event === 'PASSWORD_RECOVERY') navigate('#recuperar', true);
           if (event === 'TOKEN_REFRESHED' || event === 'INITIAL_SESSION') return;
-          if ((nextSession?.user?.id || null) !== (user?.id || null)) {
+          if ((nextSession?.user?.id || null) !== (user?.authId || null)) {
             if (dirty && editorCache?.key.startsWith('book/')) await saveBookDraft();
             await session(nextSession?.user || null);
             render(false);

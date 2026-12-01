@@ -3,7 +3,25 @@
 window.PoyCloud = (() => {
   const config = window.POY_SUPABASE_CONFIG;
   let client;
+  let neonClient;
+  const neon = window.POY_NEON_CONFIG;
+  function neonConnection() {
+    neonClient ||= import('https://esm.sh/@neondatabase/neon-js@0.9.0-beta?bundle')
+      .then(({ createClient, SupabaseAuthAdapter }) => createClient({
+        auth: { url: neon.authUrl, allowAnonymous: true, adapter: SupabaseAuthAdapter() },
+        dataApi: { url: neon.dataApiUrl }
+      }))
+      .catch(error => {
+        neonClient = null;
+        throw error;
+      });
+    return neonClient;
+  }
   function connection() {
+    if (neon?.authUrl || neon?.dataApiUrl) {
+      if (!neon.authUrl || !neon.dataApiUrl) throw new Error('Preencha os dois endere?os do Neon.');
+      return neonConnection();
+    }
     if (!config?.url || !config?.publishableKey || !window.supabase?.createClient) {
       throw new Error('Não foi possível carregar a ligação online. Verifique a Internet e volte a tentar.');
     }
@@ -37,13 +55,20 @@ window.PoyCloud = (() => {
       memories: Array.isArray(row.data.memories) ? row.data.memories : [], _revision: row.updated_at };
   }
   async function publicBooks() {
-    return (await allRows(() => connection().from('poy_books').select('*')
+    const database = await connection();
+    return (await allRows(() => database.from('poy_books').select('*')
       .eq('visibility', 'public').order('id'))).map(book);
   }
+  async function accountId(account) {
+    if (!neon?.authUrl) return account.id;
+    const database = await connection();
+    return check(await database.rpc('poy_my_account'));
+  }
   async function collection(signedIn) {
+    const database = await connection();
     const [books, requests] = await Promise.all([
-      allRows(() => connection().from('poy_books').select('*').order('id')),
-      signedIn ? allRows(() => connection().from('poy_contributions').select('*').order('id')) : []
+      allRows(() => database.from('poy_books').select('*').order('id')),
+      signedIn ? allRows(() => database.from('poy_contributions').select('*').order('id')) : []
     ]);
     const contributions = requests.map(row => ({ ...row.data, id: row.id,
       bookId: row.book_id, senderId: row.sender_id, status: row.status }));
@@ -82,7 +107,7 @@ window.PoyCloud = (() => {
   async function commit(before, after) {
     const payload = changes(before, after);
     if (Object.values(payload).every(items => !items.length)) return;
-    try { check(await connection().rpc('poy_commit', { p_changes: payload })); }
+    try { check(await (await connection()).rpc('poy_commit', { p_changes: payload })); }
     catch (error) {
       // Uma resposta pode perder-se depois de o servidor guardar. Confirma o
       // resultado antes de pedir outra tentativa, evitando publicações duplicadas.
@@ -102,6 +127,9 @@ window.PoyCloud = (() => {
   }
   function message(error) {
     const text = error?.message || '';
+    if (neon?.dataApiUrl && /permission denied for table poy_books/i.test(text)) {
+      return 'O Neon ainda não permite ler os livros. Execute 03-data-api.sql na base neondb e volte a tentar.';
+    }
     if (/poy_commit|PGRST202/.test(text)) return 'Falta concluir a configuração da base de dados (02-operacoes.sql).';
     if (/invalid login credentials/i.test(text)) return 'Email ou palavra-passe incorretos.';
     if (/email not confirmed/i.test(text)) return 'Confirme o seu email antes de entrar.';
@@ -111,5 +139,5 @@ window.PoyCloud = (() => {
     if (/row-level security|permission denied/i.test(text)) return 'Não tem autorização para esta operação. Verifique a sua sessão.';
     return text || 'Não foi possível concluir a operação. Volte a tentar.';
   }
-  return { connection, check, collection, publicBooks, commit, changes, message };
+  return { connection, check, accountId, collection, publicBooks, commit, changes, message };
 })();

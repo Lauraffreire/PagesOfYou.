@@ -1,4 +1,25 @@
 /* Navegação protegida, diálogos e autenticação. */
+function authReturnUrl() {
+  if (!['http:', 'https:'].includes(location.protocol)) {
+    const error = new Error('Abra o PagesOfYou no servidor local para continuar.');
+    error.localAuthUrl = 'http://localhost:5500/' + location.hash;
+    throw error;
+  }
+  const url = new URL(location.href);
+  url.hash = '';
+  return url.href;
+}
+
+function showAuthError(element, error) {
+  element.textContent = PoyCloud.message(error);
+  if (error?.localAuthUrl) {
+    const link = document.createElement('a');
+    link.href = error.localAuthUrl;
+    link.textContent = 'Abrir formulário';
+    element.append(' ', link);
+  }
+}
+
 function back(href = '#area', text = 'Voltar à área pessoal') {
   return '<a class="back-link back-link-with-icon" href="' + e(href) + '" aria-label="' + e(text) + '">' +
     '<svg class="back-link-icon" viewBox="0 0 100 69" aria-hidden="true">' +
@@ -54,7 +75,7 @@ function closeModal() {
 }
 
 async function session(account) {
-  const nextUser = account ? { id: account.id, email: account.email,
+  const nextUser = account ? { id: await PoyCloud.accountId(account), authId: account.id, email: account.email,
     name: account.user_metadata?.name || account.email?.split('@')[0] || 'A minha conta' } : null;
   if (user?.id !== nextUser?.id) {
     sessionGeneration++;
@@ -98,12 +119,12 @@ function auth(register = false) {
     authOperation = true;
     error.textContent = '';
     try {
-      const client = PoyCloud.connection();
+      const client = await PoyCloud.connection();
       let result;
       if (register) {
         if (!data.name.trim()) throw new Error('Indique o seu nome.');
         result = PoyCloud.check(await client.auth.signUp({ email, password: data.password,
-          options: { data: { name: data.name.trim() }, emailRedirectTo: location.href.split('#')[0] } }));
+          options: { data: { name: data.name.trim() }, emailRedirectTo: authReturnUrl() } }));
         if (!result.session) {
           error.textContent = 'Consulte o seu email e confirme a conta. Depois, volte para iniciar sessão.';
           return;
@@ -112,7 +133,7 @@ function auth(register = false) {
       await session(result.user);
       navigate(loginDestination, true);
       announce('Sessão iniciada.');
-    } catch (failure) { error.textContent = PoyCloud.message(failure); }
+    } catch (failure) { showAuthError(error, failure); }
     finally { submit.disabled = false; authOperation = false; }
   };
 }
@@ -133,17 +154,17 @@ function recover() {
     submit.disabled = true;
     try {
       if (recoveryMode) {
-        PoyCloud.check(await PoyCloud.connection().auth.updateUser({ password: value }));
+        PoyCloud.check(await (await PoyCloud.connection()).auth.updateUser({ password: value }));
         recoveryMode = false;
         navigate('#area', true);
         announce('Palavra-passe atualizada.');
       } else {
-        PoyCloud.check(await PoyCloud.connection().auth.resetPasswordForEmail(value.trim(), {
-          redirectTo: location.href.split('#')[0]
+        PoyCloud.check(await (await PoyCloud.connection()).auth.resetPasswordForEmail(value.trim(), {
+          redirectTo: authReturnUrl()
         }));
         message.textContent = 'Se existir uma conta com este email, receberá uma ligação de recuperação.';
       }
-    } catch (error) { message.textContent = PoyCloud.message(error); }
+    } catch (error) { showAuthError(message, error); }
     finally { submit.disabled = false; }
   };
 }

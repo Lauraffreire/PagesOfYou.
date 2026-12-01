@@ -42,6 +42,7 @@ window.PoyCloud = {
     onAuthStateChange: () => ({data: {subscription: {}}})
   }}),
   check: value => {if (value.error) throw value.error; return value.data;},
+  accountId: async account => account.id,
   collection: async () => structuredClone(testCollection),
   commit: async (before, after) => {
     testCollection = structuredClone({books: after.books, pending: after.pending, history: after.history});

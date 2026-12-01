@@ -97,7 +97,7 @@ document.addEventListener('click', async event => {
       authOperation = true;
       try {
         if (dirty && editorCache?.key.startsWith('book/') && !await saveBookDraft()) return;
-        PoyCloud.check(await PoyCloud.connection().auth.signOut({ scope: 'local' }));
+        PoyCloud.check(await (await PoyCloud.connection()).auth.signOut({ scope: 'local' }));
         await session(null);
         navigate('#inicio', true);
         announce('Sessão terminada.');
