@@ -119,11 +119,12 @@ function auth(register = false) {
     authOperation = true;
     error.textContent = '';
     try {
+      const returnUrl = authReturnUrl();
       const client = await PoyCloud.connection();
       if (register) {
         if (!data.name.trim()) throw new Error('Indique o seu nome.');
         const result = PoyCloud.check(await client.auth.signUp({ email, password: data.password,
-          options: { data: { name: data.name.trim() }, emailRedirectTo: authReturnUrl() } }));
+          options: { data: { name: data.name.trim() }, emailRedirectTo: returnUrl } }));
         if (result.session) {
           PoyCloud.check(await client.auth.signOut({ scope: 'local' }));
         }
