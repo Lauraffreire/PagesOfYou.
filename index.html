@@ -5,6 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Continua a experiência da instalação Pages of You: cria um livro sobre alguém da tua vida e reúne memórias em conjunto.">
     <title>Pages of You — Histórias que ficam</title>
+    <script>
+      if (location.protocol === 'file:') {
+        location.replace('http://localhost:5500/' + location.hash);
+      }
+    </script>
     <link rel="stylesheet" href="css/estilos.css">
     <link rel="stylesheet" href="identidade.css">
     <script src="supabase/vendor/supabase-2.49.8.js" defer></script>
