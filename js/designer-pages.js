@@ -183,7 +183,7 @@ function renderBookPreview(book, isDraft = true) {
     const flipbook = main.querySelector('#flipbook');
     flipbook.insertAdjacentHTML('beforebegin', '<div class="reading-viewport"></div>');
     flipbook.previousElementSibling.append(flipbook);
-    main.querySelector('[data-action=return-editor]').outerHTML = back('#meus-livros');
+    main.querySelector('[data-action=return-editor]').outerHTML = back(owns(book) ? '#meus-livros' : '#inicio');
     main.querySelector('.review-actions').innerHTML = owns(book) ? '<a class="button" href="#editar/' + e(book
       .id) + '">Editar livro</a>' : '';
     if (owns(book)) main.querySelector('.review-actions').insertAdjacentHTML('afterend',

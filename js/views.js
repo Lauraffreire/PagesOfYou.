@@ -37,11 +37,13 @@ function library() {
 function reader(id) {
   const book = bookById(id);
   if (!accessible(book)) return missing();
-  page = Math.min(Math.max(page, 0), Math.max(book.memories.length - 1, 0));
-  if (book.pages?.length || book.coverDesign || book.design || book.memories.some(memory => memory.design)) {
+  if (book.pages?.length || book.coverDesign || book.design ||
+      book.memories.some(memory => memory.design) ||
+      book.memories.every(memory => !memory.media)) {
     renderBookPreview(book, false);
     return;
   }
+  page = Math.min(Math.max(page, 0), Math.max(book.memories.length - 1, 0));
   main.innerHTML = '<div class="page reader-page legacy-book-reader">' + back(owns(book) ? '#meus-livros' : '#inicio') +
     reading(book, book.memories[page]) + (book.memories.length > 1 ?
       '<div class="page-controls"><button class="button" data-action="previous" ' + (page === 0 ? 'disabled' : '') +

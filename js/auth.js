@@ -120,16 +120,20 @@ function auth(register = false) {
     error.textContent = '';
     try {
       const client = await PoyCloud.connection();
-      let result;
       if (register) {
         if (!data.name.trim()) throw new Error('Indique o seu nome.');
-        result = PoyCloud.check(await client.auth.signUp({ email, password: data.password,
+        const result = PoyCloud.check(await client.auth.signUp({ email, password: data.password,
           options: { data: { name: data.name.trim() }, emailRedirectTo: authReturnUrl() } }));
-        if (!result.session) {
-          error.textContent = 'Consulte o seu email e confirme a conta. Depois, volte para iniciar sessão.';
-          return;
+        if (result.session) {
+          PoyCloud.check(await client.auth.signOut({ scope: 'local' }));
         }
-      } else result = PoyCloud.check(await client.auth.signInWithPassword({ email, password: data.password }));
+        await navigate('#login', true);
+        announce(result.session
+          ? 'Registo concluído com sucesso. Inicie sessão.'
+          : 'Registo concluído com sucesso. Confirme o email e inicie sessão.');
+        return;
+      }
+      const result = PoyCloud.check(await client.auth.signInWithPassword({ email, password: data.password }));
       await session(result.user);
       navigate(loginDestination, true);
       announce('Sessão iniciada.');

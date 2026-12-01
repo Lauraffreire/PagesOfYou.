@@ -298,7 +298,7 @@ function setupBaseDesigner(book) {
       width: type === 'text' ? 300 : 180,
       height: type === 'text' ? 90 : 180,
       rotation: 0,
-      color: type === 'text' ? '#222222' : '#b7c6bd',
+      color: type === 'text' ? '#2b201d' : '#f4e6cc',
       fontSize: 32,
       font: 'sans',
       align: 'left',
@@ -311,6 +311,7 @@ function setupBaseDesigner(book) {
     atelierTool = 'select';
     designChanged();
     renderDesigner();
+    if (type === 'text') document.querySelector('#design-sheet [data-design-id="' + item.id + '"]')?.focus();
   });
   document.querySelector('#design-background').oninput = event => {
     designSnapshot();
@@ -383,17 +384,11 @@ function renderSinglePageDesigner() {
       node.textContent = '';
     }
     node.setAttribute('data-placeholder', item.placeholder || (item.type === 'postit' ? 'Escreve aqui…' : 'Escreva aqui'));
-    node.contentEditable = item.templateLine || item.type === 'postit' ? 'plaintext-only' : 'false';
-    node.ondblclick = event => {
-      event.stopPropagation();
-      node.contentEditable = 'plaintext-only';
-      node.focus();
-    };
+    node.contentEditable = 'plaintext-only';
     node.setAttribute('role', 'textbox');
     node.setAttribute('aria-multiline', 'true');
     node.setAttribute('aria-label', item.type === 'postit' ? 'Texto do post-it' : 'Texto da página');
-    node.title = item.templateLine || item.type === 'postit' ? 'Clique para escrever. Arraste para mover.' :
-      'Arraste para mover. Use as pegas para ajustar o tamanho. Duplo clique para escrever.';
+    node.title = 'Clique para escrever. Para mover, arraste antes de entrar no texto ou use Alt e arraste.';
     node.onbeforeinput = () => designSnapshot();
     node.oninput = () => {
       item.text = node.innerText;
@@ -403,10 +398,6 @@ function renderSinglePageDesigner() {
       const input = document.querySelector('#design-inspector [data-property="text"]');
       if (input && designSelection === item.id) input.value = item.text;
       renderDesignLayers();
-    };
-    node.onblur = () => {
-      node.contentEditable = item.templateLine || item.type === 'postit' ? 'plaintext-only' : 'false';
-      if (designSelection === item.id) renderDesignInspector();
     };
   });
   sheet.querySelectorAll('audio').forEach(audio => {
@@ -434,7 +425,8 @@ function renderSinglePageDesigner() {
     renderDesignLayers();
     renderPhotoHandles();
     if (!designSelectionIds.has(id)) return;
-    const editing = node.isContentEditable && !event.altKey;
+    const editing = node.isContentEditable && !event.altKey && !event.shiftKey;
+    if (editing && document.activeElement === node) return;
     if (!editing) {
       event.preventDefault();
       node.focus({ preventScroll: true });

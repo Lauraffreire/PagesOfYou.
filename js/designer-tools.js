@@ -58,7 +58,7 @@ function designMarkup(design, editable = false) {
 };
 let atelierTool = 'select',
   atelierBrush = 'pen',
-  atelierInk = '#3d4b42',
+  atelierInk = '#2b201d',
   atelierSize = 6;
 const atelierTemplates = [{
   id: 'love-list',
@@ -152,6 +152,7 @@ function setupDesigner(book) {
     atelierTool = 'select';
     designChanged();
     renderDesigner();
+    if (preset.type === 'postit') document.querySelector('#design-sheet [data-design-id="' + item.id + '"]')?.focus();
   });
   tools.querySelectorAll('[data-page-pattern]').forEach(button => button.onclick = () => {
     if (pagePattern(activeDesign().pattern) === button.dataset.pagePattern) return;

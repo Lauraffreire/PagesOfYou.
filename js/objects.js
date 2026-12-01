@@ -1,18 +1,18 @@
 /* Objetos de colagem partilhados pelo editor, leitura e instalação. */
 window.PoyObjects = (() => {
   const presets = [
-    ['paper-cream','Papel creme','postit','#f7eed5',240,180],
-    ['paper-torn','Papel verde rasgado','postit','#71998c',240,180],
-    ['paper-kraft','Papel dourado','postit','#e6ac50',240,170],
-    ['paper-rose','Papel terracota','postit','#dc734a',220,170],
-    ['tape-plain','Fita de papel','tape','#e6ac50',180,44],
-    ['tape-stripe','Fita às riscas','tape','#71998c',180,44],
-    ['tape-grid','Fita quadriculada','tape','#d4c8a0',180,44],
-    ['tape-dots','Fita com pontos','tape','#dc734a',180,44],
-    ['tape-olive','Fita verde','tape','#909653',180,44],
-    ['clip-wire','Clipe metálico','clip','#848783',60,120],
-    ['clip-binder','Mola de arquivo','clip','#414641',100,100],
-    ['clip-bulldog','Mola de papel','clip','#a95e47',120,80]
+    ['paper-cream','Papel creme','postit','#f4e6cc',240,180],
+    ['paper-torn','Papel rosa rasgado','postit','#e9b9b2',240,180],
+    ['paper-kraft','Papel bege','postit','#dfc8aa',240,170],
+    ['paper-rose','Papel coral','postit','#f1a08f',220,170],
+    ['tape-plain','Fita de papel','tape','#f4e6cc',180,44],
+    ['tape-stripe','Fita às riscas','tape','#f43220',180,44],
+    ['tape-grid','Fita quadriculada','tape','#dfc8aa',180,44],
+    ['tape-dots','Fita com pontos','tape','#a13b38',180,44],
+    ['tape-olive','Fita vinho','tape','#680e0e',180,44],
+    ['clip-wire','Clipe metálico','clip','#a98c86',60,120],
+    ['clip-binder','Mola de arquivo','clip','#2b201d',100,100],
+    ['clip-bulldog','Mola de papel','clip','#680e0e',120,80]
   ].map(([id,label,type,color,width,height])=>({id,label,type,color,width,height}));
   const find = id => presets.find(item=>item.id===id);
   const shapes = [
