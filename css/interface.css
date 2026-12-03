@@ -852,10 +852,29 @@ main:has(>.quiet-library) {
 
 #design-sheet:not(.drawing) .design-element:hover,
 #design-sheet:not(.drawing) .design-element[contenteditable]:not(:focus):hover,
-#design-sheet .design-move-handle,
 #design-sheet.is-grabbing,
 #design-sheet.is-grabbing .design-element[contenteditable] {
   cursor: var(--move-cursor);
+}
+
+#design-sheet.show-vertical-guide::before,
+#design-sheet.show-horizontal-guide::after {
+  content: '';
+  position: absolute;
+  z-index: 49;
+  background: #087bc1;
+  box-shadow: 0 0 0 1px #fff;
+  pointer-events: none;
+}
+
+#design-sheet.show-vertical-guide::before {
+  inset: 0 auto 0 50%;
+  width: 1px;
+}
+
+#design-sheet.show-horizontal-guide::after {
+  inset: 50% 0 auto;
+  height: 1px;
 }
 
 .atelier-templates {

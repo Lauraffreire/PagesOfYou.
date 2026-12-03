@@ -389,7 +389,7 @@ function renderSinglePageDesigner() {
     node.setAttribute('role', 'textbox');
     node.setAttribute('aria-multiline', 'true');
     node.setAttribute('aria-label', item.type === 'postit' ? 'Texto do post-it' : cover ? 'Texto da capa' : 'Texto da página');
-    node.title = 'Clica para escrever. Usa o botão com quatro setas para mover a caixa.';
+    node.title = 'Clica para escrever. Arrasta para mover a caixa. Se estiveres a escrever, usa Alt e arrasta.';
     node.onbeforeinput = () => designSnapshot();
     node.oninput = () => {
       item.text = node.innerText;
@@ -432,6 +432,21 @@ function renderSinglePageDesigner() {
   };
   sheet.onkeydown = event => {
     const node = event.target.closest('[data-design-id]');
+    const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (node && direction && (!node.isContentEditable || event.altKey)) {
+      const members = selectedDesignObjects();
+      if (!members.some(item => item.id === node.dataset.designId)) return;
+      event.preventDefault();
+      const step = event.shiftKey ? 10 : 1;
+      const origins = members.map(item => ({ ...item }));
+      designSnapshot();
+      moveDesignObjects(members, origins, selectionBounds(origins), direction[0] * step, direction[1] * step);
+      designChanged();
+      renderDesignInspector();
+      document.querySelector('#design-undo').disabled = false;
+      document.querySelector('#design-redo').disabled = true;
+      return;
+    }
     if (node?.isContentEditable) {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'z') {
         event.preventDefault();
