@@ -43,7 +43,14 @@ async function refreshCloud(background = false) {
 
 async function transaction(change) {
   if (cloudBusy) return false;
+  if (cloudLoading) {
+    announce('A atualização da coleção está em curso. Aguarde e volte a tentar.');
+    return false;
+  }
   if (!user || !cloudReady) {
+    if (document.querySelector('#cloud-notice').hidden) {
+      cloudNotice('A ligação à coleção ainda não está disponível.');
+    }
     announce('Aguarde a ligação ao servidor antes de guardar.');
     return false;
   }
@@ -170,10 +177,6 @@ async function bootstrapCloud() {
 
 async function retryCloud() {
   if (cloudBusy || cloudLoading) return;
-  if (hasActiveView()) {
-    cloudNotice('O conteúdo aberto foi mantido. Volte à biblioteca para atualizar a coleção.');
-    return;
-  }
   if (!authSubscription) return bootstrapCloud();
   cloudLoading = true;
   try {

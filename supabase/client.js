@@ -130,7 +130,13 @@ window.PoyCloud = (() => {
     if (neon?.dataApiUrl && /permission denied for table poy_books/i.test(text)) {
       return 'O Neon ainda não permite ler os livros. Execute 03-data-api.sql na base neondb e volte a tentar.';
     }
-    if (/poy_commit|PGRST202/.test(text)) return 'Falta concluir a configuração da base de dados (02-operacoes.sql).';
+    if (error?.code === 'PGRST202' || /poy_commit/.test(text)) {
+      const script = neon?.dataApiUrl ? 'neon/03-data-api.sql' : 'supabase/02-operacoes.sql';
+      return 'Falta concluir a configuração da base de dados (' + script + ').';
+    }
+    if (error?.code === 'PGRST302' || /invalid jwt|jwt expired/i.test(text)) {
+      return 'O servidor precisa de uma sessão válida. Inicie sessão para voltar a tentar.';
+    }
     if (/invalid login credentials/i.test(text)) return 'Email ou palavra-passe incorretos.';
     if (/email not confirmed/i.test(text)) return 'Confirme o seu email antes de entrar.';
     if (/already registered/i.test(text)) return 'Este email já está registado. Inicie sessão.';

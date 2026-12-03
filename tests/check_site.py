@@ -229,6 +229,18 @@ CHECKS = """
     document.querySelector('#book-form').requestSubmit();
     await wait();
     assert(draft?.kind === 'book' && document.querySelector('[data-action="publish"]'), 'Pré-visualização do livro');
+    const preview = document.querySelector('#flipbook');
+    const openDraft = draft;
+    const collection = PoyCloud.collection;
+    cloudReady = false;
+    PoyCloud.collection = async () => { throw Error('Falha temporária de ligação'); };
+    await retryCloud();
+    assert(!cloudReady && document.querySelector('#cloud-message').textContent === 'Falha temporária de ligação',
+      'A nova tentativa mostra a causa da falha de ligação');
+    PoyCloud.collection = collection;
+    await retryCloud();
+    assert(cloudReady && draft === openDraft && document.querySelector('#flipbook') === preview,
+      'A ligação é recuperada sem fechar a pré-visualização nem perder o rascunho');
     publishDraft();
     document.querySelector('#confirm-operation').click();
     await wait();
