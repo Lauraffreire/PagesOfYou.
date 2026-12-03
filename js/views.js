@@ -2,25 +2,36 @@
 function home() {
   if (main.querySelector('.brand-landing')) return;
   const books = [
-    ['red', 'right'], ['wine', 'right'], ['ink', 'left'],
-    ['wine', 'left'], ['ink', 'right'], ['red', 'left']
+    ['red', 'M97 1603 1293 1574 1270 1662 1285 1699 1275 1741 1281 1830 104 1825 64 1777 58 1651Z',
+      'M135 1628 1284 1603 1270 1662 1285 1699 1275 1741 1273 1806 140 1794 119 1753 120 1677Z'],
+    ['ink', 'M0 1358 1105 1316 1155 1365 1163 1518 1109 1578 0 1605Z',
+      'M0 1389 1075 1346 1098 1396 1099 1494 1079 1546 0 1581Z'],
+    ['wine', 'M10 1034 1383 1068 1382 1095 1367 1095 1360 1184 1379 1218 1366 1254 1373 1337 8 1349 0 1339 0 1047Z',
+      'M51 1071 1367 1095 1359 1184 1378 1218 1366 1254 1368 1296 52 1313 26 1249 29 1132Z'],
+    ['ink', 'M0 790 1096 800 1094 828 1085 828 1075 914 1088 946 1076 980 1082 1060 0 1034Z',
+      'M0 819 1085 828 1075 914 1088 946 1076 980 1078 1025 0 1006Z'],
+    ['white', 'M0 536 1224 513 1272 563 1269 739 1213 804 0 793Z',
+      'M0 573 1180 550 1207 584 1199 710 1177 765 0 761Z'],
+    ['red', 'M0 231 1153 258 1203 316 1197 456 1153 516 0 536Z',
+      'M0 260 1114 292 1132 346 1134 435 1110 481 0 505Z']
   ];
   main.innerHTML = `<section class="brand-landing" aria-labelledby="landing-title">
-    <div class="brand-books" aria-hidden="true">
-      ${books.map(([color, side]) => `<span class="brand-book-edge edge-${side}" style="--cover:var(--poy-${color})">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path class="brand-book-cover" d="M0 4 96 0 100 20 99.8 79 96 99 0 97 .3 86 1 55 .3 14Z"/>
-          <path class="brand-book-pages" d="M.3 14 94.6 11 96.7 27 96.5 72 94.9 87 .3 86 .6 61 0 49Z"/>
-        </svg>
-      </span>`).join('')}
-    </div>
-    <div class="brand-intro">
-      <h1 id="landing-title" aria-label="Pages of You">${brandWordmark()}</h1>
-      <p>Preserva e partilha memórias<br> de uma pessoa desaparecida.</p>
+    <svg class="brand-books" aria-hidden="true" viewBox="0 231 1384 1603" preserveAspectRatio="none">
+      ${books.map(([color, cover, pages]) => `<g class="brand-book-edge">
+        <path fill="var(--poy-${color})" d="${cover}"/>
+        <path class="brand-book-pages" d="${pages}"/>
+      </g>`).join('')}
+    </svg>
+    <h1 id="landing-title" aria-label="Pages of You">${brandWordmark()}</h1>
+    <div class="brand-entry-stack">
+      <svg class="brand-entry-top-book" aria-hidden="true" viewBox="0 0 1270 266" preserveAspectRatio="none">
+        <path fill="var(--poy-white)" d="M8 20 1171 0 1218 50 1223 205 1168 262 7 266 8 243 18 242 15 182 0 146 16 114 23 49 12 50Z"/>
+        <path class="brand-book-pages" d="M23 49 1139 30 1160 79 1159 178 1139 229 18 242 15 182 0 146 16 114Z"/>
+      </svg>
       <a class="brand-entry" href="#area">
-        <svg class="brand-entry-cover" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-          <path d="M0 6 3 0 97 1 100 7 98 94 95 100 4 100 0 95Z"/>
-          <path d="M7 0 9 0 8.7 100 6.7 100Z M14 0 16 0 15.7 100 13.7 100Z"/>
+        <svg class="brand-entry-cover" aria-hidden="true" viewBox="0 0 1270 238" preserveAspectRatio="none">
+          <path fill="var(--poy-red)" d="M78 9 1270 0 1246 87 1260 125 1249 170 1255 238 78 238 38 187 34 61Z"/>
+          <path class="brand-book-pages" d="M112 39 1261 28 1246 87 1260 125 1249 170 1247 232 115 205 95 165 97 88Z"/>
         </svg>
         Aceder à área pessoal
         <svg class="brand-entry-arrow" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
