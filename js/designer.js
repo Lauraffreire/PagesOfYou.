@@ -35,7 +35,8 @@ function baseDesignMarkup(design, editable = false) {
             .id) + '"' : '') + ' style="left:' + item.x / 6 + '%;top:' + item.y / 8.4 + '%;width:' + item
         .width / 6 + '%;height:' + item.height / 8.4 + '%;transform:rotate(' + item.rotation +
         'deg);background:' + (item.type === 'text' ? 'transparent' : designColor(item.color)) + ';color:' +
-        designColor(item.color) + ';border-radius:' + (item.type === 'ellipse' ? '50%' : '0') +
+        designColor(item.type === 'postit' ? (item.textColor || '#4e4634') : item.color) +
+        ';border-radius:' + (item.type === 'ellipse' ? '50%' : '0') +
         ';font-size:' + item.fontSize / 6 + 'cqw;font-family:var(--sans);text-align:' + (['left', 'center', 'right'].includes(item.align) ?
           item.align : 'left') + ';font-weight:' + (item.bold ? '700' : '400') + '">' + (item.type ===
           'text' ? e(item.text) : '') + '</div>';
@@ -486,10 +487,19 @@ function renderDesignInspector() {
   const numeric = (key, label, max) => '<label>' + label + '<input data-property="' + key +
     '" type="number" min="' + (key === 'rotation' ? -180 : key === 'width' || key === 'height' || key ===
       'fontSize' ? 1 : 0) + '" max="' + max + '" value="' + item[key] + '"></label>';
-  target.innerHTML = '<h3>Elemento selecionado</h3><div class="design-grid">' + numeric('x', 'X', 600) +
+  const colorField = (key, label, value) => '<label>' + label +
+    '<input type="color" data-property="' + key + '" value="' + designColor(value) + '"></label>';
+  const colorLabel = {
+    text: 'Cor do texto', postit: 'Cor do papel', stroke: 'Cor do traço',
+    rectangle: 'Cor do objeto', ellipse: 'Cor do objeto', tape: 'Cor da fita', clip: 'Cor do clipe'
+  }[item.type];
+  const colors = (colorLabel ? colorField('color', colorLabel, item.color) : '') +
+    (item.type === 'postit' ? colorField('textColor', 'Cor do texto', item.textColor ||
+      (PoyObjects.find(item.objectStyle) ? '#3f3c33' : '#4e4634')) : '');
+  target.innerHTML = '<h3>Elemento selecionado</h3>' + (colors ? '<div class="design-grid">' + colors + '</div>' : '') +
+    '<div class="design-grid">' + numeric('x', 'X', 600) +
     numeric('y', 'Y', 840) + numeric('width', 'Largura', 600) + numeric('height', 'Altura', 840) + numeric(
-      'rotation', 'Rotação', 180) + '<label>Cor<input type="color" data-property="color" value="' +
-    designColor(item.color) + '"></label></div>' + (['text', 'postit', 'sticker'].includes(item.type) ?
+      'rotation', 'Rotação', 180) + '</div>' + (['text', 'postit', 'sticker'].includes(item.type) ?
       '<label>Texto<textarea data-property="text" maxlength="3000">' + e(item.text) + '</textarea></label>' +
       numeric('fontSize', 'Tamanho do texto', 160) +
       '<label>Alinhamento<select data-property="align">' + [

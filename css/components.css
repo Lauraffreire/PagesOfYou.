@@ -280,9 +280,9 @@
   border-radius: 6px;
   background: #fff;
   color: #075984;
-  pointer-events: auto;
+  opacity: 0;
+  pointer-events: none;
   touch-action: none;
-  cursor: grab;
 }
 
 .design-move-handle svg {
@@ -292,10 +292,12 @@
   pointer-events: none;
 }
 
-#design-sheet.is-grabbing,
-#design-sheet.is-grabbing .design-element,
-#design-sheet.is-grabbing .design-element[contenteditable],
-#design-sheet.is-grabbing .design-move-handle { cursor: grabbing; }
+#design-sheet:has(.design-element.selected:hover) .design-move-handle,
+#design-sheet .design-move-handle:is(:hover, :focus-visible),
+#design-sheet.is-grabbing .design-move-handle {
+  opacity: 1;
+  pointer-events: auto;
+}
 
 #design-sheet.is-grabbing .design-move-handle {
   background: #075984;
