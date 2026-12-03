@@ -387,8 +387,8 @@ function renderSinglePageDesigner() {
     node.contentEditable = 'plaintext-only';
     node.setAttribute('role', 'textbox');
     node.setAttribute('aria-multiline', 'true');
-    node.setAttribute('aria-label', item.type === 'postit' ? 'Texto do post-it' : 'Texto da página');
-    node.title = 'Clique para escrever. Para mover, arraste antes de entrar no texto ou use Alt e arraste.';
+    node.setAttribute('aria-label', item.type === 'postit' ? 'Texto do post-it' : cover ? 'Texto da capa' : 'Texto da página');
+    node.title = 'Clica para escrever. Usa o botão com quatro setas para mover a caixa.';
     node.onbeforeinput = () => designSnapshot();
     node.oninput = () => {
       item.text = node.innerText;
@@ -427,42 +427,7 @@ function renderSinglePageDesigner() {
     if (!designSelectionIds.has(id)) return;
     const editing = node.isContentEditable && !event.altKey && !event.shiftKey;
     if (editing && document.activeElement === node) return;
-    if (!editing) {
-      event.preventDefault();
-      node.focus({ preventScroll: true });
-    }
-    const members = selectedDesignObjects();
-    const origins = members.map(item => ({ ...item }));
-    const group = selectionBounds(origins);
-    const bounds = sheet.getBoundingClientRect();
-    const startX = event.clientX, startY = event.clientY;
-    let moved = false;
-    if (!editing) node.setPointerCapture(event.pointerId);
-    node.onpointermove = move => {
-      if (!moved && Math.hypot(move.clientX - startX, move.clientY - startY) < 3) return;
-      if (!moved) {
-        designSnapshot();
-        moved = true;
-        node.setPointerCapture(event.pointerId);
-        if (editing) {
-          node.blur();
-          window.getSelection()?.removeAllRanges();
-        }
-      }
-      const dx = designNumber((move.clientX - startX) * 600 / bounds.width, -group.x, 600 - group.x - group.width);
-      const dy = designNumber((move.clientY - startY) * 840 / bounds.height, -group.y, 840 - group.y - group.height);
-      members.forEach((item, index) => {
-        item.x = origins[index].x + dx;
-        item.y = origins[index].y + dy;
-        updateDesignObjectNode(item);
-      });
-      positionPhotoHandles(members.length > 1 ? selectionBounds(members) : members[0]);
-      designChanged();
-    };
-    node.onpointerup = node.onpointercancel = () => {
-      node.onpointermove = node.onpointerup = node.onpointercancel = null;
-      if (moved) renderDesigner();
-    };
+    beginDesignMove(event, sheet, node, selectedDesignObjects(), editing);
   };
   sheet.onkeydown = event => {
     const node = event.target.closest('[data-design-id]');

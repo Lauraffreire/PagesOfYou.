@@ -16,12 +16,17 @@ function createBook() {
       input.setCustomValidity(info[input.name] ? '' : 'Preenche este campo.');
       if (!input.reportValidity()) return;
     }
+    const [color] = bookPalette[Math.floor(Math.random() * bookPalette.length)];
+    const coverDesign = defaultBookCover({ name: info.name, color });
+    if (color === '#fffdfd') coverDesign.elements[0].color = '#241816';
     editorCache = {
       key: 'book/new',
       values: {
         name: info.name
       },
       bookInfo: info,
+      coverDesign,
+      designMode: 'cover',
       media: ''
     };
     dirty = true;

@@ -265,6 +265,43 @@
   cursor: ew-resize;
 }
 
+:is(#photo-handles, #object-handles) .design-move-handle {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  min-width: 0;
+  min-height: 0;
+  padding: 4px;
+  border: 2px solid #087bc1;
+  border-radius: 6px;
+  background: #fff;
+  color: #075984;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+}
+
+.design-move-handle svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+#design-sheet.is-grabbing,
+#design-sheet.is-grabbing .design-element,
+#design-sheet.is-grabbing .design-element[contenteditable],
+#design-sheet.is-grabbing .design-move-handle { cursor: grabbing; }
+
+#design-sheet.is-grabbing .design-move-handle {
+  background: #075984;
+  color: #fff;
+}
+
 :is(#photo-handles, #object-handles) output {
   position: absolute;
   top: 100%;

@@ -146,6 +146,63 @@ function updateDesignObjectNode(item) {
   if (['text', 'postit'].includes(item.type)) node.style.fontSize = item.fontSize / 6 + 'cqw';
 }
 
+function moveDesignObjects(members, origins, bounds, dx, dy) {
+  dx = designNumber(dx, -bounds.x, 600 - bounds.x - bounds.width);
+  dy = designNumber(dy, -bounds.y, 840 - bounds.y - bounds.height);
+  members.forEach((item, index) => {
+    item.x = origins[index].x + dx;
+    item.y = origins[index].y + dy;
+    updateDesignObjectNode(item);
+  });
+  positionPhotoHandles(members.length > 1 ? selectionBounds(members) : members[0]);
+}
+
+function beginDesignMove(event, sheet, control, members, editing = false) {
+  if (!members.length) return;
+  const origins = members.map(item => ({ ...item }));
+  const selection = selectionBounds(origins);
+  const sheetBounds = sheet.getBoundingClientRect();
+  const previousRedo = designRedo;
+  let moved = false;
+  const grab = () => {
+    control.setPointerCapture(event.pointerId);
+    sheet.classList.add('is-grabbing');
+  };
+  if (!editing) {
+    event.preventDefault();
+    control.focus({ preventScroll: true });
+    grab();
+  }
+  control.onpointermove = move => {
+    const dx = move.clientX - event.clientX, dy = move.clientY - event.clientY;
+    if (!moved && Math.hypot(dx, dy) < 3) return;
+    if (!moved) {
+      designSnapshot();
+      moved = true;
+      if (editing) {
+        grab();
+        control.blur();
+        window.getSelection()?.removeAllRanges();
+      }
+    }
+    moveDesignObjects(members, origins, selection, dx * 600 / sheetBounds.width, dy * 840 / sheetBounds.height);
+  };
+  const finish = cancelled => {
+    control.onpointermove = control.onpointerup = control.onpointercancel = control.onlostpointercapture = null;
+    sheet.classList.remove('is-grabbing');
+    if (!moved) return;
+    if (cancelled) {
+      members.forEach((item, index) => Object.assign(item, { x: origins[index].x, y: origins[index].y }));
+      designUndo.pop();
+      designRedo = previousRedo;
+    } else designChanged();
+    renderDesigner();
+  };
+  control.onpointerup = () => finish(false);
+  control.onpointercancel = () => finish(true);
+  control.onlostpointercapture = () => finish(false);
+}
+
 function beginDesignMarquee(event, sheet) {
   event.preventDefault();
   const bounds = sheet.getBoundingClientRect();
@@ -240,8 +297,27 @@ function renderPhotoHandles() {
     '" title="' + (handle.length === 2 || item.type !== 'photo' ? 'Arraste para redimensionar' : 'Arraste para recortar') +
     '. Use as setas para ajustar."></button>').join('') + '<output aria-label="Dimensões"></output>';
   frame.insertAdjacentHTML('beforeend', '<button type="button" class="rotation-handle" aria-label="Rodar objeto" title="Arraste para rodar. Shift: intervalos de 15 graus. Setas: ajustar rotação."><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10a7 7 0 1 0 0 5M19 4v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
+  frame.insertAdjacentHTML('beforeend', '<button type="button" class="design-move-handle" aria-label="Mover seleção" title="Arrasta ou usa as setas para mover"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3m-6 12 3 3 3-3M6 9l-3 3 3 3m12-6 3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
   sheet.append(frame);
   positionPhotoHandles(item);
+  const moveHandle = frame.querySelector('.design-move-handle');
+  moveHandle.onpointerdown = event => {
+    event.stopPropagation();
+    if (event.button === 0) beginDesignMove(event, sheet, moveHandle, members);
+  };
+  moveHandle.onkeydown = event => {
+    const direction = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[event.key];
+    if (!direction) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const step = event.shiftKey ? 10 : 1;
+    const origins = members.map(member => ({ ...member }));
+    designSnapshot();
+    moveDesignObjects(members, origins, selectionBounds(origins), direction[0] * step, direction[1] * step);
+    designChanged();
+    renderDesigner();
+    document.querySelector('.design-move-handle')?.focus({ preventScroll: true });
+  };
   const rotationHandle = frame.querySelector('.rotation-handle');
   const rotateMembers = (origins, center, delta, frameAngle) => {
     members.forEach((member, index) => {
