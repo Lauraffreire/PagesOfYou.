@@ -4,8 +4,7 @@ function createBook() {
   if (editorCache?.key === 'book/new' && editorCache.bookInfo) return editor('book');
   main.innerHTML = '<div class="page auth-page identity-page identity-cover book-form-page">' + back('#area') +
     '<section class="auth-card book-start"><h1 aria-label="Criar livro">' + brandLettering('Criar livro') + '</h1><form id="book-start-form">' +
-    '<div class="field"><label for="creator-name">O teu nome</label><input id="creator-name" name="creatorName" required maxlength="90" autocomplete="name" value="' +
-    e(user.name) + '"></div>' +
+    '<div class="field"><label for="creator-name">O teu nome</label><input id="creator-name" name="creatorName" required maxlength="90" autocomplete="off"></div>' +
     '<div class="field"><label for="person-name">Nome da pessoa</label><input id="person-name" name="name" required maxlength="70"></div>' +
     '<div class="field"><label for="person-relationship">A tua relação com a pessoa</label><input id="person-relationship" name="relationship" required maxlength="100" placeholder="Ex.: amiga, filha, companheiro"></div>' +
     '<button class="button" type="submit">Continuar para a criação</button></form></section></div>';

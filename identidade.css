@@ -1857,24 +1857,25 @@ body.creation-site:has(.published-book-reader) {
 .identity-page .brand-lettering { max-width: 440px; }
 .received-books {
   display: grid;
-  gap: 24px;
-  width: min(100%, 960px);
+  width: min(100%, 600px);
   margin: 0 auto;
 }
 
 .received-books > article {
   --cover: var(--poy-red);
   --binding-direction: -1;
-  width: min(88%, 800px);
+  width: 86%;
 }
+
+.received-books > article + article { margin-top: -5px; }
 
 .received-books > article:nth-of-type(even) {
   --binding-direction: 1;
   justify-self: end;
 }
 
-.received-books > article:nth-of-type(3n + 2) { --cover: var(--poy-ink); }
-.received-books > article:nth-of-type(3n) { --cover: var(--poy-wine); }
+.received-books > article:nth-of-type(3n + 2) { --cover: var(--poy-ink); width: 80%; }
+.received-books > article:nth-of-type(3n) { --cover: var(--poy-wine); width: 94%; }
 
 .received-book {
   position: relative;
@@ -1882,9 +1883,9 @@ body.creation-site:has(.published-book-reader) {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  min-height: 112px;
-  padding: 24px clamp(24px, 5vw, 64px);
+  gap: 12px;
+  min-height: 80px;
+  padding: 15px clamp(20px, 4vw, 42px);
   color: var(--poy-ink);
   overflow-wrap: anywhere;
 }
@@ -1892,22 +1893,23 @@ body.creation-site:has(.published-book-reader) {
 .received-book::before,
 .received-book::after { z-index: -1; }
 
-.received-book h2 { margin: 0 0 4px; font-size: clamp(17px, 2vw, 25px); }
-.received-book p { margin: 0; }
+.received-book h2 { margin: 0 0 3px; font-size: clamp(16px, 2vw, 20px); }
+.received-book p { margin: 0; font-size: .875rem; }
 .received-book-action {
   display: inline-flex;
   align-items: center;
   gap: .45em;
   flex-shrink: 0;
   color: var(--poy-wine);
+  font-size: .875rem;
   font-weight: 800;
 }
 .received-book:hover .received-book-action,
 .received-book:focus-visible .received-book-action { text-decoration: underline; }
 
 @media (max-width: 580px) {
-  .received-books > article { width: 100%; }
-  .received-book { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .received-books > article:nth-of-type(n) { width: 96%; }
+  .received-book { align-items: flex-start; flex-direction: column; gap: 4px; }
 }
 
 @media (max-aspect-ratio: 4/5) {
