@@ -1581,6 +1581,8 @@ body.creation-site:has(.published-book-reader) {
   height: 100svh;
 }
 
+.brand-landing svg { shape-rendering: geometricPrecision; }
+
 .brand-books {
   position: absolute;
   inset: 16% 57% 6% -6%;
@@ -1597,8 +1599,16 @@ body.creation-site:has(.published-book-reader) {
   transform: rotate(var(--tilt, 0deg));
 }
 
-.brand-book-edge::before,
-.brand-book-edge::after,
+.brand-book-edge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--binding-direction));
+}
+.brand-book-cover { fill: var(--cover); }
+.brand-book-pages { fill: var(--poy-cream); }
+
 .received-book::before,
 .received-book::after {
   content: '';
@@ -1610,7 +1620,6 @@ body.creation-site:has(.published-book-reader) {
   pointer-events: none;
 }
 
-.brand-book-edge::after,
 .received-book::after {
   background: var(--poy-cream);
   clip-path: var(--book-edge-pages);
@@ -1644,6 +1653,8 @@ body.creation-site:has(.published-book-reader) {
 }
 
 .brand-entry {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1653,12 +1664,23 @@ body.creation-site:has(.published-book-reader) {
   max-width: 100%;
   margin: 0 0 0 auto;
   padding: .65em .8em .65em 2.8em;
-  background: linear-gradient(91deg, transparent 7%, var(--poy-cream) 7% 9%, transparent 9% 14%, var(--poy-cream) 14% 16%, transparent 16%), var(--poy-red);
-  clip-path: polygon(0 6%, 3% 0, 97% 1%, 100% 7%, 98% 94%, 95% 100%, 4% 100%, 0 95%);
   color: var(--poy-cream);
   font-size: clamp(.875rem, min(1.8vw, 3.4svh), 2rem);
   font-weight: 800;
 }
+
+.brand-entry-cover {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  fill: var(--poy-red);
+}
+.brand-entry-cover path:last-child,
+.brand-entry-arrow { fill: currentColor; }
+.brand-entry-arrow { width: 1.45em; height: 1em; flex: 0 0 auto; }
 
 :root {
   --paper-arrow-shape: polygon(0 40%, 69% 39%, 50% 16%, 59% 0, 100% 43%, 100% 57%, 59% 100%, 50% 82%, 69% 61%, 0 63%);
@@ -1857,7 +1879,7 @@ body.creation-site:has(.published-book-reader) {
 .identity-page .brand-lettering { max-width: 440px; }
 .received-books {
   display: grid;
-  width: min(100%, 600px);
+  width: min(100%, 640px);
   margin: 0 auto;
 }
 
@@ -1884,7 +1906,7 @@ body.creation-site:has(.published-book-reader) {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 80px;
+  min-height: 86px;
   padding: 15px clamp(20px, 4vw, 42px);
   color: var(--poy-ink);
   overflow-wrap: anywhere;

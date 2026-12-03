@@ -7,12 +7,26 @@ function home() {
   ];
   main.innerHTML = `<section class="brand-landing" aria-labelledby="landing-title">
     <div class="brand-books" aria-hidden="true">
-      ${books.map(([color, side]) => `<span class="brand-book-edge edge-${side}" style="--cover:var(--poy-${color})"></span>`).join('')}
+      ${books.map(([color, side]) => `<span class="brand-book-edge edge-${side}" style="--cover:var(--poy-${color})">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path class="brand-book-cover" d="M0 4 96 0 100 20 99.8 79 96 99 0 97 .3 86 1 55 .3 14Z"/>
+          <path class="brand-book-pages" d="M.3 14 94.6 11 96.7 27 96.5 72 94.9 87 .3 86 .6 61 0 49Z"/>
+        </svg>
+      </span>`).join('')}
     </div>
     <div class="brand-intro">
       <h1 id="landing-title" aria-label="Pages of You">${brandWordmark()}</h1>
       <p>Preserva e partilha memórias<br> de uma pessoa desaparecida.</p>
-      <a class="brand-entry" href="#area">Aceder à área pessoal <i class="paper-arrow" aria-hidden="true"></i></a>
+      <a class="brand-entry" href="#area">
+        <svg class="brand-entry-cover" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 6 3 0 97 1 100 7 98 94 95 100 4 100 0 95Z"/>
+          <path d="M7 0 9 0 8.7 100 6.7 100Z M14 0 16 0 15.7 100 13.7 100Z"/>
+        </svg>
+        Aceder à área pessoal
+        <svg class="brand-entry-arrow" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 40 69 39 50 16 59 0 100 43 100 57 59 100 50 82 69 61 0 63Z"/>
+        </svg>
+      </a>
     </div>
   </section>`;
 }
