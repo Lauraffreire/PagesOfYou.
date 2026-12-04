@@ -257,6 +257,8 @@ function setupBaseDesigner(book) {
         '" title="' + e(shape.label) + '"><span class="shape-menu-preview" aria-hidden="true">' +
         PoyObjects.svg({shape: shape.id, color: '#241816', filled: false}) + '</span></button>';
     }).join('') +
+    '<fieldset id="shape-style"><legend>Nova forma</legend><label>Cor da forma <input type="color" name="color" value="#f4e6cc"></label>' +
+    '<label><input type="checkbox" name="filled" checked> Com preenchimento</label></fieldset>' +
     '<h2>Histórico</h2><button type="button" id="design-undo">Desfazer</button><button type="button" id="design-redo">Refazer</button><h2>Camadas</h2><div id="design-layers"></div></div>'
     );
   if (isBook) {
@@ -287,6 +289,19 @@ function setupBaseDesigner(book) {
   fields.insertAdjacentHTML('beforebegin',
     '<div class="design-background"><label for="design-background">Cor da página</label><input id="design-background" type="color" value="' +
     designColor(activeDesign().background) + '"></div><div id="design-inspector"></div>');
+  const shapeStyle = document.querySelector('#shape-style');
+  const {color, filled} = shapeStyle.elements;
+  shapeStyle.onchange = event => {
+    color.defaultValue = color.value;
+    filled.defaultChecked = filled.checked;
+    const [item, extra] = selectedDesignObjects();
+    if (extra || !PoyObjects.findShape(item?.type)) return;
+    designSnapshot();
+    const input = event.target;
+    item[input.name] = input === filled ? filled.checked : color.value;
+    designChanged();
+    renderDesigner();
+  };
   document.querySelectorAll('[data-design-add]').forEach(button => button.onclick = () => {
     designSnapshot();
     const type = button.dataset.designAdd;
@@ -299,7 +314,7 @@ function setupBaseDesigner(book) {
       width: type === 'text' ? 300 : 180,
       height: type === 'text' ? 90 : 180,
       rotation: 0,
-      color: type === 'text' ? '#2b201d' : '#f4e6cc',
+      color: type === 'text' ? '#2b201d' : color.value,
       fontSize: 32,
       font: 'sans',
       align: 'left',
@@ -307,6 +322,7 @@ function setupBaseDesigner(book) {
       text: '',
       placeholder: 'Escreva aqui'
     };
+    if (type !== 'text') item.filled = filled.checked;
     activeDesign().elements.push(item);
     designSelection = item.id;
     atelierTool = 'select';
@@ -490,9 +506,16 @@ function renderDesignLayers() {
 function renderDesignInspector() {
   const target = document.querySelector('#design-inspector'),
     item = activeDesign().elements.find(el => el.id === designSelection);
+  const selected = selectedDesignObjects();
+  const shape = selected.length === 1 && PoyObjects.findShape(selected[0].type) ? selected[0] : null;
+  const shapeStyle = document.querySelector('#shape-style');
+  const {color, filled} = shapeStyle.elements;
+  shapeStyle.querySelector('legend').textContent = shape ? 'Forma selecionada' : 'Nova forma';
+  color.value = shape ? designColor(shape.color) : color.defaultValue;
+  filled.checked = shape ? shape.filled !== false : filled.defaultChecked;
   document.querySelector('#atelier-photo-options')?.replaceChildren();
-  if (selectedDesignObjects().length > 1) {
-    target.innerHTML = '<h3>' + selectedDesignObjects().length + ' objetos selecionados</h3><p>Arraste para mover o conjunto. Use os cantos azuis para ajustar o tamanho. Delete elimina a selec\u00e7\u00e3o.</p>';
+  if (selected.length > 1) {
+    target.innerHTML = '<h3>' + selected.length + ' objetos selecionados</h3><p>Arraste para mover o conjunto. Use os cantos azuis para ajustar o tamanho. Delete elimina a selec\u00e7\u00e3o.</p>';
     return;
   }
   if (!item) {
@@ -504,19 +527,14 @@ function renderDesignInspector() {
       'fontSize' ? 1 : 0) + '" max="' + max + '" value="' + item[key] + '"></label>';
   const colorField = (key, label, value) => '<label>' + label +
     '<input type="color" data-property="' + key + '" value="' + designColor(value) + '"></label>';
-  const isShape = ['rectangle', 'ellipse'].includes(item.type);
   const colorLabel = {
     text: 'Cor do texto', postit: 'Cor do papel', stroke: 'Cor do traço',
-    rectangle: 'Cor da forma', ellipse: 'Cor da forma', tape: 'Cor da fita', clip: 'Cor do clipe'
+    tape: 'Cor da fita', clip: 'Cor do clipe'
   }[item.type];
   const colors = (colorLabel ? colorField('color', colorLabel, item.color) : '') +
     (item.type === 'postit' ? colorField('textColor', 'Cor do texto', item.textColor ||
       (PoyObjects.find(item.objectStyle) ? '#3f3c33' : '#4e4634')) : '');
-  const fillField = isShape
-    ? '<label><input type="checkbox" data-property="filled" ' + (item.filled !== false ? 'checked' : '') + '> Com preenchimento</label>'
-    : '';
   target.innerHTML = '<h3>Elemento selecionado</h3>' + (colors ? '<div class="design-grid">' + colors + '</div>' : '') +
-    fillField +
     '<div class="design-grid">' + numeric('x', 'X', 600) +
     numeric('y', 'Y', 840) + numeric('width', 'Largura', 600) + numeric('height', 'Altura', 840) + numeric(
       'rotation', 'Rotação', 180) + '</div>' + (['text', 'postit', 'sticker'].includes(item.type) ?
