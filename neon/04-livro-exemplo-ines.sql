@@ -4,12 +4,262 @@
 do $$
 declare
   destino uuid;
+  existente jsonb;
+  revisto jsonb;
+  alteracao jsonb;
+  caminho text[];
+  revisoes jsonb := $revisoes$
+[
+  {
+    "path": [
+      "subtitle"
+    ],
+    "old": "Um livro de homenagem a uma irmã desaparecida",
+    "new": "Histórias da Inês, contadas pela irmã"
+  },
+  {
+    "path": [
+      "coverDesign",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "PAGES OF YOU  /  LIVRO DE EXEMPLO",
+    "new": "LIVRO DE EXEMPLO"
+  },
+  {
+    "path": [
+      "coverDesign",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Um livro para lembrar a minha irmã",
+    "new": "A minha irmã, em algumas histórias"
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "0",
+      "text"
+    ],
+    "old": "PARA A MINHA IRMÃ",
+    "new": "A MINHA IRMÃ"
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "Porque fiz este livro",
+    "new": "Olá, sou a Marta"
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "Desde que desapareceste, Inês, dei por mim a esquecer pormenores que julgava impossíveis de perder. A maneira como dizias «já vou», a tua letra nos frascos da cozinha.",
+    "new": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido."
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Comecei este livro para guardar essas coisas. Pedi a quem te conhece que acrescentasse as suas. Queria que, ao abrir estas páginas, alguém pudesse conhecer um bocadinho de ti.",
+    "new": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "4",
+      "text"
+    ],
+    "old": "Marta  ·  Irmã  /  História fictícia",
+    "new": "Marta, irmã da Inês · História fictícia"
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "0",
+      "text"
+    ],
+    "old": "PARA A MINHA IRMÃ",
+    "new": "A MINHA IRMÃ"
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "Porque fiz este livro",
+    "new": "Olá, sou a Marta"
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "Desde que desapareceste, Inês, dei por mim a esquecer pormenores que julgava impossíveis de perder. A maneira como dizias «já vou», a tua letra nos frascos da cozinha.",
+    "new": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido."
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Comecei este livro para guardar essas coisas. Pedi a quem te conhece que acrescentasse as suas. Queria que, ao abrir estas páginas, alguém pudesse conhecer um bocadinho de ti.",
+    "new": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "4",
+      "text"
+    ],
+    "old": "Marta  ·  Irmã  /  História fictícia",
+    "new": "Marta, irmã da Inês · História fictícia"
+  },
+  {
+    "path": [
+      "pages",
+      "1",
+      "elements",
+      "0",
+      "text"
+    ],
+    "old": "UMA FOTOGRAFIA",
+    "new": "DO ÁLBUM LÁ DE CASA"
+  },
+  {
+    "path": [
+      "pages",
+      "1",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "À janela da cozinha",
+    "new": "Na cozinha"
+  },
+  {
+    "path": [
+      "pages",
+      "1",
+      "elements",
+      "4",
+      "text"
+    ],
+    "old": "Deixa o livro aberto um pouco para veres o retrato ganhar nitidez.",
+    "new": "Deixa o livro aberto uns segundos. A foto vai ficando mais nítida."
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "0",
+      "text"
+    ],
+    "old": "UM GESTO QUE FICOU",
+    "new": "UMA HISTÓRIA RÁPIDA"
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "A Inês batia à porta da dona Lurdes quando voltávamos da padaria. Dizia sempre que tinha comprado pão a mais. Um dia reparei que pedia dois pães de propósito.",
+    "new": "Ao domingo, a Inês passava pela padaria e levava sempre pão à dona Lurdes. Dizia que tinha comprado a mais. Um dia fui com ela e ouvi-a pedir logo dois pães."
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "«Para a dona Lurdes»\nEra o que escrevias no saco de papel.",
+    "new": "«Para a dona Lurdes»\nEra o que a Inês escrevia no saco."
+  },
+  {
+    "path": [
+      "pages",
+      "5",
+      "elements",
+      "0",
+      "text"
+    ],
+    "old": "PARA QUEM A CONHECEU",
+    "new": "QUERES ACRESCENTAR UMA?"
+  },
+  {
+    "path": [
+      "pages",
+      "5",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "O que te lembras da Inês?",
+    "new": "Tens uma história da Inês?"
+  },
+  {
+    "path": [
+      "pages",
+      "5",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "Talvez te lembres de uma frase, de um sítio ou de algo que ela fazia sem dar por isso. Podes escrever, desenhar ou juntar uma fotografia a este livro.",
+    "new": "Pode ser uma frase que ela dizia muito, uma fotografia ou uma história que só tu sabes. Também vale um desenho."
+  },
+  {
+    "path": [
+      "pages",
+      "5",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Eu comecei com o que me lembrava. Gostava de ler o que ficou contigo.",
+    "new": "Eu já contei as minhas. Agora quero ouvir as tuas."
+  }
+]
+$revisoes$::jsonb;
   livro jsonb := $livro$
 {
   "id": "poy-exemplo-ines",
   "code": "POY-INES",
   "name": "Inês, em pequenos gestos",
-  "subtitle": "Um livro de homenagem a uma irmã desaparecida",
+  "subtitle": "Histórias da Inês, contadas pela irmã",
   "category": "Família",
   "creatorName": "Marta",
   "relationship": "Irmã",
@@ -52,7 +302,7 @@ declare
         "color": "#f4ad9e",
         "fontSize": 18,
         "align": "left",
-        "text": "PAGES OF YOU  /  LIVRO DE EXEMPLO",
+        "text": "LIVRO DE EXEMPLO",
         "bold": true
       },
       {
@@ -80,7 +330,7 @@ declare
         "color": "#fff8f1",
         "fontSize": 29,
         "align": "left",
-        "text": "Um livro para lembrar a minha irmã"
+        "text": "A minha irmã, em algumas histórias"
       },
       {
         "id": "ines-5",
@@ -113,7 +363,7 @@ declare
         "color": "#a13b38",
         "fontSize": 18,
         "align": "left",
-        "text": "PARA A MINHA IRMÃ",
+        "text": "A MINHA IRMÃ",
         "bold": true
       },
       {
@@ -127,7 +377,7 @@ declare
         "color": "#411b1e",
         "fontSize": 43,
         "align": "left",
-        "text": "Porque fiz este livro",
+        "text": "Olá, sou a Marta",
         "bold": true
       },
       {
@@ -141,7 +391,7 @@ declare
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Desde que desapareceste, Inês, dei por mim a esquecer pormenores que julgava impossíveis de perder. A maneira como dizias «já vou», a tua letra nos frascos da cozinha."
+        "text": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido."
       },
       {
         "id": "ines-9",
@@ -154,7 +404,7 @@ declare
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Comecei este livro para guardar essas coisas. Pedi a quem te conhece que acrescentasse as suas. Queria que, ao abrir estas páginas, alguém pudesse conhecer um bocadinho de ti."
+        "text": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
       },
       {
         "id": "ines-10",
@@ -167,7 +417,7 @@ declare
         "color": "#a13b38",
         "fontSize": 20,
         "align": "left",
-        "text": "Marta  ·  Irmã  /  História fictícia",
+        "text": "Marta, irmã da Inês · História fictícia",
         "bold": true
       }
     ]
@@ -188,7 +438,7 @@ declare
           "color": "#a13b38",
           "fontSize": 18,
           "align": "left",
-          "text": "PARA A MINHA IRMÃ",
+          "text": "A MINHA IRMÃ",
           "bold": true
         },
         {
@@ -202,7 +452,7 @@ declare
           "color": "#411b1e",
           "fontSize": 43,
           "align": "left",
-          "text": "Porque fiz este livro",
+          "text": "Olá, sou a Marta",
           "bold": true
         },
         {
@@ -216,7 +466,7 @@ declare
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Desde que desapareceste, Inês, dei por mim a esquecer pormenores que julgava impossíveis de perder. A maneira como dizias «já vou», a tua letra nos frascos da cozinha."
+          "text": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido."
         },
         {
           "id": "ines-9",
@@ -229,7 +479,7 @@ declare
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Comecei este livro para guardar essas coisas. Pedi a quem te conhece que acrescentasse as suas. Queria que, ao abrir estas páginas, alguém pudesse conhecer um bocadinho de ti."
+          "text": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
         },
         {
           "id": "ines-10",
@@ -242,7 +492,7 @@ declare
           "color": "#a13b38",
           "fontSize": 20,
           "align": "left",
-          "text": "Marta  ·  Irmã  /  História fictícia",
+          "text": "Marta, irmã da Inês · História fictícia",
           "bold": true
         }
       ]
@@ -262,7 +512,7 @@ declare
           "color": "#a13b38",
           "fontSize": 18,
           "align": "left",
-          "text": "UMA FOTOGRAFIA",
+          "text": "DO ÁLBUM LÁ DE CASA",
           "bold": true
         },
         {
@@ -276,7 +526,7 @@ declare
           "color": "#411b1e",
           "fontSize": 43,
           "align": "left",
-          "text": "À janela da cozinha",
+          "text": "Na cozinha",
           "bold": true
         },
         {
@@ -321,7 +571,7 @@ declare
           "color": "#a13b38",
           "fontSize": 24,
           "align": "left",
-          "text": "Deixa o livro aberto um pouco para veres o retrato ganhar nitidez."
+          "text": "Deixa o livro aberto uns segundos. A foto vai ficando mais nítida."
         }
       ]
     },
@@ -618,7 +868,7 @@ declare
           "color": "#a13b38",
           "fontSize": 18,
           "align": "left",
-          "text": "UM GESTO QUE FICOU",
+          "text": "UMA HISTÓRIA RÁPIDA",
           "bold": true
         },
         {
@@ -646,7 +896,7 @@ declare
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "A Inês batia à porta da dona Lurdes quando voltávamos da padaria. Dizia sempre que tinha comprado pão a mais. Um dia reparei que pedia dois pães de propósito."
+          "text": "Ao domingo, a Inês passava pela padaria e levava sempre pão à dona Lurdes. Dizia que tinha comprado a mais. Um dia fui com ela e ouvi-a pedir logo dois pães."
         },
         {
           "id": "ines-38",
@@ -661,7 +911,7 @@ declare
           "align": "left",
           "objectStyle": "paper-torn",
           "textColor": "#411b1e",
-          "text": "«Para a dona Lurdes»\nEra o que escrevias no saco de papel."
+          "text": "«Para a dona Lurdes»\nEra o que a Inês escrevia no saco."
         },
         {
           "id": "ines-39",
@@ -694,7 +944,7 @@ declare
           "color": "#a13b38",
           "fontSize": 18,
           "align": "left",
-          "text": "PARA QUEM A CONHECEU",
+          "text": "QUERES ACRESCENTAR UMA?",
           "bold": true
         },
         {
@@ -708,7 +958,7 @@ declare
           "color": "#411b1e",
           "fontSize": 43,
           "align": "left",
-          "text": "O que te lembras da Inês?",
+          "text": "Tens uma história da Inês?",
           "bold": true
         },
         {
@@ -722,7 +972,7 @@ declare
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Talvez te lembres de uma frase, de um sítio ou de algo que ela fazia sem dar por isso. Podes escrever, desenhar ou juntar uma fotografia a este livro."
+          "text": "Pode ser uma frase que ela dizia muito, uma fotografia ou uma história que só tu sabes. Também vale um desenho."
         },
         {
           "id": "ines-43",
@@ -735,7 +985,7 @@ declare
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Eu comecei com o que me lembrava. Gostava de ler o que ficou contigo."
+          "text": "Eu já contei as minhas. Agora quero ouvir as tuas."
         },
         {
           "id": "ines-44",
@@ -768,6 +1018,25 @@ begin
   insert into public.poy_books (id, owner_id, visibility, data)
   values (livro->>'id', destino, livro->>'visibility', livro)
   on conflict (id) do nothing;
+
+  select data into existente
+  from public.poy_books
+  where id = livro->>'id' and owner_id = destino
+  for update;
+
+  revisto := existente;
+  for alteracao in select value from jsonb_array_elements(revisoes) loop
+    caminho := array(select jsonb_array_elements_text(alteracao->'path'));
+    if revisto #> caminho = alteracao->'old' then
+      revisto := jsonb_set(revisto, caminho, alteracao->'new', false);
+    end if;
+  end loop;
+
+  if revisto is distinct from existente then
+    update public.poy_books
+    set data = revisto, updated_at = clock_timestamp()
+    where id = livro->>'id' and owner_id = destino;
+  end if;
 end $$;
 
 select b.id, b.data->>'name' as livro, b.visibility

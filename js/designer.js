@@ -405,7 +405,7 @@ function renderSinglePageDesigner() {
     node.setAttribute('role', 'textbox');
     node.setAttribute('aria-multiline', 'true');
     node.setAttribute('aria-label', item.type === 'postit' ? 'Texto do post-it' : cover ? 'Texto da capa' : 'Texto da página');
-    node.title = 'Clica no texto para escrever. Faz duplo clique no contorno e depois arrasta para mover.';
+    node.title = 'Clica no texto para escrever. Clica e arrasta no contorno para mover.';
     node.onbeforeinput = () => designSnapshot();
     node.oninput = () => {
       item.text = node.innerText;
@@ -439,7 +439,7 @@ function renderSinglePageDesigner() {
   sheet.ondblclick = event => {
     if (sheet.classList.contains('drawing')) return;
     const node = event.target.closest('[data-design-id]');
-    if (!node || !isDesignObjectEdge(event, node)) return;
+    if (!node || node.isContentEditable || !isDesignObjectEdge(event, node)) return;
     event.preventDefault();
     moveReady = node;
   };
@@ -469,7 +469,9 @@ function renderSinglePageDesigner() {
     if (!isDesignObjectEdge(event, node)) return;
     event.preventDefault();
     if (!node.isContentEditable) node.focus({ preventScroll: true });
-    if (ready && !event.shiftKey) beginDesignMove(event, sheet, node, selectedDesignObjects());
+    if ((node.isContentEditable || ready) && !event.shiftKey) {
+      beginDesignMove(event, sheet, node, selectedDesignObjects());
+    }
   };
   sheet.onkeydown = event => {
     const node = event.target.closest('[data-design-id]');
@@ -540,7 +542,7 @@ function renderDesignInspector() {
   filled.checked = shape ? shape.filled !== false : filled.defaultChecked;
   document.querySelector('#atelier-photo-options')?.replaceChildren();
   if (selected.length > 1) {
-    target.innerHTML = '<h3>' + selected.length + ' objetos selecionados</h3><p>Faz duplo clique no contorno de um objeto selecionado e depois arrasta para mover o conjunto. Usa os cantos azuis para ajustar o tamanho. Delete elimina a seleção.</p>';
+    target.innerHTML = '<h3>' + selected.length + ' objetos selecionados</h3><p>Para mover o conjunto, arrasta pelo contorno de uma caixa de texto ou faz duplo clique no contorno de outro objeto e depois arrasta. Usa os cantos azuis para ajustar o tamanho. Delete elimina a seleção.</p>';
     return;
   }
   if (!item) {
