@@ -82,9 +82,7 @@ function editBookSpine() {
     '<div class="spine-editor"><div class="spine-settings">' +
     '<fieldset><legend>Cores</legend><div class="spine-colors">' +
     colorField('background', 'Fundo') + colorField('patternColor', 'Detalhes') + colorField('color', 'Letras') +
-    '</div><label class="field spine-corners">Bordas<select name="corners">' +
-    '<option value="straight">Recortadas</option><option value="rounded">Arredondadas</option>' +
-    '</select></label></fieldset><fieldset><legend>Texto</legend>' +
+    '</div></fieldset><fieldset><legend>Texto</legend>' +
     '<label class="field">Texto da lombada (opcional)<input name="title" maxlength="100" value="' + e(value.title) + '"></label>' +
     '<div class="spine-text-properties">' +
     '<label class="field">Tamanho das letras<input name="fontSize" type="number" step="any" value="' + fontSize(value.fontSize) + '"></label>' +
@@ -103,12 +101,9 @@ function editBookSpine() {
     '<button class="button secondary" type="button" id="cancel-spine">Cancelar</button></div></form>');
   const form = document.querySelector('#spine-form');
   form.elements.direction.value = value.direction === 'up' ? 'up' : 'down';
-  form.elements.corners.value = value.corners ||
-    (PoyObjects.spinePreset(format)?.radius ? 'rounded' : 'straight');
   const read = () => ({
     title: form.elements.title.value.trim(),
     format,
-    corners: form.elements.corners.value === 'rounded' ? 'rounded' : 'straight',
     background: designColor(form.elements.background.value),
     color: designColor(form.elements.color.value),
     pattern,
@@ -122,7 +117,6 @@ function editBookSpine() {
     node.className = 'spine-preview spine-pattern-' + spine.pattern;
     node.style.backgroundColor = spine.background;
     node.style.clipPath = PoyObjects.spineContour(spine.format);
-    node.classList.toggle('spine-rounded', spine.corners === 'rounded');
     node.querySelector('.spine-art').style.cssText = PoyObjects.spineArt(spine.format, spine.patternColor);
     form.querySelectorAll('[data-spine-format]').forEach(button => {
       button.setAttribute('aria-pressed', String(button.dataset.spineFormat === spine.format));

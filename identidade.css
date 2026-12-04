@@ -1376,10 +1376,6 @@ body.creation-site,
   line-height: 1.25;
 }
 
-#spine-form .spine-settings .spine-corners {
-  margin-top: 8px;
-}
-
 #spine-form .spine-settings .field :is(input, select) {
   min-height: 36px;
   padding: 6px 8px;
@@ -1391,10 +1387,6 @@ body.creation-site,
   padding: 0;
   border-radius: 0;
   box-shadow: none;
-}
-
-#spine-form .spine-preview.spine-rounded {
-  border-radius: 32% / 9%;
 }
 
 #spine-form .spine-preview span {

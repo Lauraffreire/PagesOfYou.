@@ -158,13 +158,10 @@ CHECKS = """
     assert(spineForm.elements.fontSize.checkValidity(), 'Tamanho da lombada aceita valores abaixo de 14');
     spineOptions.find(option => option.dataset.spineFormat === 'site-top-lines').click();
     const spinePreview = document.querySelector('.spine-preview');
-    spineForm.elements.corners.value = 'straight';
-    spineForm.elements.corners.dispatchEvent(new Event('input', {bubbles: true}));
-    assert(getComputedStyle(spinePreview).clipPath.startsWith('polygon('), 'Escolher bordas recortadas');
-    spineForm.elements.corners.value = 'rounded';
-    spineForm.elements.corners.dispatchEvent(new Event('input', {bubbles: true}));
+    assert(!spineForm.elements.corners && getComputedStyle(spinePreview).clipPath.startsWith('polygon('),
+      'Usar bordas recortadas na edição da lombada');
     assert(getComputedStyle(spinePreview).backgroundColor === 'rgb(104, 14, 14)' &&
-      getComputedStyle(spinePreview).borderTopLeftRadius !== '0px' &&
+      getComputedStyle(spinePreview).borderTopLeftRadius === '0px' &&
       spineForm.elements.color.value === '#fffdfd' &&
       spineForm.elements.patternColor.value === '#f4e6cc', 'Combinar as faixas com a paleta das lombadas');
     spineForm.requestSubmit();
@@ -248,7 +245,7 @@ CHECKS = """
     assert(book?.name === 'Pessoa de teste', 'Publicar livro no serviço simulado');
     assert(book.spine?.format === 'site-top-lines' && book.spine.background === '#680e0e' &&
       book.spine.patternColor === '#f4e6cc' && book.spine.color === '#fffdfd' &&
-      book.spine.fontSize === 5.5 && book.spine.corners === 'rounded',
+      book.spine.fontSize === 5.5 && !Object.hasOwn(book.spine, 'corners'),
       'Publicar detalhes, cores e tamanho das letras da lombada');
     const shelfBook = {...book, id: 'shelf-test', name: 'Outro livro'};
     const nextBook = {...book, id: 'shelf-next', name: 'Livro vizinho'};
