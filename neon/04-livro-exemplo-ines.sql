@@ -48,104 +48,390 @@ declare
     "elementId": "amigos-poy-ines-diogo-5",
     "old": "Para a próxima viagem:\numa música de cada vez.",
     "new": "Cinco músicas de cada um."
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-2",
+    "old": "A lista do carro",
+    "new": "Depois do treino"
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-3",
+    "old": "Eu e a Inês fizemos uma lista de músicas para ouvir no carro. Cada um escolheu cinco.",
+    "new": "Às quartas, depois do treino, eu e a Inês passávamos sempre pelo supermercado. Ela levava pão para casa e eu comprava qualquer coisa para o jantar."
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-4",
+    "old": "Ela pôs duas dos Da Weasel. Eu acrescentei uma dos Ornatos. Ainda ouço a lista quando conduzo.",
+    "new": "Quando não chovia, íamos a pé até à paragem e falávamos do treino. A Inês sabia os horários de cor. Eu tinha sempre de os ver no telemóvel."
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-5",
+    "old": "Cinco músicas de cada um.",
+    "new": "Quarta: treino, compras e autocarro."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-2",
+    "old": "Uma tarde no parque",
+    "new": "Na biblioteca"
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-2",
+    "old": "Uma tarde no parque",
+    "new": "Na biblioteca"
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-3",
+    "old": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café.",
+    "new": "Num sábado, fui com a Inês à biblioteca. Ela escolheu um policial e eu trouxe um livro de receitas."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-3",
+    "old": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café.",
+    "new": "Num sábado, fui com a Inês à biblioteca. Ela escolheu um policial e eu trouxe um livro de receitas."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-4",
+    "old": "Sentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar.",
+    "new": "No fim, passámos pela papelaria e escolhemos dois cadernos iguais, um azul e outro verde."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-4",
+    "old": "Sentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar.",
+    "new": "No fim, passámos pela papelaria e escolhemos dois cadernos iguais, um azul e outro verde."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-5",
+    "old": "Café no quiosque do parque.",
+    "new": "O meu caderno é o verde."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-5",
+    "old": "Café no quiosque do parque.",
+    "new": "O meu caderno é o verde."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-2",
+    "old": "Na biblioteca",
+    "new": "O mapa da Inês"
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-3",
+    "old": "Num sábado, fui com a Inês à biblioteca. Ela escolheu um policial e eu trouxe um livro de receitas.",
+    "new": "A Inês desenhou-me um mapa para eu chegar a casa dela. Em vez do nome da rua, escreveu: «Vira na casa da vizinha que está sempre à janela.»"
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-4",
+    "old": "No fim, passámos pela papelaria e escolhemos dois cadernos iguais, um azul e outro verde.",
+    "new": "Quando cheguei à esquina, a vizinha estava mesmo à janela. Virei ali e encontrei logo a casa da Inês."
+  },
+  {
+    "pageId": "poy-ines-pedido-beatriz",
+    "elementId": "amigos-poy-ines-beatriz-5",
+    "old": "O meu caderno é o verde.",
+    "new": "Vira na casa da vizinha que está sempre à janela."
   }
 ]
 $revisoes_amigos$::jsonb;
   pedido_anterior jsonb := $pedido_anterior$
-{
-  "title": "O mapa da Inês",
-  "text": "A Inês desenhou-me um mapa para chegar à sua casa. Em vez dos nomes das ruas, escreveu «vira depois do cão que ladra». Cheguei à primeira.\n\nAinda tenho o mapa dobrado na carteira.",
-  "design": {
-    "examplePageId": "poy-ines-beatriz",
-    "background": "#fff8f1",
-    "pattern": "none",
-    "elements": [
-      {
-        "id": "amigos-poy-ines-beatriz-1",
-        "type": "text",
-        "x": 55,
-        "y": 48,
-        "width": 490,
-        "height": 30,
-        "rotation": 0,
-        "color": "#a13b38",
-        "fontSize": 18,
-        "align": "left",
-        "text": "HISTÓRIAS DE AMIGOS",
-        "bold": true
-      },
-      {
-        "id": "amigos-poy-ines-beatriz-2",
-        "type": "text",
-        "x": 55,
-        "y": 90,
-        "width": 490,
-        "height": 110,
-        "rotation": 0,
-        "color": "#411b1e",
-        "fontSize": 46,
-        "align": "left",
-        "text": "Uma tarde no parque",
-        "bold": true
-      },
-      {
-        "id": "amigos-poy-ines-beatriz-3",
-        "type": "text",
-        "x": 55,
-        "y": 216,
-        "width": 490,
-        "height": 147,
-        "rotation": 0,
-        "color": "#411b1e",
-        "fontSize": 26,
-        "align": "left",
-        "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café."
-      },
-      {
-        "id": "amigos-poy-ines-beatriz-4",
-        "type": "text",
-        "x": 55,
-        "y": 372,
-        "width": 490,
-        "height": 147,
-        "rotation": 0,
-        "color": "#411b1e",
-        "fontSize": 26,
-        "align": "left",
-        "text": "Sentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar."
-      },
-      {
-        "id": "amigos-poy-ines-beatriz-5",
-        "type": "postit",
-        "x": 100,
-        "y": 552,
-        "width": 380,
-        "height": 145,
-        "rotation": -3,
-        "color": "#e9b9b2",
-        "fontSize": 23,
-        "align": "left",
-        "objectStyle": "paper-torn",
-        "textColor": "#411b1e",
-        "text": "Café no quiosque do parque."
-      },
-      {
-        "id": "amigos-poy-ines-beatriz-6",
-        "type": "rectangle",
-        "x": 475,
-        "y": 715,
-        "width": 48,
-        "height": 48,
-        "rotation": 0,
-        "color": "#a13b38",
-        "fontSize": 26,
-        "align": "left",
-        "shape": "arrow",
-        "filled": false
-      }
-    ]
+[
+  {
+    "title": "O mapa da Inês",
+    "text": "A Inês desenhou-me um mapa para chegar à sua casa. Em vez dos nomes das ruas, escreveu «vira depois do cão que ladra». Cheguei à primeira.\n\nAinda tenho o mapa dobrado na carteira.",
+    "design": {
+      "examplePageId": "poy-ines-beatriz",
+      "background": "#fff8f1",
+      "pattern": "none",
+      "elements": [
+        {
+          "id": "amigos-poy-ines-beatriz-1",
+          "type": "text",
+          "x": 55,
+          "y": 48,
+          "width": 490,
+          "height": 30,
+          "rotation": 0,
+          "color": "#a13b38",
+          "fontSize": 18,
+          "align": "left",
+          "text": "HISTÓRIAS DE AMIGOS",
+          "bold": true
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-2",
+          "type": "text",
+          "x": 55,
+          "y": 90,
+          "width": 490,
+          "height": 110,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 46,
+          "align": "left",
+          "text": "Uma tarde no parque",
+          "bold": true
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-3",
+          "type": "text",
+          "x": 55,
+          "y": 216,
+          "width": 490,
+          "height": 147,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 26,
+          "align": "left",
+          "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-4",
+          "type": "text",
+          "x": 55,
+          "y": 372,
+          "width": 490,
+          "height": 147,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 26,
+          "align": "left",
+          "text": "Sentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-5",
+          "type": "postit",
+          "x": 100,
+          "y": 552,
+          "width": 380,
+          "height": 145,
+          "rotation": -3,
+          "color": "#e9b9b2",
+          "fontSize": 23,
+          "align": "left",
+          "objectStyle": "paper-torn",
+          "textColor": "#411b1e",
+          "text": "Café no quiosque do parque."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-6",
+          "type": "rectangle",
+          "x": 475,
+          "y": 715,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "color": "#a13b38",
+          "fontSize": 26,
+          "align": "left",
+          "shape": "arrow",
+          "filled": false
+        }
+      ]
+    }
+  },
+  {
+    "title": "Uma tarde no parque",
+    "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café.\n\nSentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar.",
+    "design": {
+      "examplePageId": "poy-ines-beatriz",
+      "background": "#fff8f1",
+      "pattern": "none",
+      "elements": [
+        {
+          "id": "amigos-poy-ines-beatriz-1",
+          "type": "text",
+          "x": 55,
+          "y": 48,
+          "width": 490,
+          "height": 30,
+          "rotation": 0,
+          "color": "#a13b38",
+          "fontSize": 18,
+          "align": "left",
+          "text": "HISTÓRIAS DE AMIGOS",
+          "bold": true
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-2",
+          "type": "text",
+          "x": 55,
+          "y": 90,
+          "width": 490,
+          "height": 110,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 46,
+          "align": "left",
+          "text": "Na biblioteca",
+          "bold": true
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-3",
+          "type": "text",
+          "x": 55,
+          "y": 216,
+          "width": 490,
+          "height": 147,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 26,
+          "align": "left",
+          "text": "Num sábado, fui com a Inês à biblioteca. Ela escolheu um policial e eu trouxe um livro de receitas."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-4",
+          "type": "text",
+          "x": 55,
+          "y": 372,
+          "width": 490,
+          "height": 147,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 26,
+          "align": "left",
+          "text": "No fim, passámos pela papelaria e ficámos a escolher cadernos. Comprámos os dois iguais, um azul e outro verde."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-5",
+          "type": "postit",
+          "x": 100,
+          "y": 552,
+          "width": 380,
+          "height": 145,
+          "rotation": -3,
+          "color": "#e9b9b2",
+          "fontSize": 23,
+          "align": "left",
+          "objectStyle": "paper-torn",
+          "textColor": "#411b1e",
+          "text": "O meu caderno é o verde."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-6",
+          "type": "rectangle",
+          "x": 475,
+          "y": 715,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "color": "#a13b38",
+          "fontSize": 26,
+          "align": "left",
+          "shape": "arrow",
+          "filled": false
+        }
+      ]
+    }
+  },
+  {
+    "title": "Na biblioteca",
+    "text": "Num sábado, fui com a Inês à biblioteca. Ela escolheu um policial e eu trouxe um livro de receitas.\n\nNo fim, passámos pela papelaria e escolhemos dois cadernos iguais, um azul e outro verde.",
+    "design": {
+      "examplePageId": "poy-ines-beatriz",
+      "background": "#fff8f1",
+      "pattern": "none",
+      "elements": [
+        {
+          "id": "amigos-poy-ines-beatriz-1",
+          "type": "text",
+          "x": 55,
+          "y": 48,
+          "width": 490,
+          "height": 30,
+          "rotation": 0,
+          "color": "#a13b38",
+          "fontSize": 18,
+          "align": "left",
+          "text": "HISTÓRIAS DE AMIGOS",
+          "bold": true
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-2",
+          "type": "text",
+          "x": 55,
+          "y": 90,
+          "width": 490,
+          "height": 110,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 46,
+          "align": "left",
+          "text": "O mapa da Inês",
+          "bold": true
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-3",
+          "type": "text",
+          "x": 55,
+          "y": 216,
+          "width": 490,
+          "height": 147,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 26,
+          "align": "left",
+          "text": "A Inês desenhou-me um mapa para eu chegar a casa dela. Em vez do nome da rua, escreveu: «Vira na casa da vizinha que está sempre à janela.»"
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-4",
+          "type": "text",
+          "x": 55,
+          "y": 372,
+          "width": 490,
+          "height": 147,
+          "rotation": 0,
+          "color": "#411b1e",
+          "fontSize": 26,
+          "align": "left",
+          "text": "Quando cheguei à esquina, a vizinha estava mesmo à janela. Virei ali e encontrei logo a casa da Inês."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-5",
+          "type": "postit",
+          "x": 100,
+          "y": 552,
+          "width": 380,
+          "height": 145,
+          "rotation": -3,
+          "color": "#e9b9b2",
+          "fontSize": 23,
+          "align": "left",
+          "objectStyle": "paper-torn",
+          "textColor": "#411b1e",
+          "text": "Vira na casa da vizinha que está sempre à janela."
+        },
+        {
+          "id": "amigos-poy-ines-beatriz-6",
+          "type": "rectangle",
+          "x": 475,
+          "y": 715,
+          "width": 48,
+          "height": 48,
+          "rotation": 0,
+          "color": "#a13b38",
+          "fontSize": 26,
+          "align": "left",
+          "shape": "arrow",
+          "filled": false
+        }
+      ]
+    }
   }
-}
+]
 $pedido_anterior$::jsonb;
   pagina_amigo jsonb;
   paginas_amigos jsonb := $amigos$
@@ -284,7 +570,7 @@ $pedido_anterior$::jsonb;
         "color": "#411b1e",
         "fontSize": 46,
         "align": "left",
-        "text": "A lista do carro",
+        "text": "Depois do treino",
         "bold": true
       },
       {
@@ -298,7 +584,7 @@ $pedido_anterior$::jsonb;
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Eu e a Inês fizemos uma lista de músicas para ouvir no carro. Cada um escolheu cinco."
+        "text": "Às quartas, depois do treino, eu e a Inês passávamos sempre pelo supermercado. Ela levava pão para casa e eu comprava qualquer coisa para o jantar."
       },
       {
         "id": "amigos-poy-ines-diogo-4",
@@ -311,7 +597,7 @@ $pedido_anterior$::jsonb;
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Ela pôs duas dos Da Weasel. Eu acrescentei uma dos Ornatos. Ainda ouço a lista quando conduzo."
+        "text": "Quando não chovia, íamos a pé até à paragem e falávamos do treino. A Inês sabia os horários de cor. Eu tinha sempre de os ver no telemóvel."
       },
       {
         "id": "amigos-poy-ines-diogo-5",
@@ -326,7 +612,7 @@ $pedido_anterior$::jsonb;
         "align": "left",
         "objectStyle": "paper-torn",
         "textColor": "#411b1e",
-        "text": "Cinco músicas de cada um."
+        "text": "Quarta: treino, compras e autocarro."
       },
       {
         "id": "amigos-poy-ines-diogo-6",
@@ -366,8 +652,8 @@ $amigos$::jsonb;
   "bookId": "poy-exemplo-ines",
   "senderId": "9d88af67-a500-4c69-8c43-610d23df6a4e",
   "author": "Beatriz · amiga da Inês",
-  "title": "Uma tarde no parque",
-  "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café.\n\nSentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar.",
+  "title": "O mapa da Inês",
+  "text": "A Inês desenhou-me um mapa para eu chegar a casa dela. Em vez do nome da rua, escreveu: «Vira na casa da vizinha que está sempre à janela.»\n\nQuando cheguei à esquina, a vizinha estava mesmo à janela. Virei ali e encontrei logo a casa da Inês.",
   "design": {
     "examplePageId": "poy-ines-beatriz",
     "background": "#fff8f1",
@@ -398,7 +684,7 @@ $amigos$::jsonb;
         "color": "#411b1e",
         "fontSize": 46,
         "align": "left",
-        "text": "Uma tarde no parque",
+        "text": "O mapa da Inês",
         "bold": true
       },
       {
@@ -412,7 +698,7 @@ $amigos$::jsonb;
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café."
+        "text": "A Inês desenhou-me um mapa para eu chegar a casa dela. Em vez do nome da rua, escreveu: «Vira na casa da vizinha que está sempre à janela.»"
       },
       {
         "id": "amigos-poy-ines-beatriz-4",
@@ -425,7 +711,7 @@ $amigos$::jsonb;
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Sentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar."
+        "text": "Quando cheguei à esquina, a vizinha estava mesmo à janela. Virei ali e encontrei logo a casa da Inês."
       },
       {
         "id": "amigos-poy-ines-beatriz-5",
@@ -440,7 +726,7 @@ $amigos$::jsonb;
         "align": "left",
         "objectStyle": "paper-torn",
         "textColor": "#411b1e",
-        "text": "Café no quiosque do parque."
+        "text": "Vira na casa da vizinha que está sempre à janela."
       },
       {
         "id": "amigos-poy-ines-beatriz-6",
@@ -1931,12 +2217,27 @@ begin
     from jsonb_array_elements(revisto->'pages') with ordinality as pagina(data, posicao)
     cross join lateral jsonb_array_elements(pagina.data->'elements')
       with ordinality as elemento(data, posicao)
-    where pagina.data->>'examplePageId' = alteracao->>'pageId'
+    where coalesce(pagina.data->>'sourceMemoryId', pagina.data->>'examplePageId') = alteracao->>'pageId'
       and elemento.data->>'id' = alteracao->>'elementId';
     if revisto #> caminho = alteracao->'old' then
       revisto := jsonb_set(revisto, caminho, alteracao->'new', false);
     end if;
   end loop;
+
+  select array['memories', (memoria.posicao - 1)::text] into caminho
+  from jsonb_array_elements(coalesce(revisto->'memories', '[]'::jsonb))
+    with ordinality as memoria(data, posicao)
+  where memoria.data->>'id' = pedido->>'id'
+    and exists (
+      select 1 from jsonb_array_elements(pedido_anterior) as anterior(data)
+      where jsonb_build_object('title', memoria.data->'title',
+        'text', memoria.data->'text', 'design', memoria.data->'design') = anterior.data
+    );
+
+  if caminho is not null then
+    revisto := jsonb_set(revisto, caminho, (revisto #> caminho) ||
+      jsonb_build_object('title', pedido->'title', 'text', pedido->'text', 'design', pedido->'design'), false);
+  end if;
 
   if revisto is distinct from existente then
     update public.poy_books
@@ -1956,8 +2257,12 @@ begin
   set data = data || jsonb_build_object(
     'title', pedido->'title', 'text', pedido->'text', 'design', pedido->'design')
   where id = pedido->>'id' and book_id = pedido->>'bookId'
-    and status = 'pending'
-    and jsonb_build_object('title', data->'title', 'text', data->'text', 'design', data->'design') = pedido_anterior;
+    and status in ('pending', 'accepted')
+    and exists (
+      select 1 from jsonb_array_elements(pedido_anterior) as anterior(data)
+      where jsonb_build_object('title', poy_contributions.data->'title',
+        'text', poy_contributions.data->'text', 'design', poy_contributions.data->'design') = anterior.data
+    );
 end $$;
 
 select b.id, b.data->>'name' as livro, b.visibility
