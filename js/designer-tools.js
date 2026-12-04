@@ -13,8 +13,9 @@ function designMarkup(design, editable = false) {
         elements: [item]
       }, editable);
       node = node.slice(node.indexOf('>') + 1, node.lastIndexOf('</div>'));
-      if (window.PoyObjects?.find(item.objectStyle) || window.PoyObjects?.findShape(item.shape)) {
-        node = node.replace('style="', 'style="' + PoyObjects.style(item));
+      const objectStyle = window.PoyObjects?.style(item);
+      if (objectStyle) {
+        node = node.replace('style="', 'style="' + objectStyle);
         if (item.type === 'postit') node = node.replace('></div>', '>' + e(item.text || '') + '</div>');
         return node;
       }

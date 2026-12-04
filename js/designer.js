@@ -249,14 +249,14 @@ function setupBaseDesigner(book) {
   const sidebar = shell.querySelector('.editor-sidebar');
   sidebar.insertAdjacentHTML('beforeend',
     '<div class="design-tools"><h2>Adicionar</h2>' +
-    [['text', 'Texto', 'T'], ['rectangle', 'Retângulo', '□'], ['ellipse', 'Elipse', '○']]
-      .map(([type, label, symbol]) => '<button type="button" data-design-add="' + type +
-        '" aria-label="' + label + '" title="' + label + '"><span class="shape-menu-preview" aria-hidden="true">' +
-        symbol + '</span></button>').join('') +
-    PoyObjects.shapes.map(shape => '<button type="button" data-design-add="rectangle" data-shape="' + shape.id +
-      '" aria-label="' + e(shape.label) + '" title="' + e(shape.label) +
-      '"><span class="shape-menu-preview" aria-hidden="true">' + PoyObjects.svg({shape: shape.id, color: '#241816'}) +
-      '</span></button>').join('') +
+    '<button type="button" data-design-add="text" aria-label="Texto" title="Texto"><span class="shape-menu-preview" aria-hidden="true">T</span></button>' +
+    PoyObjects.shapes.map(shape => {
+      const basic = ['rectangle', 'ellipse'].includes(shape.id);
+      return '<button type="button" data-design-add="' + (basic ? shape.id : 'rectangle') +
+        '" data-shape="' + (basic ? '' : shape.id) + '" aria-label="' + e(shape.label) +
+        '" title="' + e(shape.label) + '"><span class="shape-menu-preview" aria-hidden="true">' +
+        PoyObjects.svg({shape: shape.id, color: '#241816', filled: false}) + '</span></button>';
+    }).join('') +
     '<h2>Histórico</h2><button type="button" id="design-undo">Desfazer</button><button type="button" id="design-redo">Refazer</button><h2>Camadas</h2><div id="design-layers"></div></div>'
     );
   if (isBook) {
@@ -504,14 +504,19 @@ function renderDesignInspector() {
       'fontSize' ? 1 : 0) + '" max="' + max + '" value="' + item[key] + '"></label>';
   const colorField = (key, label, value) => '<label>' + label +
     '<input type="color" data-property="' + key + '" value="' + designColor(value) + '"></label>';
+  const isShape = ['rectangle', 'ellipse'].includes(item.type);
   const colorLabel = {
     text: 'Cor do texto', postit: 'Cor do papel', stroke: 'Cor do traço',
-    rectangle: 'Cor do objeto', ellipse: 'Cor do objeto', tape: 'Cor da fita', clip: 'Cor do clipe'
+    rectangle: 'Cor da forma', ellipse: 'Cor da forma', tape: 'Cor da fita', clip: 'Cor do clipe'
   }[item.type];
   const colors = (colorLabel ? colorField('color', colorLabel, item.color) : '') +
     (item.type === 'postit' ? colorField('textColor', 'Cor do texto', item.textColor ||
       (PoyObjects.find(item.objectStyle) ? '#3f3c33' : '#4e4634')) : '');
+  const fillField = isShape
+    ? '<label><input type="checkbox" data-property="filled" ' + (item.filled !== false ? 'checked' : '') + '> Com preenchimento</label>'
+    : '';
   target.innerHTML = '<h3>Elemento selecionado</h3>' + (colors ? '<div class="design-grid">' + colors + '</div>' : '') +
+    fillField +
     '<div class="design-grid">' + numeric('x', 'X', 600) +
     numeric('y', 'Y', 840) + numeric('width', 'Largura', 600) + numeric('height', 'Altura', 840) + numeric(
       'rotation', 'Rotação', 180) + '</div>' + (['text', 'postit', 'sticker'].includes(item.type) ?
