@@ -421,7 +421,6 @@ function renderSinglePageDesigner() {
     audio.onpointerdown = event => event.stopPropagation();
     audio.onkeydown = event => event.stopPropagation();
   });
-  let moveReady = null;
   let hoveredEdge = null;
   const clearEdge = () => {
     hoveredEdge?.classList.remove('design-move-edge');
@@ -436,18 +435,9 @@ function renderSinglePageDesigner() {
     hoveredEdge = edge;
     hoveredEdge?.classList.add('design-move-edge');
   };
-  sheet.ondblclick = event => {
-    if (sheet.classList.contains('drawing')) return;
-    const node = event.target.closest('[data-design-id]');
-    if (!node || node.isContentEditable || !isDesignObjectEdge(event, node)) return;
-    event.preventDefault();
-    moveReady = node;
-  };
   sheet.onpointerdown = event => {
     if (event.button !== 0) return;
     const node = event.target.closest('[data-design-id]');
-    const ready = moveReady === node;
-    moveReady = null;
     if (!node) {
       beginDesignMarquee(event, sheet);
       return;
@@ -469,9 +459,7 @@ function renderSinglePageDesigner() {
     if (!isDesignObjectEdge(event, node)) return;
     event.preventDefault();
     if (!node.isContentEditable) node.focus({ preventScroll: true });
-    if ((node.isContentEditable || ready) && !event.shiftKey) {
-      beginDesignMove(event, sheet, node, selectedDesignObjects());
-    }
+    if (!event.shiftKey) beginDesignMove(event, sheet, node, selectedDesignObjects());
   };
   sheet.onkeydown = event => {
     const node = event.target.closest('[data-design-id]');
@@ -542,7 +530,7 @@ function renderDesignInspector() {
   filled.checked = shape ? shape.filled !== false : filled.defaultChecked;
   document.querySelector('#atelier-photo-options')?.replaceChildren();
   if (selected.length > 1) {
-    target.innerHTML = '<h3>' + selected.length + ' objetos selecionados</h3><p>Para mover o conjunto, arrasta pelo contorno de uma caixa de texto ou faz duplo clique no contorno de outro objeto e depois arrasta. Usa os cantos azuis para ajustar o tamanho. Delete elimina a seleção.</p>';
+    target.innerHTML = '<h3>' + selected.length + ' objetos selecionados</h3><p>Para mover o conjunto, clica e arrasta pelo contorno de um dos objetos selecionados. Usa os cantos azuis para ajustar o tamanho. Delete elimina a seleção.</p>';
     return;
   }
   if (!item) {

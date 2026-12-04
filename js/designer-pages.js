@@ -344,7 +344,7 @@ function renderDesigner() {
   sheet.classList.remove('drawing');
   sheet.classList.add('accepted-memory-page');
   sheet.onpointerdown = event => { if (!event.target.closest('audio')) event.preventDefault(); };
-  sheet.onpointermove = sheet.onpointerleave = sheet.ondblclick = null;
+  sheet.onpointermove = sheet.onpointerleave = null;
   sheet.onkeydown = null;
   sheet.querySelectorAll('[data-design-id]').forEach(node => {
     node.contentEditable = 'false';

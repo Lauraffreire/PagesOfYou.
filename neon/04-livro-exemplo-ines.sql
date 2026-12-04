@@ -251,6 +251,176 @@ declare
     ],
     "old": "Eu comecei com o que me lembrava. Gostava de ler o que ficou contigo.",
     "new": "Eu já contei as minhas. Agora quero ouvir as tuas."
+  },
+  {
+    "path": [
+      "subtitle"
+    ],
+    "old": "Histórias da Inês, contadas pela irmã",
+    "new": "Histórias da Inês, que continua desaparecida"
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido.",
+    "new": "A Inês é a minha irmã. Continua desaparecida e ainda não sabemos onde está. Cá em casa continuamos a falar dela. Às vezes alguém conta uma história que eu nunca tinha ouvido."
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã.",
+    "new": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido.",
+    "new": "A Inês é a minha irmã. Continua desaparecida e ainda não sabemos onde está. Cá em casa continuamos a falar dela. Às vezes alguém conta uma história que eu nunca tinha ouvido."
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã.",
+    "new": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "1. O riso que chegava antes de ti.",
+    "new": "1. O teu riso enche a casa."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "2. As tangerinas que descascavas para mim.",
+    "new": "2. O teu jeito com as tangerinas."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "4",
+      "text"
+    ],
+    "old": "4. O hábito de cantar sem saber a letra.",
+    "new": "4. Cantas mesmo sem saber a letra."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "5",
+      "text"
+    ],
+    "old": "5. As flores que trazias do caminho.",
+    "new": "5. Tens sempre olho para as flores."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "6",
+      "text"
+    ],
+    "old": "6. A calma com que me ensinaste a nadar.",
+    "new": "6. A calma com que me ensinas."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "8",
+      "text"
+    ],
+    "old": "8. O pão que guardavas para a vizinha.",
+    "new": "8. Pensas na vizinha quando compras pão."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "9",
+      "text"
+    ],
+    "old": "9. A forma como me ouvias até ao fim.",
+    "new": "9. Ouves-me sempre até ao fim."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "10",
+      "text"
+    ],
+    "old": "10. A maneira como me apertavas a mão.",
+    "new": "10. O teu aperto de mão."
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "Ao domingo, a Inês passava pela padaria e levava sempre pão à dona Lurdes. Dizia que tinha comprado a mais. Um dia fui com ela e ouvi-a pedir logo dois pães.",
+    "new": "Num domingo, fui com a Inês à padaria. Ouvi-a pedir dois pães. Depois bateu à porta da dona Lurdes e, quando lhe deu um deles, disse que tinha comprado a mais."
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "«Para a dona Lurdes»\nEra o que a Inês escrevia no saco.",
+    "new": "«Para a dona Lurdes»\nFoi o que a Inês escreveu no saco."
+  },
+  {
+    "path": [
+      "pages",
+      "5",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "Pode ser uma frase que ela dizia muito, uma fotografia ou uma história que só tu sabes. Também vale um desenho.",
+    "new": "Pode ser uma frase que reconheces logo como dela, uma fotografia ou uma história que só tu sabes. Também vale um desenho."
   }
 ]
 $revisoes$::jsonb;
@@ -259,7 +429,7 @@ $revisoes$::jsonb;
   "id": "poy-exemplo-ines",
   "code": "POY-INES",
   "name": "Inês, em pequenos gestos",
-  "subtitle": "Histórias da Inês, contadas pela irmã",
+  "subtitle": "Histórias da Inês, que continua desaparecida",
   "category": "Família",
   "creatorName": "Marta",
   "relationship": "Irmã",
@@ -391,7 +561,7 @@ $revisoes$::jsonb;
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido."
+        "text": "A Inês é a minha irmã. Continua desaparecida e ainda não sabemos onde está. Cá em casa continuamos a falar dela. Às vezes alguém conta uma história que eu nunca tinha ouvido."
       },
       {
         "id": "ines-9",
@@ -404,7 +574,7 @@ $revisoes$::jsonb;
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+        "text": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
       },
       {
         "id": "ines-10",
@@ -466,7 +636,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "A Inês é a minha irmã. Desde que desapareceu, tenho falado mais dela com a família e com os amigos. Há sempre alguém que se lembra de uma história que eu nunca tinha ouvido."
+          "text": "A Inês é a minha irmã. Continua desaparecida e ainda não sabemos onde está. Cá em casa continuamos a falar dela. Às vezes alguém conta uma história que eu nunca tinha ouvido."
         },
         {
           "id": "ines-9",
@@ -479,7 +649,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Juntei aqui algumas das minhas favoritas. A Inês ia dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+          "text": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
         },
         {
           "id": "ines-10",
@@ -604,7 +774,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "1. O riso que chegava antes de ti.",
+          "text": "1. O teu riso enche a casa.",
           "templateLine": true
         },
         {
@@ -618,7 +788,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "2. As tangerinas que descascavas para mim.",
+          "text": "2. O teu jeito com as tangerinas.",
           "templateLine": true
         },
         {
@@ -646,7 +816,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "4. O hábito de cantar sem saber a letra.",
+          "text": "4. Cantas mesmo sem saber a letra.",
           "templateLine": true
         },
         {
@@ -660,7 +830,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "5. As flores que trazias do caminho.",
+          "text": "5. Tens sempre olho para as flores.",
           "templateLine": true
         },
         {
@@ -674,7 +844,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "6. A calma com que me ensinaste a nadar.",
+          "text": "6. A calma com que me ensinas.",
           "templateLine": true
         },
         {
@@ -702,7 +872,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "8. O pão que guardavas para a vizinha.",
+          "text": "8. Pensas na vizinha quando compras pão.",
           "templateLine": true
         },
         {
@@ -716,7 +886,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "9. A forma como me ouvias até ao fim.",
+          "text": "9. Ouves-me sempre até ao fim.",
           "templateLine": true
         },
         {
@@ -730,7 +900,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "10. A maneira como me apertavas a mão.",
+          "text": "10. O teu aperto de mão.",
           "templateLine": true
         },
         {
@@ -896,7 +1066,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Ao domingo, a Inês passava pela padaria e levava sempre pão à dona Lurdes. Dizia que tinha comprado a mais. Um dia fui com ela e ouvi-a pedir logo dois pães."
+          "text": "Num domingo, fui com a Inês à padaria. Ouvi-a pedir dois pães. Depois bateu à porta da dona Lurdes e, quando lhe deu um deles, disse que tinha comprado a mais."
         },
         {
           "id": "ines-38",
@@ -911,7 +1081,7 @@ $revisoes$::jsonb;
           "align": "left",
           "objectStyle": "paper-torn",
           "textColor": "#411b1e",
-          "text": "«Para a dona Lurdes»\nEra o que a Inês escrevia no saco."
+          "text": "«Para a dona Lurdes»\nFoi o que a Inês escreveu no saco."
         },
         {
           "id": "ines-39",
@@ -972,7 +1142,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Pode ser uma frase que ela dizia muito, uma fotografia ou uma história que só tu sabes. Também vale um desenho."
+          "text": "Pode ser uma frase que reconheces logo como dela, uma fotografia ou uma história que só tu sabes. Também vale um desenho."
         },
         {
           "id": "ines-43",

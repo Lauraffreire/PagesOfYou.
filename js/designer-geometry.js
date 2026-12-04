@@ -447,7 +447,7 @@ function renderMediaInspector(target, item) {
   const photoOptions = document.querySelector('#atelier-photo-options');
   if (!photoOptions) return;
   photoOptions.innerHTML = '<section class="photo-controls"><h3>Fotografia selecionada</h3>' +
-    '<p>Cantos: aumentar ou diminuir. Pegas nas bordas: recortar. Para mover, faz duplo clique no contorno e depois arrasta.</p>' +
+    '<p>Cantos: aumentar ou diminuir. Pegas nas bordas: recortar. Para mover, clica e arrasta no contorno.</p>' +
     '<button type="button" id="photo-reset">Repor recorte</button></section>';
   if (editorCache?.key.startsWith('book/')) {
     photoOptions.querySelector('.photo-controls').insertAdjacentHTML('beforeend',
