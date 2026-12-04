@@ -1,9 +1,465 @@
 -- Livro de exemplo fictício. Executar no SQL Editor do Neon, em production / neondb.
 -- A conta dos professores tem de ter iniciado sessão no Pages of You pelo menos uma vez.
--- Uma segunda execução preserva o exemplar que já existir, incluindo as suas edições.
+-- Revê textos que ainda coincidam com versões anteriores.
+-- Acrescenta duas páginas de amigos e um pedido de contribuição sem os duplicar.
 do $$
 declare
   destino uuid;
+  revisoes_amigos jsonb := $revisoes_amigos$
+[
+  {
+    "pageId": "poy-ines-rita",
+    "elementId": "amigos-poy-ines-rita-3",
+    "old": "Uma vez, no café, a Inês pediu dois galões e uma torrada. Depois cortou a torrada ao meio e deu-me a parte com mais manteiga.",
+    "new": "À sexta-feira, quando saíamos do trabalho à mesma hora, eu e a Inês íamos ao café ao pé da paragem."
+  },
+  {
+    "pageId": "poy-ines-rita",
+    "elementId": "amigos-poy-ines-rita-4",
+    "old": "A mesa do canto ainda é a nossa. Quando a Marta vem comigo, peço a torrada e contamos mais uma história da Inês.",
+    "new": "Eu pedia um galão e ela pedia um café. Ficávamos a conversar até chegar o autocarro."
+  },
+  {
+    "pageId": "poy-ines-rita",
+    "elementId": "amigos-poy-ines-rita-5",
+    "old": "Pedido do costume:\ndois galões e uma torrada.",
+    "new": "À sexta, café depois do trabalho."
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-2",
+    "old": "O lado B",
+    "new": "A lista do carro"
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-3",
+    "old": "A Inês é a pessoa a quem mando músicas às tantas. Uma vez, gravei uma lista para uma viagem e ela deu-lhe o nome «Para quando nos perdermos».",
+    "new": "Eu e a Inês fizemos uma lista de músicas para ouvir no carro. Cada um escolheu cinco."
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-4",
+    "old": "A lista ainda está no meu telemóvel. Quando encontro uma música mesmo à Inês, junto-a lá.",
+    "new": "Ela pôs duas dos Da Weasel. Eu acrescentei uma dos Ornatos. Ainda ouço a lista quando conduzo."
+  },
+  {
+    "pageId": "poy-ines-diogo",
+    "elementId": "amigos-poy-ines-diogo-5",
+    "old": "Para a próxima viagem:\numa música de cada vez.",
+    "new": "Cinco músicas de cada um."
+  }
+]
+$revisoes_amigos$::jsonb;
+  pedido_anterior jsonb := $pedido_anterior$
+{
+  "title": "O mapa da Inês",
+  "text": "A Inês desenhou-me um mapa para chegar à sua casa. Em vez dos nomes das ruas, escreveu «vira depois do cão que ladra». Cheguei à primeira.\n\nAinda tenho o mapa dobrado na carteira.",
+  "design": {
+    "examplePageId": "poy-ines-beatriz",
+    "background": "#fff8f1",
+    "pattern": "none",
+    "elements": [
+      {
+        "id": "amigos-poy-ines-beatriz-1",
+        "type": "text",
+        "x": 55,
+        "y": 48,
+        "width": 490,
+        "height": 30,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 18,
+        "align": "left",
+        "text": "HISTÓRIAS DE AMIGOS",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-2",
+        "type": "text",
+        "x": 55,
+        "y": 90,
+        "width": 490,
+        "height": 110,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 46,
+        "align": "left",
+        "text": "Uma tarde no parque",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-3",
+        "type": "text",
+        "x": 55,
+        "y": 216,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café."
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-4",
+        "type": "text",
+        "x": 55,
+        "y": 372,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "Sentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar."
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-5",
+        "type": "postit",
+        "x": 100,
+        "y": 552,
+        "width": 380,
+        "height": 145,
+        "rotation": -3,
+        "color": "#e9b9b2",
+        "fontSize": 23,
+        "align": "left",
+        "objectStyle": "paper-torn",
+        "textColor": "#411b1e",
+        "text": "Café no quiosque do parque."
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-6",
+        "type": "rectangle",
+        "x": 475,
+        "y": 715,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 26,
+        "align": "left",
+        "shape": "arrow",
+        "filled": false
+      }
+    ]
+  }
+}
+$pedido_anterior$::jsonb;
+  pagina_amigo jsonb;
+  paginas_amigos jsonb := $amigos$
+[
+  {
+    "examplePageId": "poy-ines-rita",
+    "background": "#fff8f1",
+    "pattern": "none",
+    "elements": [
+      {
+        "id": "amigos-poy-ines-rita-1",
+        "type": "text",
+        "x": 55,
+        "y": 48,
+        "width": 490,
+        "height": 30,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 18,
+        "align": "left",
+        "text": "HISTÓRIAS DE AMIGOS",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-rita-2",
+        "type": "text",
+        "x": 55,
+        "y": 90,
+        "width": 490,
+        "height": 110,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 46,
+        "align": "left",
+        "text": "A nossa mesa",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-rita-3",
+        "type": "text",
+        "x": 55,
+        "y": 216,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "À sexta-feira, quando saíamos do trabalho à mesma hora, eu e a Inês íamos ao café ao pé da paragem."
+      },
+      {
+        "id": "amigos-poy-ines-rita-4",
+        "type": "text",
+        "x": 55,
+        "y": 372,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "Eu pedia um galão e ela pedia um café. Ficávamos a conversar até chegar o autocarro."
+      },
+      {
+        "id": "amigos-poy-ines-rita-5",
+        "type": "postit",
+        "x": 100,
+        "y": 552,
+        "width": 380,
+        "height": 145,
+        "rotation": -3,
+        "color": "#e9b9b2",
+        "fontSize": 23,
+        "align": "left",
+        "objectStyle": "paper-torn",
+        "textColor": "#411b1e",
+        "text": "À sexta, café depois do trabalho."
+      },
+      {
+        "id": "amigos-poy-ines-rita-6",
+        "type": "rectangle",
+        "x": 475,
+        "y": 715,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 26,
+        "align": "left",
+        "shape": "heart",
+        "filled": false
+      },
+      {
+        "id": "amigos-poy-ines-rita-7",
+        "type": "text",
+        "x": 55,
+        "y": 738,
+        "width": 390,
+        "height": 36,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 22,
+        "align": "left",
+        "text": "Rita · amiga da Inês",
+        "bold": true
+      }
+    ]
+  },
+  {
+    "examplePageId": "poy-ines-diogo",
+    "background": "#f5ded9",
+    "pattern": "none",
+    "elements": [
+      {
+        "id": "amigos-poy-ines-diogo-1",
+        "type": "text",
+        "x": 55,
+        "y": 48,
+        "width": 490,
+        "height": 30,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 18,
+        "align": "left",
+        "text": "HISTÓRIAS DE AMIGOS",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-diogo-2",
+        "type": "text",
+        "x": 55,
+        "y": 90,
+        "width": 490,
+        "height": 110,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 46,
+        "align": "left",
+        "text": "A lista do carro",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-diogo-3",
+        "type": "text",
+        "x": 55,
+        "y": 216,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "Eu e a Inês fizemos uma lista de músicas para ouvir no carro. Cada um escolheu cinco."
+      },
+      {
+        "id": "amigos-poy-ines-diogo-4",
+        "type": "text",
+        "x": 55,
+        "y": 372,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "Ela pôs duas dos Da Weasel. Eu acrescentei uma dos Ornatos. Ainda ouço a lista quando conduzo."
+      },
+      {
+        "id": "amigos-poy-ines-diogo-5",
+        "type": "postit",
+        "x": 100,
+        "y": 552,
+        "width": 380,
+        "height": 145,
+        "rotation": -3,
+        "color": "#e9b9b2",
+        "fontSize": 23,
+        "align": "left",
+        "objectStyle": "paper-torn",
+        "textColor": "#411b1e",
+        "text": "Cinco músicas de cada um."
+      },
+      {
+        "id": "amigos-poy-ines-diogo-6",
+        "type": "rectangle",
+        "x": 475,
+        "y": 715,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 26,
+        "align": "left",
+        "shape": "sparkle",
+        "filled": false
+      },
+      {
+        "id": "amigos-poy-ines-diogo-7",
+        "type": "text",
+        "x": 55,
+        "y": 738,
+        "width": 390,
+        "height": 36,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 22,
+        "align": "left",
+        "text": "Diogo · amigo da Inês",
+        "bold": true
+      }
+    ]
+  }
+]
+$amigos$::jsonb;
+  pedido jsonb := $pedido$
+{
+  "id": "poy-ines-pedido-beatriz",
+  "bookId": "poy-exemplo-ines",
+  "senderId": "9d88af67-a500-4c69-8c43-610d23df6a4e",
+  "author": "Beatriz · amiga da Inês",
+  "title": "Uma tarde no parque",
+  "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café.\n\nSentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar.",
+  "design": {
+    "examplePageId": "poy-ines-beatriz",
+    "background": "#fff8f1",
+    "pattern": "none",
+    "elements": [
+      {
+        "id": "amigos-poy-ines-beatriz-1",
+        "type": "text",
+        "x": 55,
+        "y": 48,
+        "width": 490,
+        "height": 30,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 18,
+        "align": "left",
+        "text": "HISTÓRIAS DE AMIGOS",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-2",
+        "type": "text",
+        "x": 55,
+        "y": 90,
+        "width": 490,
+        "height": 110,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 46,
+        "align": "left",
+        "text": "Uma tarde no parque",
+        "bold": true
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-3",
+        "type": "text",
+        "x": 55,
+        "y": 216,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "Num sábado combinei dar uma volta no parque com a Inês. A meio, parámos no quiosque para beber café."
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-4",
+        "type": "text",
+        "x": 55,
+        "y": 372,
+        "width": 490,
+        "height": 147,
+        "rotation": 0,
+        "color": "#411b1e",
+        "fontSize": 26,
+        "align": "left",
+        "text": "Sentámo-nos num banco a conversar sobre o trabalho e a decidir onde íamos almoçar."
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-5",
+        "type": "postit",
+        "x": 100,
+        "y": 552,
+        "width": 380,
+        "height": 145,
+        "rotation": -3,
+        "color": "#e9b9b2",
+        "fontSize": 23,
+        "align": "left",
+        "objectStyle": "paper-torn",
+        "textColor": "#411b1e",
+        "text": "Café no quiosque do parque."
+      },
+      {
+        "id": "amigos-poy-ines-beatriz-6",
+        "type": "rectangle",
+        "x": 475,
+        "y": 715,
+        "width": 48,
+        "height": 48,
+        "rotation": 0,
+        "color": "#a13b38",
+        "fontSize": 26,
+        "align": "left",
+        "shape": "arrow",
+        "filled": false
+      }
+    ]
+  }
+}
+$pedido$::jsonb;
   existente jsonb;
   revisto jsonb;
   alteracao jsonb;
@@ -421,6 +877,258 @@ declare
     ],
     "old": "Pode ser uma frase que ela dizia muito, uma fotografia ou uma história que só tu sabes. Também vale um desenho.",
     "new": "Pode ser uma frase que reconheces logo como dela, uma fotografia ou uma história que só tu sabes. Também vale um desenho."
+  },
+  {
+    "path": [
+      "design",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã.",
+    "new": "Deixo aqui algumas coisas de que me lembro: almoços em casa da avó, idas ao supermercado e conversas enquanto fazíamos o jantar."
+  },
+  {
+    "path": [
+      "pages",
+      "0",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã.",
+    "new": "Deixo aqui algumas coisas de que me lembro: almoços em casa da avó, idas ao supermercado e conversas enquanto fazíamos o jantar."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "1. O teu riso enche a casa.",
+    "new": "1. A tua gargalhada."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "2. O teu jeito com as tangerinas.",
+    "new": "2. Tens sempre uma série para recomendar."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "3. A tua letra torta nos frascos.",
+    "new": "3. Explicas as coisas com calma."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "4",
+      "text"
+    ],
+    "old": "4. Cantas mesmo sem saber a letra.",
+    "new": "4. Fazes um ótimo bolo de iogurte."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "5",
+      "text"
+    ],
+    "old": "5. Tens sempre olho para as flores.",
+    "new": "5. Lembras-te dos aniversários."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "6",
+      "text"
+    ],
+    "old": "6. A calma com que me ensinas.",
+    "new": "6. A paciência que tens com a avó."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "7",
+      "text"
+    ],
+    "old": "7. O teu casaco vermelho, mesmo em abril.",
+    "new": "7. O teu casaco vermelho."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "8",
+      "text"
+    ],
+    "old": "8. Pensas na vizinha quando compras pão.",
+    "new": "8. Perguntas sempre se cheguei bem."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "9",
+      "text"
+    ],
+    "old": "9. Ouves-me sempre até ao fim.",
+    "new": "9. Ouves-me até ao fim."
+  },
+  {
+    "path": [
+      "pages",
+      "2",
+      "elements",
+      "10",
+      "text"
+    ],
+    "old": "10. O teu aperto de mão.",
+    "new": "10. É fácil conversar contigo."
+  },
+  {
+    "path": [
+      "pages",
+      "3",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "1. Aprendemos a andar de bicicleta na rua da avó.",
+    "new": "1. Vimos uma série juntas no sofá."
+  },
+  {
+    "path": [
+      "pages",
+      "3",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "2. Fizemos panquecas às duas da manhã.",
+    "new": "2. Fizemos o almoço de domingo com a avó."
+  },
+  {
+    "path": [
+      "pages",
+      "3",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "3. Perdemos o comboio e fomos comer um gelado.",
+    "new": "3. Fomos à feira comprar fruta."
+  },
+  {
+    "path": [
+      "pages",
+      "3",
+      "elements",
+      "4",
+      "text"
+    ],
+    "old": "4. Pintámos a varanda. Ficou mais tinta em nós.",
+    "new": "4. Passeámos no parque depois do jantar."
+  },
+  {
+    "path": [
+      "pages",
+      "3",
+      "elements",
+      "5",
+      "text"
+    ],
+    "old": "5. No primeiro dia de aulas esperaste-me à porta.",
+    "new": "5. Fomos comprar o presente da mãe."
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "0",
+      "text"
+    ],
+    "old": "UMA HISTÓRIA RÁPIDA",
+    "new": "EM CASA DA AVÓ"
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "1",
+      "text"
+    ],
+    "old": "O pão de domingo",
+    "new": "Almoço de domingo"
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "Num domingo, fui com a Inês à padaria. Ouvi-a pedir dois pães. Depois bateu à porta da dona Lurdes e, quando lhe deu um deles, disse que tinha comprado a mais.",
+    "new": "Num domingo fizemos arroz de frango em casa da avó. Eu pus a mesa e a Inês preparou a salada. Depois ficámos na cozinha a beber café enquanto a avó via o telejornal."
+  },
+  {
+    "path": [
+      "pages",
+      "4",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "«Para a dona Lurdes»\nFoi o que a Inês escreveu no saco.",
+    "new": "A avó pediu-nos a mesma salada no domingo seguinte."
+  },
+  {
+    "path": [
+      "pages",
+      "5",
+      "elements",
+      "2",
+      "text"
+    ],
+    "old": "Pode ser uma frase que reconheces logo como dela, uma fotografia ou uma história que só tu sabes. Também vale um desenho.",
+    "new": "Podes partilhar uma fotografia ou contar uma coisa que fizeram juntos. Basta escrever umas linhas."
+  },
+  {
+    "path": [
+      "pages",
+      "5",
+      "elements",
+      "3",
+      "text"
+    ],
+    "old": "Eu já contei as minhas. Agora quero ouvir as tuas.",
+    "new": "Se te apetecer, deixa aqui a tua memória."
   }
 ]
 $revisoes$::jsonb;
@@ -574,7 +1282,7 @@ $revisoes$::jsonb;
         "color": "#411b1e",
         "fontSize": 26,
         "align": "left",
-        "text": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+        "text": "Deixo aqui algumas coisas de que me lembro: almoços em casa da avó, idas ao supermercado e conversas enquanto fazíamos o jantar."
       },
       {
         "id": "ines-10",
@@ -649,7 +1357,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Juntei aqui algumas das minhas favoritas. A Inês é capaz de dizer que exagerei na parte das panquecas. Foram mesmo às duas da manhã."
+          "text": "Deixo aqui algumas coisas de que me lembro: almoços em casa da avó, idas ao supermercado e conversas enquanto fazíamos o jantar."
         },
         {
           "id": "ines-10",
@@ -774,7 +1482,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "1. O teu riso enche a casa.",
+          "text": "1. A tua gargalhada.",
           "templateLine": true
         },
         {
@@ -788,7 +1496,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "2. O teu jeito com as tangerinas.",
+          "text": "2. Tens sempre uma série para recomendar.",
           "templateLine": true
         },
         {
@@ -802,7 +1510,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "3. A tua letra torta nos frascos.",
+          "text": "3. Explicas as coisas com calma.",
           "templateLine": true
         },
         {
@@ -816,7 +1524,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "4. Cantas mesmo sem saber a letra.",
+          "text": "4. Fazes um ótimo bolo de iogurte.",
           "templateLine": true
         },
         {
@@ -830,7 +1538,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "5. Tens sempre olho para as flores.",
+          "text": "5. Lembras-te dos aniversários.",
           "templateLine": true
         },
         {
@@ -844,7 +1552,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "6. A calma com que me ensinas.",
+          "text": "6. A paciência que tens com a avó.",
           "templateLine": true
         },
         {
@@ -858,7 +1566,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "7. O teu casaco vermelho, mesmo em abril.",
+          "text": "7. O teu casaco vermelho.",
           "templateLine": true
         },
         {
@@ -872,7 +1580,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "8. Pensas na vizinha quando compras pão.",
+          "text": "8. Perguntas sempre se cheguei bem.",
           "templateLine": true
         },
         {
@@ -886,7 +1594,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "9. Ouves-me sempre até ao fim.",
+          "text": "9. Ouves-me até ao fim.",
           "templateLine": true
         },
         {
@@ -900,7 +1608,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "10. O teu aperto de mão.",
+          "text": "10. É fácil conversar contigo.",
           "templateLine": true
         },
         {
@@ -948,7 +1656,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "1. Aprendemos a andar de bicicleta na rua da avó.",
+          "text": "1. Vimos uma série juntas no sofá.",
           "templateLine": true
         },
         {
@@ -962,7 +1670,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "2. Fizemos panquecas às duas da manhã.",
+          "text": "2. Fizemos o almoço de domingo com a avó.",
           "templateLine": true
         },
         {
@@ -976,7 +1684,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "3. Perdemos o comboio e fomos comer um gelado.",
+          "text": "3. Fomos à feira comprar fruta.",
           "templateLine": true
         },
         {
@@ -990,7 +1698,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "4. Pintámos a varanda. Ficou mais tinta em nós.",
+          "text": "4. Passeámos no parque depois do jantar.",
           "templateLine": true
         },
         {
@@ -1004,7 +1712,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 23,
           "align": "left",
-          "text": "5. No primeiro dia de aulas esperaste-me à porta.",
+          "text": "5. Fomos comprar o presente da mãe.",
           "templateLine": true
         },
         {
@@ -1038,7 +1746,7 @@ $revisoes$::jsonb;
           "color": "#a13b38",
           "fontSize": 18,
           "align": "left",
-          "text": "UMA HISTÓRIA RÁPIDA",
+          "text": "EM CASA DA AVÓ",
           "bold": true
         },
         {
@@ -1052,7 +1760,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 43,
           "align": "left",
-          "text": "O pão de domingo",
+          "text": "Almoço de domingo",
           "bold": true
         },
         {
@@ -1066,7 +1774,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Num domingo, fui com a Inês à padaria. Ouvi-a pedir dois pães. Depois bateu à porta da dona Lurdes e, quando lhe deu um deles, disse que tinha comprado a mais."
+          "text": "Num domingo fizemos arroz de frango em casa da avó. Eu pus a mesa e a Inês preparou a salada. Depois ficámos na cozinha a beber café enquanto a avó via o telejornal."
         },
         {
           "id": "ines-38",
@@ -1081,7 +1789,7 @@ $revisoes$::jsonb;
           "align": "left",
           "objectStyle": "paper-torn",
           "textColor": "#411b1e",
-          "text": "«Para a dona Lurdes»\nFoi o que a Inês escreveu no saco."
+          "text": "A avó pediu-nos a mesma salada no domingo seguinte."
         },
         {
           "id": "ines-39",
@@ -1142,7 +1850,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Pode ser uma frase que reconheces logo como dela, uma fotografia ou uma história que só tu sabes. Também vale um desenho."
+          "text": "Podes partilhar uma fotografia ou contar uma coisa que fizeram juntos. Basta escrever umas linhas."
         },
         {
           "id": "ines-43",
@@ -1155,7 +1863,7 @@ $revisoes$::jsonb;
           "color": "#411b1e",
           "fontSize": 26,
           "align": "left",
-          "text": "Eu já contei as minhas. Agora quero ouvir as tuas."
+          "text": "Se te apetecer, deixa aqui a tua memória."
         },
         {
           "id": "ines-44",
@@ -1194,9 +1902,37 @@ begin
   where id = livro->>'id' and owner_id = destino
   for update;
 
+  if existente is null then
+    raise exception 'O livro de exemplo pertence a outra conta.';
+  end if;
+
   revisto := existente;
+  for pagina_amigo in select value from jsonb_array_elements(paginas_amigos) loop
+    if not exists (
+      select 1
+      from jsonb_array_elements(coalesce(revisto->'pages', '[]'::jsonb)) as pagina
+      where pagina->>'examplePageId' = pagina_amigo->>'examplePageId'
+    ) then
+      revisto := jsonb_set(revisto, '{pages}',
+        coalesce(revisto->'pages', '[]'::jsonb) || jsonb_build_array(pagina_amigo));
+    end if;
+  end loop;
+
   for alteracao in select value from jsonb_array_elements(revisoes) loop
     caminho := array(select jsonb_array_elements_text(alteracao->'path'));
+    if revisto #> caminho = alteracao->'old' then
+      revisto := jsonb_set(revisto, caminho, alteracao->'new', false);
+    end if;
+  end loop;
+
+  for alteracao in select value from jsonb_array_elements(revisoes_amigos) loop
+    select array['pages', (pagina.posicao - 1)::text, 'elements',
+      (elemento.posicao - 1)::text, 'text'] into caminho
+    from jsonb_array_elements(revisto->'pages') with ordinality as pagina(data, posicao)
+    cross join lateral jsonb_array_elements(pagina.data->'elements')
+      with ordinality as elemento(data, posicao)
+    where pagina.data->>'examplePageId' = alteracao->>'pageId'
+      and elemento.data->>'id' = alteracao->>'elementId';
     if revisto #> caminho = alteracao->'old' then
       revisto := jsonb_set(revisto, caminho, alteracao->'new', false);
     end if;
@@ -1207,6 +1943,21 @@ begin
     set data = revisto, updated_at = clock_timestamp()
     where id = livro->>'id' and owner_id = destino;
   end if;
+  -- Remetente fictícia para a demonstração, sem credenciais de acesso.
+  insert into public.poy_accounts (id)
+  values ((pedido->>'senderId')::uuid)
+  on conflict (id) do nothing;
+
+  insert into public.poy_contributions (id, book_id, sender_id, status, data)
+  values (pedido->>'id', pedido->>'bookId', (pedido->>'senderId')::uuid, 'pending', pedido)
+  on conflict (id) do nothing;
+
+  update public.poy_contributions
+  set data = data || jsonb_build_object(
+    'title', pedido->'title', 'text', pedido->'text', 'design', pedido->'design')
+  where id = pedido->>'id' and book_id = pedido->>'bookId'
+    and status = 'pending'
+    and jsonb_build_object('title', data->'title', 'text', data->'text', 'design', data->'design') = pedido_anterior;
 end $$;
 
 select b.id, b.data->>'name' as livro, b.visibility
