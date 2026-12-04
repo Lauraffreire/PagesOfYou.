@@ -405,7 +405,7 @@ function renderSinglePageDesigner() {
     node.setAttribute('role', 'textbox');
     node.setAttribute('aria-multiline', 'true');
     node.setAttribute('aria-label', item.type === 'postit' ? 'Texto do post-it' : cover ? 'Texto da capa' : 'Texto da página');
-    node.title = 'Clica para escrever. Arrasta para mover a caixa. Se estiveres a escrever, usa Alt e arrasta.';
+    node.title = 'Clica no texto para escrever. Faz duplo clique no contorno e depois arrasta para mover.';
     node.onbeforeinput = () => designSnapshot();
     node.oninput = () => {
       item.text = node.innerText;
@@ -421,9 +421,33 @@ function renderSinglePageDesigner() {
     audio.onpointerdown = event => event.stopPropagation();
     audio.onkeydown = event => event.stopPropagation();
   });
+  let moveReady = null;
+  let hoveredEdge = null;
+  const clearEdge = () => {
+    hoveredEdge?.classList.remove('design-move-edge');
+    hoveredEdge = null;
+  };
+  sheet.onpointerleave = clearEdge;
+  sheet.onpointermove = event => {
+    const node = event.target.closest('[data-design-id]');
+    const edge = node && isDesignObjectEdge(event, node) ? node : null;
+    if (edge === hoveredEdge) return;
+    clearEdge();
+    hoveredEdge = edge;
+    hoveredEdge?.classList.add('design-move-edge');
+  };
+  sheet.ondblclick = event => {
+    if (sheet.classList.contains('drawing')) return;
+    const node = event.target.closest('[data-design-id]');
+    if (!node || !isDesignObjectEdge(event, node)) return;
+    event.preventDefault();
+    moveReady = node;
+  };
   sheet.onpointerdown = event => {
     if (event.button !== 0) return;
     const node = event.target.closest('[data-design-id]');
+    const ready = moveReady === node;
+    moveReady = null;
     if (!node) {
       beginDesignMarquee(event, sheet);
       return;
@@ -442,9 +466,10 @@ function renderSinglePageDesigner() {
     renderDesignLayers();
     renderPhotoHandles();
     if (!designSelectionIds.has(id)) return;
-    const editing = node.isContentEditable && !event.altKey && !event.shiftKey;
-    if (editing && document.activeElement === node) return;
-    beginDesignMove(event, sheet, node, selectedDesignObjects(), editing);
+    if (!isDesignObjectEdge(event, node)) return;
+    event.preventDefault();
+    if (!node.isContentEditable) node.focus({ preventScroll: true });
+    if (ready && !event.shiftKey) beginDesignMove(event, sheet, node, selectedDesignObjects());
   };
   sheet.onkeydown = event => {
     const node = event.target.closest('[data-design-id]');
@@ -515,7 +540,7 @@ function renderDesignInspector() {
   filled.checked = shape ? shape.filled !== false : filled.defaultChecked;
   document.querySelector('#atelier-photo-options')?.replaceChildren();
   if (selected.length > 1) {
-    target.innerHTML = '<h3>' + selected.length + ' objetos selecionados</h3><p>Arraste para mover o conjunto. Use os cantos azuis para ajustar o tamanho. Delete elimina a selec\u00e7\u00e3o.</p>';
+    target.innerHTML = '<h3>' + selected.length + ' objetos selecionados</h3><p>Faz duplo clique no contorno de um objeto selecionado e depois arrasta para mover o conjunto. Usa os cantos azuis para ajustar o tamanho. Delete elimina a seleção.</p>';
     return;
   }
   if (!item) {

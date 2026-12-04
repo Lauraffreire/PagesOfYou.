@@ -157,33 +157,33 @@ function moveDesignObjects(members, origins, bounds, dx, dy) {
   positionPhotoHandles(members.length > 1 ? selectionBounds(members) : members[0]);
 }
 
-function beginDesignMove(event, sheet, control, members, editing = false) {
+function isDesignObjectEdge(event, node) {
+  const bounds = node.getBoundingClientRect();
+  const x = event.clientX - (bounds.left + bounds.width / 2);
+  const y = event.clientY - (bounds.top + bounds.height / 2);
+  const transform = new DOMMatrix(node.style.transform || undefined);
+  const local = transform.inverse().transformPoint({ x, y });
+  const insetX = node.offsetWidth / 2 - Math.abs(local.x);
+  const insetY = node.offsetHeight / 2 - Math.abs(local.y);
+  const tolerance = Math.min(4, node.offsetWidth / 4, node.offsetHeight / 4);
+  return insetX >= -1 && insetY >= -1 && Math.min(insetX, insetY) <= tolerance;
+}
+
+function beginDesignMove(event, sheet, control, members) {
   if (!members.length) return;
   const origins = members.map(item => ({ ...item }));
   const selection = selectionBounds(origins);
   const sheetBounds = sheet.getBoundingClientRect();
   const previousRedo = designRedo;
   let moved = false;
-  const grab = () => {
-    control.setPointerCapture(event.pointerId);
-    sheet.classList.add('is-grabbing');
-  };
-  if (!editing) {
-    event.preventDefault();
-    control.focus({ preventScroll: true });
-    grab();
-  }
+  event.preventDefault();
+  control.setPointerCapture(event.pointerId);
   control.onpointermove = move => {
     const dx = move.clientX - event.clientX, dy = move.clientY - event.clientY;
     if (!moved && Math.hypot(dx, dy) < 3) return;
     if (!moved) {
       designSnapshot();
       moved = true;
-      if (editing) {
-        grab();
-        control.blur();
-        window.getSelection()?.removeAllRanges();
-      }
     }
     const centerDx = 300 - selection.x - selection.width / 2;
     const centerDy = 420 - selection.y - selection.height / 2;
@@ -197,7 +197,7 @@ function beginDesignMove(event, sheet, control, members, editing = false) {
   };
   const finish = cancelled => {
     control.onpointermove = control.onpointerup = control.onpointercancel = control.onlostpointercapture = null;
-    sheet.classList.remove('is-grabbing', 'show-vertical-guide', 'show-horizontal-guide');
+    sheet.classList.remove('show-vertical-guide', 'show-horizontal-guide');
     if (!moved) return;
     if (cancelled) {
       members.forEach((item, index) => Object.assign(item, { x: origins[index].x, y: origins[index].y }));
@@ -447,7 +447,7 @@ function renderMediaInspector(target, item) {
   const photoOptions = document.querySelector('#atelier-photo-options');
   if (!photoOptions) return;
   photoOptions.innerHTML = '<section class="photo-controls"><h3>Fotografia selecionada</h3>' +
-    '<p>Cantos: aumentar ou diminuir. Pegas nas bordas: recortar. Arraste a fotografia para mover.</p>' +
+    '<p>Cantos: aumentar ou diminuir. Pegas nas bordas: recortar. Para mover, faz duplo clique no contorno e depois arrasta.</p>' +
     '<button type="button" id="photo-reset">Repor recorte</button></section>';
   if (editorCache?.key.startsWith('book/')) {
     photoOptions.querySelector('.photo-controls').insertAdjacentHTML('beforeend',
