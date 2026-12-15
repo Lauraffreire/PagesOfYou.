@@ -1,4 +1,37 @@
 /* Criação, edição e pré-visualização de livros e contribuições. */
+function discoveryFields(info = {}) {
+  const fields = [
+    ['age', 'Idade em anos', 'Ex.: 25'],
+    ['face', 'Forma do rosto', ['Oval', 'Redondo', 'Quadrado', 'Alongado', 'Coração']],
+    ['eyes', 'Cor dos olhos', ['Castanhos', 'Azuis', 'Verdes', 'Cinzentos', 'Avelã']],
+    ['likes', 'Gostos', 'Fotografia, música, viagens'],
+    ['object', 'Objetos', 'Relógio, carta'],
+    ['place', 'Lugares', 'Nazaré, praia'],
+    ['emotion', 'Emoções', 'Alegria, saudade']
+  ];
+  return '<details class="discovery-info"><summary>Sobre a pessoa (opcional)</summary>' +
+    '<p>Se o livro for público, estas informações ajudam a descobrir a pessoa na instalação. Separa os exemplos por vírgulas.</p>' +
+    fields.map(([key, label, options]) => {
+      const value = info.discovery?.[key] ?? '';
+      const attrs = 'id="discover-' + key + '" name="discover-' + key + '"';
+      const control = Array.isArray(options) ?
+        '<select ' + attrs + '><option value="">Não indicar</option>' +
+        options.map(option => '<option' + (option === value ? ' selected' : '') + '>' + option + '</option>').join('') + '</select>' :
+        '<input ' + attrs + (key === 'age' ? ' type="number" min="0" max="125"' : ' maxlength="150"') +
+        ' placeholder="' + options + '" value="' + e(value) + '">';
+      return '<div class="field"><label for="discover-' + key + '">' + label + '</label>' + control + '</div>';
+    }).join('') + '</details>';
+}
+
+function readBookInfo(form) {
+  const info = { discovery: {} };
+  for (const [key, value] of new FormData(form)) {
+    if (key.startsWith('discover-')) info.discovery[key.slice(9)] = value.trim();
+    else info[key] = value.trim();
+  }
+  return info;
+}
+
 function createBook() {
   main.dataset.section = 'create';
   if (editorCache?.key === 'book/new' && editorCache.bookInfo) return editor('book');
@@ -7,12 +40,13 @@ function createBook() {
     '<div class="field"><label for="creator-name">O teu nome</label><input id="creator-name" name="creatorName" required maxlength="90" autocomplete="off"></div>' +
     '<div class="field"><label for="person-name">Nome da pessoa</label><input id="person-name" name="name" required maxlength="70"></div>' +
     '<div class="field"><label for="person-relationship">A tua relação com a pessoa</label><input id="person-relationship" name="relationship" required maxlength="100" placeholder="Ex.: amiga, filha, companheiro"></div>' +
+    discoveryFields() +
     '<button class="button" type="submit">Continuar para a criação</button></form></section></div>';
   const form = document.querySelector('#book-start-form');
   form.onsubmit = event => {
     event.preventDefault();
-    const info = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
-    for (const input of form.querySelectorAll('input')) {
+    const info = readBookInfo(form);
+    for (const input of form.querySelectorAll('input[required]')) {
       input.setCustomValidity(info[input.name] ? '' : 'Preenche este campo.');
       if (!input.reportValidity()) return;
     }
@@ -51,20 +85,22 @@ function editBookInformation() {
     e(info.name) + '"></div>' +
     '<div class="field"><label for="info-relationship">A tua relação com a pessoa</label><input id="info-relationship" name="relationship" required maxlength="100" value="' +
     e(info.relationship) + '"></div>' +
+    discoveryFields(info) +
     '<div class="panel-actions"><button type="button" class="button secondary" data-action="close-modal">Cancelar</button><button class="button" type="submit">Guardar informações</button></div></form>'
     );
   const form = document.querySelector('#book-info-form');
   form.oninput = event => event.target.setCustomValidity('');
   form.onsubmit = event => {
     event.preventDefault();
-    const values = Object.fromEntries([...new FormData(form)].map(([key, value]) => [key, value.trim()]));
-    for (const input of form.querySelectorAll('input')) {
+    const values = readBookInfo(form);
+    for (const input of form.querySelectorAll('input[required]')) {
       input.setCustomValidity(values[input.name] ? '' : 'Preenche este campo.');
       if (!input.reportValidity()) return;
     }
     editorCache.bookInfo = values;
     editorCache.values = {
       ...editorCache.values,
+      discovery: values.discovery,
       name: values.name
     };
     document.querySelector('#book-form [name="name"]').value = values.name;
@@ -146,6 +182,7 @@ function editor(kind, id) {
         visibility: book?.visibility || 'public',
         creatorName: book?.creatorName,
         relationship: book?.relationship,
+        discovery: book?.discovery,
         ...editorCache.bookInfo,
         ...values,
         design: structuredClone(editorCache.pages?.[0] || editorCache.design),

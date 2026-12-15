@@ -1958,6 +1958,11 @@ body.creation-site:has(.published-book-reader) {
 .book-form-page form .field { margin: 0 0 12px; }
 .book-form-page form :is(.field input, .button) { width: 100%; }
 .book-form-page form .form-error:empty { display: none; }
+.discovery-info { margin: 0 0 18px; text-align: left; }
+.discovery-info summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
+.discovery-info p { font-size: .9rem; line-height: 1.4; margin: 6px 0 14px; }
+.discovery-info select { width: 100%; padding: 10px; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 10px; }
+.creation-site main > .book-form-page:has(details[open]) { align-content: start; overflow-y: auto; }
 .book-form-page .auth-switch { margin: 18px 0 0; padding-top: 12px; }
 .book-form-page .auth-switch + p { margin: 6px 0 0; }
 
