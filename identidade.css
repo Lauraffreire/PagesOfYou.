@@ -1961,7 +1961,15 @@ body.creation-site:has(.published-book-reader) {
 .discovery-info { margin: 0 0 18px; text-align: left; }
 .discovery-info summary { cursor: pointer; font-weight: 700; padding: 8px 0; }
 .discovery-info p { font-size: .9rem; line-height: 1.4; margin: 6px 0 14px; }
-.discovery-info select { width: 100%; padding: 10px; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 10px; }
+.discovery-info fieldset { border: 0; padding: 0; margin: 16px 0; min-width: 0; }
+.discovery-info legend { font-weight: 700; padding: 0 0 8px; }
+.profile-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.profile-options label { position: relative; cursor: pointer; margin: 0; }
+.profile-options label > input[type=checkbox] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.profile-options span { display: block; padding: 7px 11px; border: 1px solid currentColor; border-radius: 24px; font-size: .88rem; }
+.profile-options input:checked + span { background: #570900; color: white; }
+.profile-options input:checked + span::before { content: '✓ '; }
+.profile-options input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 2px; }
 .creation-site main > .book-form-page:has(details[open]) { align-content: start; overflow-y: auto; }
 .book-form-page .auth-switch { margin: 18px 0 0; padding-top: 12px; }
 .book-form-page .auth-switch + p { margin: 6px 0 0; }

@@ -1,28 +1,35 @@
 /* Criação, edição e pré-visualização de livros e contribuições. */
 function discoveryFields(info = {}) {
-  const fields = [
-    ['age', 'Idade', 'Ex.: 25'],
-    ['likes', 'Gostos', 'Fotografia, música, viagens'],
-    ['place', 'Lugares', 'Nazaré, praia'],
-    ['emotion', 'Emoções', 'Alegria, saudade']
-  ];
+  const profile = info.discovery || {};
+  function choices(key, title, options) {
+    const saved = String(profile[key] || '').split(',').map(s => s.trim()).filter(Boolean);
+    const labels = new Map();
+    for (const label of [...options, ...saved]) {
+      const id = label.toLowerCase();
+      if (!labels.has(id)) labels.set(id, label);
+    }
+    return '<fieldset><legend>' + title + '</legend><div class="profile-options">' +
+      [...labels].map(([id, label]) => '<label><input type="checkbox" name="discover-' + key +
+        '" value="' + e(label) + '"' + (saved.some(s => s.toLowerCase() === id) ? ' checked' : '') +
+        '><span>' + e(label) + '</span></label>').join('') + '</div></fieldset>';
+  }
   return '<details class="discovery-info"><summary>Sobre a pessoa (opcional)</summary>' +
     '<p>Se o livro for público, estas informações ajudam a descobrir a pessoa na instalação.</p>' +
-    fields.map(([key, label, options]) => {
-      const value = info.discovery?.[key] ?? '';
-      const attrs = 'id="discover-' + key + '" name="discover-' + key + '"';
-      const control =
-        '<input ' + attrs + (key === 'age' ? ' type="number" min="0" max="125"' : ' maxlength="150"') +
-        ' placeholder="' + options + '" value="' + e(value) + '">';
-      return '<div class="field"><label for="discover-' + key + '">' + label + '</label>' + control + '</div>';
-    }).join('') + '</details>';
+    '<div class="field"><label for="discover-age">Idade</label><input id="discover-age" name="discover-age" type="number" min="0" max="125" placeholder="Ex.: 25" value="' + e(profile.age ?? '') + '"></div>' +
+    choices('likes', 'Gostos', ['Música', 'Viagens', 'Animais', 'Natureza', 'Livros', 'Fotografia',
+      'Culinária', 'Desporto', 'Jardinagem', 'Cinema', 'Artes', 'Dança']) +
+    choices('traits', 'Traços de personalidade', ['Aventureira', 'Carinhosa', 'Reservada', 'Divertida',
+      'Sonhadora', 'Teimosa', 'Criativa', 'Organizada', 'Espontânea', 'Curiosa']) + '</details>';
 }
 
 function readBookInfo(form) {
+  const values = new FormData(form);
   const info = { discovery: {} };
-  for (const [key, value] of new FormData(form)) {
-    if (key.startsWith('discover-')) info.discovery[key.slice(9)] = value.trim();
-    else info[key] = value.trim();
+  for (const key of ['age', 'likes', 'traits']) {
+    info.discovery[key] = values.getAll('discover-' + key).join(', ');
+  }
+  for (const [key, value] of values) {
+    if (!key.startsWith('discover-')) info[key] = value.trim();
   }
   return info;
 }
