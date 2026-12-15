@@ -1963,14 +1963,26 @@ body.creation-site:has(.published-book-reader) {
 .discovery-info p { font-size: .9rem; line-height: 1.4; margin: 6px 0 14px; }
 .discovery-info fieldset { border: 0; padding: 0; margin: 16px 0; min-width: 0; }
 .discovery-info legend { font-weight: 700; padding: 0 0 8px; }
-.profile-options { display: flex; flex-wrap: wrap; gap: 7px; }
-.profile-options label { position: relative; cursor: pointer; margin: 0; }
+.profile-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,108px),1fr)); gap: 7px; }
+.profile-options label { position: relative; cursor: pointer; margin: 0; min-width: 0; }
 .profile-options label > input[type=checkbox] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
-.profile-options span { display: block; padding: 7px 11px; border: 1px solid currentColor; border-radius: 24px; font-size: .88rem; }
+.profile-options span { display: grid; place-items: center; padding: 7px 3px; min-height: 40px; border: 1px solid currentColor; border-radius: 24px; font-size: .9rem; text-align: center; }
+.profile-options label:hover span { background: #f4e6cc; color: #570900; }
 .profile-options input:checked + span { background: #570900; color: white; }
-.profile-options input:checked + span::before { content: '✓ '; }
+.profile-options input:checked + span { border-color: #570900; font-weight: 700; }
 .profile-options input:focus-visible + span { outline: 2px solid currentColor; outline-offset: 2px; }
 .creation-site main > .book-form-page:has(details[open]) { align-content: start; overflow-y: auto; }
+@media (min-width: 920px) {
+  .creation-site main > .book-form-page .book-start:has(details[open]) { width: min(100%, 1020px); }
+  #book-start-form:has(details[open]) {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+    gap: 12px 4%;
+    align-items: start;
+  }
+  #book-start-form:has(details[open]) > .discovery-info { grid-column: 2; grid-row: 1 / 5; margin: 0; }
+  #book-start-form:has(details[open]) > :is(.field,.button) { grid-column: 1; }
+}
 .book-form-page .auth-switch { margin: 18px 0 0; padding-top: 12px; }
 .book-form-page .auth-switch + p { margin: 6px 0 0; }
 

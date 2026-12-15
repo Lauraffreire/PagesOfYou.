@@ -13,8 +13,8 @@ function discoveryFields(info = {}) {
         '" value="' + e(label) + '"' + (saved.some(s => s.toLowerCase() === id) ? ' checked' : '') +
         '><span>' + e(label) + '</span></label>').join('') + '</div></fieldset>';
   }
-  return '<details class="discovery-info"><summary>Sobre a pessoa (opcional)</summary>' +
-    '<p>Se o livro for público, estas informações ajudam a descobrir a pessoa na instalação.</p>' +
+  return '<details open class="discovery-info"><summary>Sobre a pessoa (opcional)</summary>' +
+    '<p>Podes selecionar vários gostos e traços. Se o livro for público, estas escolhas ajudam a descobrir a pessoa na instalação.</p>' +
     '<div class="field"><label for="discover-age">Idade</label><input id="discover-age" name="discover-age" type="number" min="0" max="125" placeholder="Ex.: 25" value="' + e(profile.age ?? '') + '"></div>' +
     choices('likes', 'Gostos', ['Música', 'Viagens', 'Animais', 'Natureza', 'Livros', 'Fotografia',
       'Culinária', 'Desporto', 'Jardinagem', 'Cinema', 'Artes', 'Dança']) +

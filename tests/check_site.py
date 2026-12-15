@@ -105,12 +105,24 @@ CHECKS = """
     assert(profile.open && profile.querySelector('[data-action="logout"]'), 'Menu de perfil inclui terminar sessão');
     await go('#criar');
     const form = document.querySelector('#book-start-form');
+    assert(form.querySelector('.discovery-info').open && !form.querySelector('[name="discover-place"]'),
+      'Perfil visível sem lugares');
+    assert(form.querySelectorAll('[name="discover-likes"]').length === 12 &&
+      form.querySelectorAll('[name="discover-traits"]').length === 10, 'Opções de gostos e personalidade');
+    for (const value of ['Cinema','Música','Curiosa','Criativa']) form.querySelector('[value="'+value+'"]').click();
+    const savedProfile = readBookInfo(form).discovery;
+    assert(savedProfile.likes === 'Música, Cinema' && savedProfile.traits === 'Criativa, Curiosa',
+      'Seleção múltipla no perfil');
     form.elements.creatorName.value = 'Teste';
     form.elements.name.value = 'Pessoa de teste';
     form.elements.relationship.value = 'Amiga';
     form.requestSubmit();
     await wait();
     assert(document.querySelector('#design-sheet'), 'Editor visual e capa');
+    document.querySelector('.edit-book-information').click();
+    assert(document.querySelectorAll('#book-info-form .profile-options input:checked').length === 4,
+      'Reabrir informações com as opções selecionadas');
+    closeModal();
     assert(getComputedStyle(document.querySelector('.editor-sidebar')).backgroundColor === 'rgb(255, 253, 253)',
       'Editor usa o branco da identidade do site');
     assert(getComputedStyle(document.querySelector('#atelier-photo'), '::file-selector-button').backgroundColor === 'rgb(239, 59, 45)',
@@ -360,6 +372,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+        self.path = self.path.split('?', 1)[0]
         if self.path == '/test-mock.js' or self.path == '/test-checks.js':
             body = (MOCK if self.path == '/test-mock.js' else CHECKS).encode()
             self.send_response(200)
