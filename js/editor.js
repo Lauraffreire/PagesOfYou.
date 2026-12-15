@@ -1,14 +1,13 @@
 /* Criação, edição e pré-visualização de livros e contribuições. */
 function discoveryFields(info = {}) {
   const fields = [
-    ['age', 'Idade em anos', 'Ex.: 25'],
+    ['age', 'Idade', 'Ex.: 25'],
     ['likes', 'Gostos', 'Fotografia, música, viagens'],
-    ['object', 'Objetos', 'Relógio, carta'],
     ['place', 'Lugares', 'Nazaré, praia'],
     ['emotion', 'Emoções', 'Alegria, saudade']
   ];
   return '<details class="discovery-info"><summary>Sobre a pessoa (opcional)</summary>' +
-    '<p>Se o livro for público, estas informações ajudam a descobrir a pessoa na instalação. Separa os exemplos por vírgulas.</p>' +
+    '<p>Se o livro for público, estas informações ajudam a descobrir a pessoa na instalação.</p>' +
     fields.map(([key, label, options]) => {
       const value = info.discovery?.[key] ?? '';
       const attrs = 'id="discover-' + key + '" name="discover-' + key + '"';
