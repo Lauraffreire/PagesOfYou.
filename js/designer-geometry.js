@@ -457,6 +457,18 @@ function renderMediaInspector(target, item) {
       '<option value="reveal">Revelar com movimento</option></select>' +
       '<small id="reading-portrait-hint">Na instalação, a fotografia começa desvanecida, como uma Polaroid acabada de tirar, e revela-se com o movimento do visitante.</small></div>');
     const portraitMode = photoOptions.querySelector('#reading-portrait');
+    photoOptions.querySelector('.photo-controls').insertAdjacentHTML('beforeend',
+      '<div class="portrait-option"><label for="face-comparison">Comparação de rosto na instalação</label>' +
+      '<select id="face-comparison" aria-describedby="face-comparison-hint">' +
+      '<option value="no">Não utilizar</option><option value="yes">Tenho autorização para utilizar este retrato</option></select>' +
+      '<small id="face-comparison-hint">Escolhe apenas um retrato frontal da pessoa homenageada. Ao publicar, 11 medidas do rosto ficam acessíveis no livro público. Para as remover, escolhe “Não utilizar” e guarda as alterações.</small></div>');
+    const comparison = photoOptions.querySelector('#face-comparison');
+    comparison.value = item.faceComparison === true ? 'yes' : 'no';
+    comparison.onchange = () => {
+      designSnapshot();
+      item.faceComparison = comparison.value === 'yes';
+      designChanged();
+    };
     portraitMode.value = item.readingPortrait === true ? 'reveal' : 'normal';
     portraitMode.onchange = () => {
       designSnapshot();

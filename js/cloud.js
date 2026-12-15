@@ -41,7 +41,7 @@ async function refreshCloud(background = false) {
   return true;
 }
 
-async function transaction(change) {
+async function transaction(change, prepare) {
   if (cloudBusy) return false;
   if (cloudLoading) {
     announce('A atualização da coleção está em curso. Aguarde e volte a tentar.');
@@ -64,6 +64,10 @@ async function transaction(change) {
     const after = structuredClone(state);
     // O estado visível só avança depois da confirmação do servidor.
     state = before;
+    if (prepare) {
+      await prepare(after, before);
+      if (generation !== sessionGeneration) return false;
+    }
     await PoyCloud.commit(before, after);
     committed = true;
     if (generation !== sessionGeneration) return false;

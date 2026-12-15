@@ -318,7 +318,14 @@ function publishDraft() {
             senderId: user.id,
             createdAt: new Date().toISOString()
           });
-        })) return;
+        }, isBook ? async (after, before) => {
+          const book = after.books.find(entry => entry.id === id);
+          const previous = before.books.find(entry => entry.id === id);
+          if (authorizedPortraits(book).size) announce('A preparar os retratos para a instalação…');
+          const profiles = await preparePortraitProfiles(book, previous?.faceProfiles);
+          if (Object.keys(profiles).length) book.faceProfiles = profiles;
+          else delete book.faceProfiles;
+        } : null)) return;
       dirty = false;
       draft = null;
       editorCache = null;
