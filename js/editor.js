@@ -2,8 +2,6 @@
 function discoveryFields(info = {}) {
   const fields = [
     ['age', 'Idade em anos', 'Ex.: 25'],
-    ['face', 'Forma do rosto', ['Oval', 'Redondo', 'Quadrado', 'Alongado', 'Coração']],
-    ['eyes', 'Cor dos olhos', ['Castanhos', 'Azuis', 'Verdes', 'Cinzentos', 'Avelã']],
     ['likes', 'Gostos', 'Fotografia, música, viagens'],
     ['object', 'Objetos', 'Relógio, carta'],
     ['place', 'Lugares', 'Nazaré, praia'],
@@ -14,9 +12,7 @@ function discoveryFields(info = {}) {
     fields.map(([key, label, options]) => {
       const value = info.discovery?.[key] ?? '';
       const attrs = 'id="discover-' + key + '" name="discover-' + key + '"';
-      const control = Array.isArray(options) ?
-        '<select ' + attrs + '><option value="">Não indicar</option>' +
-        options.map(option => '<option' + (option === value ? ' selected' : '') + '>' + option + '</option>').join('') + '</select>' :
+      const control =
         '<input ' + attrs + (key === 'age' ? ' type="number" min="0" max="125"' : ' maxlength="150"') +
         ' placeholder="' + options + '" value="' + e(value) + '">';
       return '<div class="field"><label for="discover-' + key + '">' + label + '</label>' + control + '</div>';
